@@ -19,10 +19,10 @@ export default async function Ocr() {
     .limit(8);
 
   return (
-    <div className="px-8 py-8 max-w-4xl">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl">
       <header className="pb-6 border-b border-borde">
         <p className="text-[11px] uppercase tracking-[0.2em] text-oro">OCR</p>
-        <h1 className="serif mt-1 text-4xl text-tinta">Lectura de documentos</h1>
+        <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Lectura de documentos</h1>
         <p className="mt-2 text-sm text-tenue max-w-2xl leading-relaxed">
           Transcribe el documento tal cual —sin corregir erratas— y después propone los campos del
           expediente. <strong>Nada se guarda en el expediente sin que usted lo apruebe.</strong>

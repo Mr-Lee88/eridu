@@ -45,10 +45,10 @@ export default async function Knowledge({
   }
 
   return (
-    <div className="px-8 py-8 max-w-5xl">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl">
       <header className="pb-6 border-b border-borde">
         <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Jurisprudencia y tesis</p>
-        <h1 className="serif mt-1 text-4xl text-tinta">Jurisprudencia y tesis</h1>
+        <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Jurisprudencia y tesis</h1>
         <p className="mt-2 text-sm text-tenue max-w-2xl leading-relaxed">
           {total ?? 0} criterios de la Suprema Corte, descargados del Repositorio Institucional
           del Bicentenario. Cada uno conserva su <strong>registro digital</strong> y su

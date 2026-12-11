@@ -31,10 +31,10 @@ export default async function Plazos() {
   const discrepancias = (reglas ?? []).filter((r) => r.discrepancia);
 
   return (
-    <div className="px-8 py-8 max-w-5xl">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl">
       <header className="pb-6 border-b border-borde">
         <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Plazos</p>
-        <h1 className="serif mt-1 text-4xl text-tinta">Plazos de la Ley de Amparo</h1>
+        <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Plazos de la Ley de Amparo</h1>
         <p className="mt-2 text-sm text-tenue max-w-3xl leading-relaxed">
           {reglas?.length ?? 0} reglas cotejadas contra el texto vigente (reforma DOF 16 de
           octubre de 2025). ERIDU <strong>cuenta y enseña cómo contó</strong>; la fecha nace como

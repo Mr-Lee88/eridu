@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FolderOpen } from "lucide-react";
+import { FolderOpen, FolderPlus } from "lucide-react";
 import { requerirSesion, esDelDespacho } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
@@ -32,14 +32,26 @@ export default async function Expedientes() {
   const otros = (asuntos ?? []).filter((a) => a.estado !== "activo");
 
   return (
-    <div className="px-8 py-8 max-w-5xl">
-      <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Expedientes</p>
-        <h1 className="serif mt-1 text-4xl text-tinta">Asuntos del despacho</h1>
-        <p className="mt-2 text-sm text-tenue">
-          {activos.length} activo(s) · {otros.length} concluido(s)
-          {!esDelDespacho(perfil) && " · mostrando solo sus asuntos"}
-        </p>
+    <div className="px-4 sm:px-8 py-8 max-w-5xl">
+      <header className="pb-6 border-b border-borde flex items-end justify-between gap-4 flex-wrap">
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Expedientes</p>
+          <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Asuntos del despacho</h1>
+          <p className="mt-2 text-sm text-tenue">
+            {activos.length} activo(s) · {otros.length} concluido(s)
+            {!esDelDespacho(perfil) && " · mostrando solo sus asuntos"}
+          </p>
+        </div>
+        {esDelDespacho(perfil) && (
+          <Link
+            href="/expedientes/nuevo"
+            className="h-10 px-4 rounded-sm bg-abeto text-sm font-medium text-white
+                       transition-colors hover:bg-abeto-claro inline-flex items-center gap-2"
+          >
+            <FolderPlus className="size-4" />
+            Abrir expediente
+          </Link>
+        )}
       </header>
 
       {!asuntos?.length ? (

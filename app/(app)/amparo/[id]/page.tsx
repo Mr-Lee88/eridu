@@ -72,7 +72,7 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
   const o = (k: string) => v(k) ?? FALTA;
 
   return (
-    <div className="px-8 py-8">
+    <div className="px-4 sm:px-8 py-6 sm:py-8">
       <div className="no-imprimir max-w-5xl">
         <Link href={`/ocr/${id}`} className="inline-flex items-center gap-1.5 text-sm text-tenue hover:text-tinta">
           <ArrowLeft className="size-4" />
@@ -82,7 +82,7 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
         <header className="mt-3 pb-5 border-b border-borde flex items-end justify-between gap-6 flex-wrap">
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Amparo</p>
-            <h1 className="serif mt-1 text-4xl text-tinta">Demanda de amparo indirecto</h1>
+            <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Demanda de amparo indirecto</h1>
             <p className="mt-2 text-sm text-tenue">
               Armada con los datos que usted aprobó de «{doc.nombre_original}».
             </p>

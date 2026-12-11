@@ -59,7 +59,7 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
   const despacho = esDelDespacho(perfil);
 
   return (
-    <div className="px-8 py-8 max-w-5xl">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl">
       <Link href="/expedientes" className="inline-flex items-center gap-1.5 text-sm text-tenue hover:text-tinta">
         <ArrowLeft className="size-4" />
         Expedientes

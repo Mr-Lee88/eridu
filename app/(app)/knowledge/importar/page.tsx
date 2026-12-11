@@ -24,7 +24,7 @@ export default async function Importar() {
   }
 
   return (
-    <div className="px-8 py-8 max-w-3xl">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-3xl">
       <Link href="/knowledge" className="inline-flex items-center gap-1.5 text-sm text-tenue hover:text-tinta">
         <ArrowLeft className="size-4" />
         Jurisprudencia y tesis
@@ -32,7 +32,7 @@ export default async function Importar() {
 
       <header className="mt-3 pb-6 border-b border-borde">
         <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Jurisprudencia y tesis</p>
-        <h1 className="serif mt-1 text-4xl text-tinta">Traer criterios de la Corte</h1>
+        <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Traer criterios de la Corte</h1>
         <p className="mt-2 text-sm text-tenue leading-relaxed">
           Del Repositorio Institucional del Bicentenario. En el acervo hay{" "}
           <strong>{count ?? 0}</strong> criterios.

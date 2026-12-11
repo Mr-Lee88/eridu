@@ -48,7 +48,7 @@ export default async function Revisar({ params }: { params: Promise<{ id: string
   const resueltos = (datos ?? []).filter((d) => d.estado !== "PROPUESTO");
 
   return (
-    <div className="px-8 py-8 max-w-6xl">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-6xl">
       <Link
         href="/ocr"
         className="inline-flex items-center gap-1.5 text-sm text-tenue hover:text-tinta"
@@ -59,7 +59,7 @@ export default async function Revisar({ params }: { params: Promise<{ id: string
 
       <header className="mt-3 pb-6 border-b border-borde">
         <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Revisión</p>
-        <h1 className="serif mt-1 text-3xl text-tinta break-words">{doc.nombre_original}</h1>
+        <h1 className="serif mt-1 text-2xl sm:text-3xl text-tinta break-words">{doc.nombre_original}</h1>
         <p className="mt-2 text-xs text-tenue">
           Transcrito por <code>{doc.modelo_ocr}</code> ·{" "}
           {new Date(doc.creado_en).toLocaleString("es-MX")}

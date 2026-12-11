@@ -81,10 +81,10 @@ export default async function Agenda({
   const hoyIso = hoy.toISOString().slice(0, 10);
 
   return (
-    <div className="px-8 py-8 max-w-6xl">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-6xl">
       <header className="pb-6 border-b border-borde">
         <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Agenda</p>
-        <h1 className="serif mt-1 text-4xl text-tinta">Calendario del despacho</h1>
+        <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Calendario del despacho</h1>
         <p className="mt-2 text-sm text-tenue">
           Audiencias, vencimientos y anotaciones. Los vencimientos vienen del cómputo de plazos y
           llegan marcados como <strong>referencia</strong> hasta que alguien los confirma.
