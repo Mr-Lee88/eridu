@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ERIDU — presentación cronometrada</title>
+<style>
+  /* La app real ocupa el marco; el texto vive en su propia banda, debajo.
+     Nunca encima: una captura con letras encima no se lee ni se ve. */
+  :root {
+    --abeto: #233831; --lino: #f4f5f4; --oro: #be9b3a;
+    --oro-texto: #876d29; --tinta: #1a1d1c; --banda: 168px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #0f1714; }
+  body { font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+
+  #escena {
+    position: absolute; inset: 0 0 var(--banda) 0;
+    background: var(--lino); overflow: hidden;
+  }
+  /* El corte: se apaga, cambia, se enciende. Nunca se ve media página. */
+  #marco {
+    width: 100%; height: 100%; border: 0; display: block;
+    opacity: 0; transition: opacity .28s ease;
+  }
+  #marco.visible { opacity: 1; }
+
+  #portada {
+    position: absolute; inset: 0; background: var(--abeto); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.2rem; transition: opacity .4s ease;
+  }
+  #portada.fuera { opacity: 0; pointer-events: none; }
+  #portada img { height: 190px; width: auto; }
+  #portada p {
+    font-family: Georgia, serif; font-size: 2rem; letter-spacing: .01em;
+  }
+  #portada small {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .3em;
+    color: var(--oro);
+  }
+
+  /* La banda de narración: su propio espacio, fondo propio, nada superpuesto. */
+  #banda {
+    position: absolute; left: 0; right: 0; bottom: 0; height: var(--banda);
+    background: var(--abeto); color: #fff;
+    padding: 1.1rem 2.2rem 1.5rem; display: flex; flex-direction: column;
+    border-top: 3px solid var(--oro);
+  }
+  #cabecera {
+    display: flex; align-items: baseline; gap: .9rem; margin-bottom: .5rem;
+  }
+  #modulo {
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .26em;
+    color: var(--oro); white-space: nowrap;
+  }
+  #reloj {
+    margin-left: auto; font-size: .72rem; color: rgba(255,255,255,.55);
+    font-variant-numeric: tabular-nums;
+  }
+  #texto {
+    font-size: 1.32rem; line-height: 1.42; max-width: 92ch;
+    transition: opacity .22s ease;
+  }
+  #texto.fuera { opacity: 0; }
+  #texto b { color: #f0dba6; font-weight: 600; }
+
+  #progreso {
+    position: absolute; left: 0; bottom: 0; height: 4px;
+    background: var(--oro); width: 0;
+  }
+
+  #arranque {
+    position: absolute; inset: 0; background: rgba(15,23,20,.96);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.4rem; color: #fff; z-index: 10;
+  }
+  #arranque h1 { font-family: Georgia, serif; font-size: 2.1rem; font-weight: normal; }
+  #arranque ol { font-size: .95rem; line-height: 1.9; color: rgba(255,255,255,.75); }
+  #arranque button {
+    margin-top: .6rem; padding: .85rem 2.4rem; font-size: 1rem; cursor: pointer;
+    background: var(--oro); color: #1a1d1c; border: 0; border-radius: 2px;
+    font-weight: 600; letter-spacing: .02em;
+  }
+  #arranque button:hover { background: #d8bb63; }
+  #arranque.fuera { display: none; }
+</style>
+</head>
+<body>
+
+<div id="escena">
+  <iframe id="marco" title="ERIDU"></iframe>
+  <div id="portada">
+    <img src="/eridu-sello.png" alt="ERIDU Consultores Jurídicos">
+    <p>La certeza del derecho, desde sus fundamentos.</p>
+    <small>Legal AI Hackathon</small>
+  </div>
+</div>
+
+<div id="banda">
+  <div id="cabecera">
+    <span id="modulo">ERIDU</span>
+    <span id="reloj">0:00 / 3:00</span>
+  </div>
+  <p id="texto">Pulse «Comenzar» y lea en voz alta lo que aparezca aquí.</p>
+  <div id="progreso"></div>
+</div>
+
+<div id="arranque">
+  <h1>Presentación cronometrada · 3 minutos</h1>
+  <ol>
+    <li>Ponga esta ventana a pantalla completa (F11).</li>
+    <li>Empiece a grabar la pantalla y su voz.</li>
+    <li>Pulse «Comenzar» y lea la banda de abajo según aparezca.</li>
+  </ol>
+  <button id="btn">Comenzar</button>
+</div>
+
+<script>
+/* Cada escena: cuándo entra, qué pantalla se ve, qué módulo es y qué se dice.
+   Los textos son los del guion: se leen en voz alta tal cual. */
+const ESCENAS = [
+  { t: 0,   ruta: null, modulo: "El problema", texto:
+    "Un despacho de amparo chico trabaja así: los expedientes en carpetas, los plazos en la cabeza, y el cliente llamando cada semana para preguntar cómo va." },
+
+  { t: 14,  ruta: null, modulo: "El problema", texto:
+    "No es desorden: es que la herramienta que necesita no está. Y cuando la hay, le resuelve la agenda y la cobranza — pero lo que de verdad le quita el sueño a un amparista lo sigue haciendo a mano." },
+
+  { t: 30,  ruta: "/", modulo: "Función principal", texto:
+    "ERIDU es un sistema de gestión para despachos de amparo que calcula, <b>con fundamento</b>, las dos cosas de las que depende el asunto: <b>el plazo</b> y <b>la garantía de la suspensión</b>." },
+
+  { t: 44,  ruta: "/expedientes", modulo: "Expedientes y clientes", texto:
+    "Alrededor, once módulos más. Expedientes y clientes, con cada asunto ligado a quien lo trae." },
+
+  { t: 54,  ruta: "/agenda", modulo: "Agenda y vencimientos", texto:
+    "Agenda con avisos, y una pantalla de próximos vencimientos que es lo primero que uno abre por la mañana." },
+
+  { t: 64,  ruta: "/knowledge", modulo: "Jurisprudencia y tesis", texto:
+    "Jurisprudencia y tesis, buscables sobre el acervo de la Suprema Corte. Un despacho completo — pero el despacho completo ya lo ofrecen otros." },
+
+  { t: 75,  ruta: "/suspension", modulo: "La ventaja", texto:
+    "Pongámonos en la escena. Llega un cliente: le clausuraron la obra. Su primera pregunta no es jurídica, es de dinero: «licenciado, ¿cuánto voy a tener que garantizar?»" },
+
+  { t: 90,  ruta: "/suspension", accion: "llenar", modulo: "Suspensión · garantía", texto:
+    "En la mayoría de los despachos esa respuesta tarda. Hay que buscar la tesis, ubicar el INPC y la TIIE del día, y hacer la operación a mano. <b>El despacho que usa ERIDU contesta en la primera entrevista.</b>" },
+
+  { t: 106, ruta: "/suspension", accion: "resultado", modulo: "Suspensión · garantía", texto:
+    "El Pleno de la Corte, en la jurisprudencia 71 de 2014, ya dijo cómo: los daños con la inflación del periodo, los perjuicios con la tasa interbancaria a veintiocho días. Dos parámetros distintos, y confundirlos cambia el resultado." },
+
+  { t: 122, ruta: "/suspension", accion: "operaciones", modulo: "Suspensión · garantía", texto:
+    "No es solo el número: es la operación completa, lista para asentarla, y la tesis con enlace para comprobarla. En cifra y en letra, como va en el escrito." },
+
+  { t: 136, ruta: "/suspension", accion: "limites", modulo: "Incidente de suspensión", texto:
+    "El incidente se trata como lo que es: cuaderno aparte, con sus plazos. Y ERIDU <b>dice lo que no sabe</b>: aquí están las contradicciones que encontré entre fuentes, y los criterios que aún no verifico." },
+
+  { t: 150, ruta: "/ocr/fb508c36-e9c6-45ac-a848-57ed7bbd1d1c", modulo: "Lectura de documentos", texto:
+    "La inteligencia artificial lee el oficio y extrae los datos. Pero el modelo <b>nunca califica su propia confianza</b>: devuelve el dato y la cita literal de dónde lo sacó, y ERIDU comprueba que esa cita exista en el texto." },
+
+  { t: 163, ruta: "/seguridad", modulo: "Seguridad y auditoría", texto:
+    "Nada entra al expediente sin que una persona lo apruebe, con su nombre y la hora. Y el cliente solo ve lo suyo — no porque la pantalla se lo esconda, sino porque la base de datos no se lo entrega." },
+
+  { t: 174, ruta: null, modulo: "Cierre", texto:
+    "ERIDU no sustituye al abogado. Cuenta el plazo y enseña la regla; calcula la garantía y enseña la operación. <b>La certeza del derecho, desde sus fundamentos.</b>" },
+];
+
+const TOTAL = 180;
+const marco = document.getElementById("marco");
+const portada = document.getElementById("portada");
+const texto = document.getElementById("texto");
+const modulo = document.getElementById("modulo");
+const reloj = document.getElementById("reloj");
+const progreso = document.getElementById("progreso");
+
+let i = -1, rutaActual = null, t0 = 0;
+
+const mmss = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+
+/* Corte limpio: apaga el marco, cambia, y lo enciende cuando ha cargado. */
+function irA(ruta) {
+  if (ruta === rutaActual) return;
+  rutaActual = ruta;
+  if (!ruta) { portada.classList.remove("fuera"); marco.classList.remove("visible"); return; }
+  marco.classList.remove("visible");
+  setTimeout(() => {
+    marco.src = ruta;
+    marco.onload = () => {
+      portada.classList.add("fuera");
+      marco.classList.add("visible");
+    };
+  }, 280);
+}
+
+/* Mismo origen: se puede operar la calculadora de verdad, en vivo. */
+function dentro() {
+  try { return marco.contentDocument; } catch (e) { return null; }
+}
+function poner(nombre, valor) {
+  const d = dentro(); if (!d) return;
+  const el = [...d.querySelectorAll("input")].find(x => x.name === nombre || x.id === nombre);
+  if (!el) return;
+  const set = Object.getOwnPropertyDescriptor(marco.contentWindow.HTMLInputElement.prototype, "value").set;
+  set.call(el, valor);
+  el.dispatchEvent(new marco.contentWindow.Event("input", { bubbles: true }));
+}
+function desplazarA(texto) {
+  const d = dentro(); if (!d) return;
+  const n = [...d.querySelectorAll("p,h2,li")].find(x => new RegExp(texto, "i").test(x.textContent));
+  if (n) n.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+const ACCIONES = {
+  llenar()      { poner("monto", "487300"); },
+  resultado()   { poner("inpc", "4.20"); poner("tiie", "10.50"); },
+  operaciones() { desplazarA("Operaciones, para asentarlas"); },
+  limites()     { desplazarA("Lo que esta herramienta no resuelve"); },
+};
+
+function pintar(e) {
+  texto.classList.add("fuera");
+  setTimeout(() => {
+    texto.innerHTML = e.texto;
+    modulo.textContent = e.modulo;
+    texto.classList.remove("fuera");
+  }, 220);
+  irA(e.ruta);
+  if (e.accion) setTimeout(() => ACCIONES[e.accion]?.(), 700);
+}
+
+function latido() {
+  const s = (Date.now() - t0) / 1000;
+  reloj.textContent = `${mmss(Math.min(s, TOTAL))} / 3:00`;
+  progreso.style.width = `${Math.min(s / TOTAL, 1) * 100}%`;
+  const n = ESCENAS.findLastIndex(e => s >= e.t);
+  if (n !== i && n >= 0) { i = n; pintar(ESCENAS[n]); }
+  if (s < TOTAL + 4) requestAnimationFrame(latido);
+}
+
+document.getElementById("btn").onclick = () => {
+  document.getElementById("arranque").classList.add("fuera");
+  t0 = Date.now();
+  latido();
+};
+</script>
+</body>
+</html>
