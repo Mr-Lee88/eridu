@@ -13,7 +13,7 @@ import { haySesionUtil } from "@/lib/token-sesion";
  * sobrescribe sola al volver a entrar.
  */
 
-const PUBLICAS = ["/ingresar", "/manual"];
+const PUBLICAS = ["/ingresar", "/jurado"];
 
 export function proxy(request: NextRequest) {
   const ruta = request.nextUrl.pathname;

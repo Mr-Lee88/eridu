@@ -34,6 +34,16 @@ export async function crearClienteServidor() {
 /** Solo para entrar y salir. Escribe las cookies de sesión. */
 export async function crearClienteDeAcceso() {
   const almacen = await cookies();
+
+  // `secure` solo cuando la conexión es de verdad https. Una cookie `secure`
+  // sobre http://localhost el navegador la descarta sin avisar, y entonces el
+  // acceso parece fallar con la contraseña correcta. Costó un rato encontrarlo.
+  const { headers } = await import("next/headers");
+  const cabeceras = await headers();
+  const anfitrion = cabeceras.get("host") ?? "";
+  const reenviado = cabeceras.get("x-forwarded-proto");
+  const esLocal = /^(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(anfitrion);
+  const esHttps = reenviado === "https" || (!esLocal && process.env.NODE_ENV === "production");
   return createServerClient(URL(), LLAVE(), {
     cookies: {
       getAll: () => almacen.getAll(),
@@ -46,7 +56,7 @@ export async function crearClienteDeAcceso() {
             ...options,
             httpOnly: true,
             sameSite: "lax",
-            secure: process.env.NODE_ENV === "production",
+            secure: esHttps,
           });
         }
       },

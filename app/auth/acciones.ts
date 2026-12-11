@@ -57,14 +57,16 @@ const DEMOSTRACION: Record<string, { correo: string; clave: string }> = {
 export async function entrarComoDemostracion(datos: FormData) {
   const quien = String(datos.get("quien") ?? "");
   const cuenta = DEMOSTRACION[quien];
-  if (!cuenta) return;
+  if (!cuenta) redirect("/ingresar?error=demo");
 
   const supabase = await crearClienteDeAcceso();
   const { error } = await supabase.auth.signInWithPassword({
     email: cuenta.correo,
     password: cuenta.clave,
   });
-  if (error) return;
+  // Antes esto devolvía en silencio y el botón parecía no hacer nada, que es
+  // la peor forma de fallar: el usuario no sabe si pulsó mal o si está roto.
+  if (error) redirect("/ingresar?error=demo");
 
   redirect("/");
 }
