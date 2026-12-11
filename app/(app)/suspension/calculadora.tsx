@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Scale, AlertTriangle, Search, Ban } from "lucide-react";
-import { estimarGarantia, pesos, PLAZO_EXHIBICION, type Entradas } from "@/lib/garantia";
+import { estimarGarantia, pesos, udisAPesos, sumarComposicion, PLAZO_EXHIBICION, type Entradas, type Composicion } from "@/lib/garantia";
 
 const campo =
   "h-10 w-full rounded-sm border border-borde bg-white px-3 text-sm text-tinta " +
@@ -25,8 +25,28 @@ export function Calculadora() {
 
   const poner = <K extends keyof Entradas>(k: K, v: Entradas[K]) => setE({ ...e, [k]: v });
 
-  const listo = e.monto_base > 0 && e.inflacion_anual > 0 && e.tiie_28_anual > 0;
-  const r = useMemo(() => (listo ? estimarGarantia(e) : null), [e, listo]);
+  // El monto base casi nunca es una cifra suelta: se compone, y a veces viene
+  // en UDIS. Así se arma en la práctica.
+  const [enUdis, setEnUdis] = useState(false);
+  const [udis, setUdis] = useState(0);
+  const [valorUdi, setValorUdi] = useState(0);
+  const [desglosar, setDesglosar] = useState(false);
+  const [comp, setComp] = useState<Composicion>({
+    suerte_principal: 0, intereses: 0, intereses_moratorios: 0, gastos_y_costas: 0,
+  });
+  const [fechaIndices, setFechaIndices] = useState("");
+
+  const montoCalculado = enUdis
+    ? udisAPesos(udis, valorUdi)
+    : desglosar
+      ? sumarComposicion(comp)
+      : e.monto_base;
+
+  const listo = montoCalculado > 0 && e.inflacion_anual > 0 && e.tiie_28_anual > 0;
+  const r = useMemo(
+    () => (listo ? estimarGarantia({ ...e, monto_base: montoCalculado }) : null),
+    [e, listo, montoCalculado],
+  );
   const bloqueado = r && !r.aplica;
 
   return (
@@ -104,13 +124,64 @@ export function Calculadora() {
               <label htmlFor="monto" className={etiqueta}>
                 Monto base — cantidad líquida en juego
               </label>
-              <input
-                id="monto" type="number" min={0} step="0.01" className={campo}
-                placeholder="487300.00"
-                onChange={(ev) => poner("monto_base", Number(ev.target.value) || 0)}
-              />
-              <p className="mt-1 text-xs text-tenue">
+
+              <div className="flex flex-wrap gap-4 mb-2">
+                <label className="flex items-center gap-1.5 text-xs text-tenue">
+                  <input type="checkbox" className="size-3.5" checked={enUdis}
+                         onChange={(ev) => { setEnUdis(ev.target.checked); setDesglosar(false); }} />
+                  La condena viene en UDIS
+                </label>
+                <label className="flex items-center gap-1.5 text-xs text-tenue">
+                  <input type="checkbox" className="size-3.5" checked={desglosar}
+                         onChange={(ev) => { setDesglosar(ev.target.checked); setEnUdis(false); }} />
+                  Desglosar el monto
+                </label>
+              </div>
+
+              {enUdis ? (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="udis" className={etiqueta}>Valor en UDIS</label>
+                    <input id="udis" type="number" min={0} step="0.000001" className={campo}
+                           placeholder="382478.214"
+                           onChange={(ev) => setUdis(Number(ev.target.value) || 0)} />
+                  </div>
+                  <div>
+                    <label htmlFor="vudi" className={etiqueta}>Valor de la UDI</label>
+                    <input id="vudi" type="number" min={0} step="0.000001" className={campo}
+                           placeholder="6.262632"
+                           onChange={(ev) => setValorUdi(Number(ev.target.value) || 0)} />
+                    <p className="mt-1 text-xs text-tenue">De la fecha. Fuente: Banxico.</p>
+                  </div>
+                </div>
+              ) : desglosar ? (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {([
+                    ["suerte_principal", "Suerte principal"],
+                    ["intereses", "Intereses"],
+                    ["intereses_moratorios", "Intereses moratorios"],
+                    ["gastos_y_costas", "Gastos y costas"],
+                  ] as const).map(([k, et]) => (
+                    <div key={k}>
+                      <label className={etiqueta}>{et}</label>
+                      <input type="number" min={0} step="0.01" className={campo}
+                             onChange={(ev) => setComp({ ...comp, [k]: Number(ev.target.value) || 0 })} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <input
+                  id="monto" type="number" min={0} step="0.01" className={campo}
+                  placeholder="487300.00"
+                  onChange={(ev) => poner("monto_base", Number(ev.target.value) || 0)}
+                />
+              )}
+
+              <p className="mt-1.5 text-xs text-tenue">
                 La condena, el crédito o lo que se deja de ejecutar.
+                {montoCalculado > 0 && (enUdis || desglosar) && (
+                  <strong className="text-tinta"> Monto base: {pesos(montoCalculado)}</strong>
+                )}
               </p>
             </div>
 
@@ -146,6 +217,17 @@ export function Calculadora() {
               </select>
             </div>
 
+            <div className="sm:col-span-2">
+              <label htmlFor="findices" className={etiqueta}>
+                Fecha en que se consultaron el INPC y la TIIE
+              </label>
+              <input id="findices" type="date" className={campo + " max-w-xs"}
+                     value={fechaIndices} onChange={(ev) => setFechaIndices(ev.target.value)} />
+              <p className="mt-1 text-xs text-tenue">
+                En la práctica se hace constar el día de la consulta en el propio auto.
+              </p>
+            </div>
+
             <div>
               <label htmlFor="meses" className={etiqueta}>Meses estimados del juicio</label>
               <input
@@ -176,9 +258,25 @@ export function Calculadora() {
               Operaciones, para asentarlas
             </p>
             <ul className="mt-1.5 space-y-1">
+              {enUdis && (
+                <li className="text-sm text-tinta tabular-nums leading-relaxed">
+                  Monto base = {udis.toLocaleString("es-MX")} UDIS × {valorUdi} = {pesos(montoCalculado)}
+                </li>
+              )}
+              {desglosar && (
+                <li className="text-sm text-tinta tabular-nums leading-relaxed">
+                  Monto base = suerte principal + intereses + moratorios + gastos y costas ={" "}
+                  {pesos(montoCalculado)}
+                </li>
+              )}
               {r.operaciones.map((o) => (
                 <li key={o} className="text-sm text-tinta tabular-nums leading-relaxed">{o}</li>
               ))}
+              {fechaIndices && (
+                <li className="text-xs text-tenue pt-1">
+                  INPC y TIIE consultados el {fechaIndices}.
+                </li>
+              )}
             </ul>
             <p className="mt-2 text-xs text-tenue">
               Fórmula del criterio obligatorio <strong>P./J. 71/2014 (10a.)</strong>, registro

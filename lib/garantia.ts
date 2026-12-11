@@ -20,6 +20,35 @@
  * peor que no dar cifra.
  */
 
+/**
+ * El monto base casi nunca es una cifra suelta: se compone. Así se arma en la
+ * práctica, y conviene que quede desglosado para poder asentarlo.
+ */
+export type Composicion = {
+  suerte_principal: number;
+  intereses: number;
+  intereses_moratorios: number;
+  gastos_y_costas: number;
+};
+
+export function sumarComposicion(c: Composicion): number {
+  return (
+    (c.suerte_principal || 0) +
+    (c.intereses || 0) +
+    (c.intereses_moratorios || 0) +
+    (c.gastos_y_costas || 0)
+  );
+}
+
+/**
+ * Cuando la condena viene en UDIS hay que convertirla a pesos con el valor de
+ * la UDI de la fecha. Es frecuente en créditos y en materia hipotecaria, y
+ * olvidarlo deja la garantía corta por un factor de seis o más.
+ */
+export function udisAPesos(udis: number, valorUdi: number): number {
+  return Math.round(udis * valorUdi * 100) / 100;
+}
+
 export type Entradas = {
   monto_base: number;
   inflacion_anual: number;
@@ -120,6 +149,9 @@ export function estimarGarantia(e: Entradas): Resultado {
 
   advertencias.push(
     "La garantía cubre daños y perjuicios por la demora, no el pago de las prestaciones reclamadas (registro 2025091).",
+  );
+  advertencias.push(
+    "Asiente de qué fecha son el INPC y la TIIE que usó: en la práctica se hace constar el día de la consulta.",
   );
 
   return { aplica: true, danos, perjuicios, garantia, operaciones, advertencias };
