@@ -32,7 +32,7 @@ export default async function Panel() {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-6xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-xs uppercase tracking-[0.2em] text-oro">Panel del despacho</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-oro-texto">Panel del despacho</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">
           {/* Se corta a dos palabras y se limpia la puntuación suelta:
               «Jurado · Legal AI Hackathon» saludaba como «Jurado ·». */}

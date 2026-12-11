@@ -8,7 +8,7 @@ const INICIAL: EstadoAgendar = {};
 
 const campo =
   "h-10 w-full rounded-sm border border-borde bg-white px-3 text-sm text-tinta " +
-  "outline-none transition-colors focus:border-abeto-claro";
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro";
 const etiqueta = "block text-[11px] uppercase tracking-wider text-tenue mb-1";
 
 export function NuevaAnotacion({
@@ -82,7 +82,7 @@ export function NuevaAnotacion({
           <label htmlFor="detalle" className={etiqueta}>Detalle (opcional)</label>
           <textarea id="detalle" name="detalle" rows={2}
                     className="w-full rounded-sm border border-borde bg-white px-3 py-2 text-sm
-                               text-tinta outline-none focus:border-abeto-claro" />
+                               text-tinta outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro focus:border-abeto-claro" />
         </div>
         <label className="sm:col-span-2 flex items-center gap-2 text-sm text-tenue">
           <input type="checkbox" name="visible_cliente" className="size-4" />

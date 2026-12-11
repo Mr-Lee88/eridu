@@ -26,7 +26,7 @@ export default async function Amparo() {
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl">
       <header className="pb-6 border-b border-borde flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Demandas de amparo</p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Demandas de amparo</p>
           <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Constructor de demandas</h1>
           <p className="mt-2 text-sm text-tenue max-w-2xl leading-relaxed">
             Arma el escrito de demanda de amparo indirecto para presentarlo. Siempre como

@@ -33,7 +33,7 @@ export default async function Plazos() {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Plazos</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Plazos</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Plazos de la Ley de Amparo</h1>
         <p className="mt-2 text-sm text-tenue max-w-3xl leading-relaxed">
           {reglas?.length ?? 0} reglas cotejadas contra el texto vigente (reforma DOF 16 de
@@ -58,7 +58,7 @@ export default async function Plazos() {
       </div>
 
       {discrepancias.length > 0 && (
-        <section className="mt-8 rounded-sm border border-[#e3d2a4] bg-[#f8f1dd] px-5 py-4">
+        <section className="mt-8 rounded-sm border border-aviso-borde bg-aviso-fondo px-5 py-4">
           <h2 className="flex items-center gap-2 text-sm font-medium text-ambar">
             <AlertTriangle className="size-4" />
             {discrepancias.length} supuestos donde las fuentes no coinciden

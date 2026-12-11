@@ -12,7 +12,7 @@ export default async function Suspension() {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Suspensión</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Suspensión</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Garantía de la suspensión</h1>
         <p className="mt-2 text-sm text-tenue max-w-2xl leading-relaxed">
           Estima lo que costaría garantizar la suspensión del acto reclamado, con la fórmula del
@@ -75,7 +75,7 @@ export default async function Suspension() {
         </details>
       </section>
 
-      <section className="mt-8 rounded-sm border border-[#e3d2a4] bg-[#f8f1dd] px-5 py-4">
+      <section className="mt-8 rounded-sm border border-aviso-borde bg-aviso-fondo px-5 py-4">
         <h2 className="flex items-center gap-2 text-sm font-medium text-ambar">
           <AlertTriangle className="size-4" />
           Lo que esta herramienta no resuelve

@@ -43,7 +43,7 @@ export async function PortalCliente({ perfil }: { perfil: Perfil }) {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Su portal</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Su portal</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta leading-snug">
           Buenas, {nombreCorto}
         </h1>
@@ -143,7 +143,7 @@ export async function PortalCliente({ perfil }: { perfil: Perfil }) {
 
       <section className="mt-9 rounded-sm border border-borde bg-superficie px-5 py-4">
         <h2 className="flex items-center gap-2 text-sm font-medium text-tinta">
-          <Info className="size-4 text-oro" />
+          <Info className="size-4 text-oro-texto" />
           Qué ve y qué no ve aquí
         </h2>
         <ul className="mt-2 space-y-1.5 text-xs text-tenue leading-relaxed">

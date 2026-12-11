@@ -8,7 +8,7 @@ import { cantidadEnLetra } from "@/lib/cantidades";
 
 const campo =
   "h-10 w-full rounded-sm border border-borde bg-white px-3 text-sm text-tinta " +
-  "outline-none transition-colors focus:border-abeto-claro";
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro";
 const etiqueta = "block text-[11px] uppercase tracking-wider text-tenue mb-1";
 
 export function Calculadora() {
@@ -102,7 +102,7 @@ export function Calculadora() {
       </section>
 
       {bloqueado && !r.aplica && (
-        <section className="rounded-sm border border-[#e3d2a4] bg-[#f8f1dd] px-5 py-4">
+        <section className="rounded-sm border border-aviso-borde bg-aviso-fondo px-5 py-4">
           <p className="flex items-start gap-2 text-sm font-medium text-ambar">
             <Ban className="size-4 shrink-0 mt-0.5" />
             No se aplica la fórmula

@@ -35,7 +35,7 @@ export default async function Expedientes() {
     <div className="px-4 sm:px-8 py-8 max-w-5xl">
       <header className="pb-6 border-b border-borde flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Expedientes</p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Expedientes</p>
           <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Asuntos del despacho</h1>
           <p className="mt-2 text-sm text-tenue">
             {activos.length} activo(s) · {otros.length} concluido(s)

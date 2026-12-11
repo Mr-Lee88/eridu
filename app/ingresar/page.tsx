@@ -42,7 +42,7 @@ export default async function Ingresar({
           </p>
         </div>
 
-        <p className="mt-12 text-xs text-white/40">
+        <p className="mt-12 text-xs text-white/55">
           Eridu, la ciudad primordial sumeria, consagrada a Enki, dios de la sabiduría.
         </p>
       </section>
@@ -56,14 +56,14 @@ export default async function Ingresar({
           </p>
 
           {error === "demo" && (
-            <p className="mt-6 rounded-sm border border-[#ddc0c0] bg-[#f6e9e9] px-4 py-3 text-sm text-rojo">
+            <p className="mt-6 rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo">
               No se pudo abrir la cuenta de demostración. Entre con correo y contraseña, o
               avísenos.
             </p>
           )}
 
           {error === "inactivo" && (
-            <p className="mt-6 rounded-sm border border-[#e3bfbf] bg-[#f8e8e8] px-4 py-3 text-sm text-rojo">
+            <p className="mt-6 rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo">
               Su cuenta existe pero está desactivada. Hable con el socio del despacho.
             </p>
           )}
@@ -73,7 +73,7 @@ export default async function Ingresar({
           {/* Acceso de un clic para el jurado del concurso. Por debajo entra
               con la misma sesión y la misma RLS: no se salta nada. */}
           <div className="mt-9 pt-7 border-t border-borde">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-oro">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">
               Legal AI Hackathon
             </p>
             <p className="mt-2 text-sm text-tenue leading-relaxed">

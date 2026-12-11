@@ -121,7 +121,7 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
           {/* Portal */}
           <section className="rounded-sm border border-borde bg-superficie px-5 py-4">
             <h2 className="flex items-center gap-2 text-sm font-medium text-tinta">
-              <KeyRound className="size-4 text-oro" />
+              <KeyRound className="size-4 text-oro-texto" />
               Acceso al portal
             </h2>
 

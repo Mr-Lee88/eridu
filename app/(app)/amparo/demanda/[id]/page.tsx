@@ -55,13 +55,13 @@ export default async function VerDemanda({ params }: { params: Promise<{ id: str
 
         <header className="mt-3 pb-5 border-b border-borde flex items-end justify-between gap-4 flex-wrap">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-oro">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">
               {d.estado === "revisada" ? "Revisada" : "Borrador"}
             </p>
             <h1 className="serif mt-1 text-2xl sm:text-3xl text-tinta">{d.titulo}</h1>
             {s.categoria && (
               <p className="mt-1.5 flex items-center gap-1.5 text-xs text-tenue">
-                <TrendingUp className="size-3.5 text-oro" />
+                <TrendingUp className="size-3.5 text-oro-texto" />
                 Clasificada como <strong>{s.categoria}</strong>
                 {s.categoria_razon && ` — ${s.categoria_razon}`}
               </p>
@@ -83,14 +83,14 @@ export default async function VerDemanda({ params }: { params: Promise<{ id: str
         </header>
 
         <div className="mt-5 space-y-3 max-w-3xl">
-          <p className="rounded-sm border border-[#ddc0c0] bg-[#f6e9e9] px-4 py-3 text-sm text-rojo leading-relaxed">
+          <p className="rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo leading-relaxed">
             <strong>Borrador para revisión y firma de abogado.</strong> Los preceptos que siguen
             son <strong>propuestas</strong>, no fundamentos verificados: confirme que cada uno
             encaja antes de presentar. ERIDU no cita tesis ni calcula la oportunidad.
           </p>
 
           {s.faltantes?.length ? (
-            <div className="rounded-sm border border-[#e3d2a4] bg-[#f8f1dd] px-4 py-3">
+            <div className="rounded-sm border border-aviso-borde bg-aviso-fondo px-4 py-3">
               <p className="flex items-center gap-2 text-sm font-medium text-ambar">
                 <AlertTriangle className="size-4" />
                 Falta esto para poder presentar

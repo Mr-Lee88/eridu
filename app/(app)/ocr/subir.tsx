@@ -32,7 +32,7 @@ export function Subir() {
       </label>
 
       {estado.error && (
-        <p role="alert" className="mt-3 rounded-sm border border-[#ddc0c0] bg-[#f6e9e9] px-4 py-3 text-sm text-rojo">
+        <p role="alert" className="mt-3 rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo">
           {estado.error}
         </p>
       )}

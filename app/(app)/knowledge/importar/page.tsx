@@ -31,7 +31,7 @@ export default async function Importar() {
       </Link>
 
       <header className="mt-3 pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Jurisprudencia y tesis</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Jurisprudencia y tesis</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Traer criterios de la Corte</h1>
         <p className="mt-2 text-sm text-tenue leading-relaxed">
           Del Repositorio Institucional del Bicentenario. En el acervo hay{" "}

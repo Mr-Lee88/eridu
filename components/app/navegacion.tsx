@@ -18,16 +18,16 @@ import type { Perfil } from "@/lib/sesion";
  * izquierda. Esto no es decoración: un abogado consulta un plazo desde el
  * teléfono en el pasillo del juzgado, y una columna fija de 15rem ahí no cabe.
  *
- * Solo lleva `ruta` lo que de verdad abre. Lo demás se marca «en obra» y no es
- * enlace: un menú que promete pantallas que no existen se descubre al primer
- * toque.
+ * Cada módulo abre una pantalla: `ruta` es obligatoria y el tipo lo exige, de
+ * modo que no se puede volver a listar aquí algo que no existe. Un menú que
+ * promete pantallas que no están se descubre al primer toque.
  */
 
 type Modulo = {
   clave: string;
   nombre: string;
   icono: React.ComponentType<{ className?: string }>;
-  ruta?: React.ComponentProps<typeof Link>["href"];
+  ruta: React.ComponentProps<typeof Link>["href"];
 };
 
 /**
@@ -76,17 +76,7 @@ function Menu_({ perfil, alNavegar }: { perfil: Perfil; alNavegar?: () => void }
         {modulos.map((m) => {
           const Icono = m.icono;
           const activo = m.ruta === ruta || (m.ruta !== "/" && ruta.startsWith(String(m.ruta)));
-          const contenido = (
-            <>
-              <Icono className="size-4 shrink-0" />
-              <span className="flex-1">{m.nombre}</span>
-              {!m.ruta && (
-                <span className="text-[10px] uppercase tracking-wide text-white/35">en obra</span>
-              )}
-            </>
-          );
-
-          return m.ruta ? (
+          return (
             <Link
               key={m.clave}
               href={m.ruta}
@@ -98,22 +88,15 @@ function Menu_({ perfil, alNavegar }: { perfil: Perfil; alNavegar?: () => void }
                   : "text-white/85 hover:bg-white/10 hover:text-white border-l-2 border-transparent")
               }
             >
-              {contenido}
+              <Icono className="size-4 shrink-0" />
+              <span className="flex-1">{m.nombre}</span>
             </Link>
-          ) : (
-            <div
-              key={m.clave}
-              className="flex items-center gap-3 px-5 py-3 text-sm text-white/35 cursor-default border-l-2 border-transparent"
-              title="Módulo del plan, todavía no construido"
-            >
-              {contenido}
-            </div>
           );
         })}
       </nav>
 
       {esCliente && (
-        <p className="px-5 pb-3 text-[11px] text-white/45 leading-relaxed">
+        <p className="px-5 pb-3 text-[11px] text-white/70 leading-relaxed">
           Está viendo su portal. Aquí solo aparecen sus asuntos y lo que su despacho decidió
           compartirle.
         </p>
@@ -121,14 +104,14 @@ function Menu_({ perfil, alNavegar }: { perfil: Perfil; alNavegar?: () => void }
 
       <div className="border-t border-white/10 px-5 py-4">
         <p className="text-sm text-white/90 truncate">{perfil.nombre}</p>
-        <p className="text-[11px] uppercase tracking-wide text-white/40 mt-0.5">
+        <p className="text-[11px] uppercase tracking-wide text-white/55 mt-0.5">
           {esCliente ? "cliente" : perfil.rol}
         </p>
         {/* Salir es POST. Nunca un enlace: Next precarga los enlaces visibles. */}
         <form action={salir} className="mt-3">
           <button
             type="submit"
-            className="text-xs text-white/50 transition-colors hover:text-white underline-offset-2 hover:underline"
+            className="text-xs text-white/60 transition-colors hover:text-white underline-offset-2 hover:underline"
           >
             Cerrar sesión
           </button>
@@ -159,7 +142,7 @@ export function Navegacion({ perfil }: { perfil: Perfil }) {
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/eridu-sello.png" alt="ERIDU" className="h-11 w-auto" />
-        <span className="ml-auto text-[10px] uppercase tracking-[0.2em] text-white/45 truncate max-w-[9rem]">
+        <span className="ml-auto text-[10px] uppercase tracking-[0.2em] text-white/70 truncate max-w-[9rem]">
           {perfil.rol}
         </span>
       </header>

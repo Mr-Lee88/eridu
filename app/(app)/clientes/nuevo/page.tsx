@@ -12,7 +12,7 @@ export default async function NuevoCliente() {
         Clientes
       </Link>
       <header className="mt-3 pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Clientes</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Clientes</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Dar de alta un cliente</h1>
         <p className="mt-2 text-sm text-tenue leading-relaxed">
           Solo el nombre es obligatorio. Lo demás se puede completar después, y el acceso al

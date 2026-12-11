@@ -23,7 +23,7 @@ export default async function NuevaDemanda() {
       </Link>
 
       <header className="mt-3 pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Demandas de amparo</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Demandas de amparo</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Construir una demanda</h1>
         <p className="mt-2 text-sm text-tenue leading-relaxed">
           Conteste lo que sepa. ERIDU redacta el borrador apoyándose en lo que hicieron{" "}

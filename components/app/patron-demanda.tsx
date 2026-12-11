@@ -44,7 +44,7 @@ export function PatronDemanda({
   return (
     <section className="rounded-sm border border-borde bg-superficie px-5 py-4">
       <header className="flex items-start gap-2.5">
-        <TrendingUp className="size-5 text-oro shrink-0 mt-0.5" />
+        <TrendingUp className="size-5 text-oro-texto shrink-0 mt-0.5" />
         <div>
           <h2 className="serif text-xl text-tinta leading-snug">
             Qué hicieron demandas parecidas
@@ -77,7 +77,7 @@ export function PatronDemanda({
       </div>
 
       {patron.suspension_de_plano ? (
-        <p className="mt-3 flex items-start gap-2 rounded-sm border border-[#e3d2a4] bg-[#f8f1dd] px-3 py-2 text-xs text-ambar leading-relaxed">
+        <p className="mt-3 flex items-start gap-2 rounded-sm border border-aviso-borde bg-aviso-fondo px-3 py-2 text-xs text-ambar leading-relaxed">
           <Scale className="size-3.5 shrink-0 mt-0.5" />
           <span>
             <strong>{patron.suspension_de_plano}</strong> pidieron suspensión de plano (art. 126).
@@ -120,7 +120,7 @@ export function PatronDemanda({
           <ul className="mt-1.5 space-y-1">
             {advertencias.map((a) => (
               <li key={a} className="flex items-start gap-1.5 text-xs text-tenue leading-relaxed">
-                <span className="text-oro mt-0.5">·</span>
+                <span className="text-oro-texto mt-0.5">·</span>
                 {a}
               </li>
             ))}
@@ -136,7 +136,7 @@ function Cifra({ etiqueta, valor, pie }: { etiqueta: string; valor: string; pie:
     <div className="rounded-sm border border-borde bg-white px-3 py-2.5">
       <p className="text-[10px] uppercase tracking-wider text-tenue">{etiqueta}</p>
       <p className="mt-0.5 text-sm text-tinta tabular-nums">{valor}</p>
-      <p className="text-xs text-oro tabular-nums">{pie}</p>
+      <p className="text-xs text-oro-texto tabular-nums">{pie}</p>
     </div>
   );
 }

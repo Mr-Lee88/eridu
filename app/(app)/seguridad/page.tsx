@@ -30,7 +30,7 @@ export default async function Seguridad() {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Seguridad y auditoría</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Seguridad y auditoría</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Quién puede ver qué</h1>
         <p className="mt-2 text-sm text-tenue max-w-2xl leading-relaxed">
           Esta pantalla no afirma que hay protección: <strong>la lee de la base de datos</strong>.
@@ -43,8 +43,8 @@ export default async function Seguridad() {
         className={
           "mt-6 rounded-sm border px-5 py-4 " +
           (desprotegidas.length === 0
-            ? "border-[#c0d7c7] bg-[#f3f8f4]"
-            : "border-[#ddc0c0] bg-[#f6e9e9]")
+            ? "border-exito-borde bg-exito-fondo"
+            : "border-error-borde bg-error-fondo")
         }
       >
         <p className="flex items-center gap-2 text-sm font-medium">
@@ -220,7 +220,7 @@ function Punto({
 }) {
   return (
     <li className="flex items-start gap-2.5">
-      <Icono className="size-4 shrink-0 mt-0.5 text-oro" />
+      <Icono className="size-4 shrink-0 mt-0.5 text-oro-texto" />
       <div>
         <p className="text-sm font-medium text-tinta leading-snug">{titulo}</p>
         <p className="mt-0.5 text-xs text-tenue leading-relaxed">{children}</p>

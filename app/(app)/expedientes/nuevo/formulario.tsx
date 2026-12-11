@@ -8,10 +8,10 @@ const INICIAL: EstadoExpediente = {};
 
 const campo =
   "h-10 w-full rounded-sm border border-borde bg-white px-3 text-sm text-tinta " +
-  "outline-none transition-colors focus:border-abeto-claro";
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro";
 const area =
   "w-full rounded-sm border border-borde bg-white px-3 py-2 text-sm text-tinta " +
-  "outline-none transition-colors focus:border-abeto-claro";
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro";
 const etiqueta = "block text-[11px] uppercase tracking-wider text-tenue mb-1";
 
 export function Formulario({
@@ -222,7 +222,7 @@ export function Formulario({
       </section>
 
       {estado.error && (
-        <p role="alert" className="rounded-sm border border-[#ddc0c0] bg-[#f6e9e9] px-4 py-3 text-sm text-rojo">
+        <p role="alert" className="rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo">
           {estado.error}
         </p>
       )}

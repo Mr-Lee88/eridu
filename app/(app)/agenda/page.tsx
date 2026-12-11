@@ -83,7 +83,7 @@ export default async function Agenda({
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-6xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Agenda</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Agenda</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Calendario del despacho</h1>
         <p className="mt-2 text-sm text-tenue">
           Audiencias, vencimientos y anotaciones. Los vencimientos vienen del cómputo de plazos y
@@ -156,7 +156,7 @@ export default async function Agenda({
                       className={
                         "mt-0.5 truncate rounded-sm px-1 text-[10px] leading-tight " +
                         (a.tipo === "vencimiento"
-                          ? "bg-[#f8f1dd] text-ambar"
+                          ? "bg-aviso-fondo text-ambar"
                           : a.tipo === "audiencia"
                             ? "bg-abeto-tenue text-abeto"
                             : "bg-white text-tenue") +
@@ -217,9 +217,9 @@ function Bloque({
 }) {
   if (!items.length) return null;
   const borde =
-    tono === "rojo" ? "border-[#ddc0c0]" : tono === "ambar" ? "border-[#e3d2a4]" : "border-borde";
+    tono === "rojo" ? "border-error-borde" : tono === "ambar" ? "border-aviso-borde" : "border-borde";
   const fondo =
-    tono === "rojo" ? "bg-[#f6e9e9]" : tono === "ambar" ? "bg-[#f8f1dd]" : "bg-superficie";
+    tono === "rojo" ? "bg-error-fondo" : tono === "ambar" ? "bg-aviso-fondo" : "bg-superficie";
 
   return (
     <div>

@@ -32,13 +32,13 @@ export function Subir() {
       </label>
 
       {estado.error && (
-        <p role="alert" className="mt-3 rounded-sm border border-[#ddc0c0] bg-[#f6e9e9] px-4 py-3 text-sm text-rojo">
+        <p role="alert" className="mt-3 rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo">
           {estado.error}
         </p>
       )}
 
       {estado.ok && (
-        <div className="mt-3 rounded-sm border border-[#c0d7c7] bg-[#f3f8f4] px-4 py-3">
+        <div className="mt-3 rounded-sm border border-exito-borde bg-exito-fondo px-4 py-3">
           <p className="flex items-center gap-2 text-sm font-medium text-verde">
             <Check className="size-4" />
             {estado.ok.total} criterio(s) en el acervo

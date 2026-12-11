@@ -51,7 +51,7 @@ export default async function Knowledge({
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Jurisprudencia y tesis</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Jurisprudencia y tesis</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Jurisprudencia y tesis</h1>
         <p className="mt-2 text-sm text-tenue max-w-2xl leading-relaxed">
           {total ?? 0} criterios de la Suprema Corte, descargados del Repositorio Institucional
@@ -69,7 +69,7 @@ export default async function Knowledge({
             defaultValue={consulta}
             placeholder="suspensión de oficio · notificación electrónica · plazo para promover"
             className="h-11 w-full rounded-sm border border-borde bg-superficie pl-10 pr-3
-                       text-sm text-tinta outline-none transition-colors focus:border-abeto-claro"
+                       text-sm text-tinta outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro"
           />
         </div>
         <button

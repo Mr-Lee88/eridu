@@ -8,10 +8,10 @@ const INICIAL: EstadoDemanda = {};
 
 const campo =
   "h-10 w-full rounded-sm border border-borde bg-white px-3 text-sm text-tinta " +
-  "outline-none transition-colors focus:border-abeto-claro";
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro";
 const area =
   "w-full rounded-sm border border-borde bg-white px-3 py-2 text-sm text-tinta leading-relaxed " +
-  "outline-none transition-colors focus:border-abeto-claro";
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro";
 const etiqueta = "block text-[11px] uppercase tracking-wider text-tenue mb-1";
 
 type Fila = { nombre: string; naturaleza: string };
@@ -75,7 +75,7 @@ export function Formulario({
 
       {/* 2. Acto reclamado, con asesoría */}
       <Bloque numero="2" titulo="Qué se reclama">
-        <div className="rounded-sm border border-[#e3d2a4] bg-[#f8f1dd] px-3.5 py-2.5 mb-3">
+        <div className="rounded-sm border border-aviso-borde bg-aviso-fondo px-3.5 py-2.5 mb-3">
           <p className="flex items-start gap-2 text-xs text-ambar leading-relaxed">
             <Info className="size-3.5 shrink-0 mt-0.5" />
             <span>
@@ -129,6 +129,7 @@ export function Formulario({
             <div key={i} className="flex gap-2">
               <input
                 className={campo + " flex-1"}
+                aria-label={`Autoridad responsable ${i + 1}: denominación del cargo`}
                 placeholder="Denominación completa del cargo"
                 value={a.nombre}
                 onChange={(e) => {
@@ -227,7 +228,7 @@ export function Formulario({
       </Bloque>
 
       {estado.error && (
-        <p role="alert" className="rounded-sm border border-[#ddc0c0] bg-[#f6e9e9] px-4 py-3 text-sm text-rojo">
+        <p role="alert" className="rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo">
           {estado.error}
         </p>
       )}
@@ -262,7 +263,7 @@ function Bloque({
   return (
     <section className="rounded-sm border border-borde bg-superficie px-5 py-4">
       <h2 className="serif text-xl text-tinta flex items-baseline gap-2.5">
-        <span className="text-sm text-oro tabular-nums">{numero}</span>
+        <span className="text-sm text-oro-texto tabular-nums">{numero}</span>
         {titulo}
       </h2>
       <div className="mt-3">{children}</div>

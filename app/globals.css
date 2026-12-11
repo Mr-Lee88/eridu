@@ -34,6 +34,12 @@
   --color-abeto-claro: #35564b;
   --color-abeto-tenue: #e8edeb;
   --color-oro: #be9b3a;
+  /* El oro del sello mide 2.4:1 sobre lino: vale para filetes y para la greca,
+     no para texto. Esta variante conserva el tono y la saturacion y baja la
+     luminosidad hasta pasar AA (4.52:1 sobre lino, 4.76:1 sobre superficie).
+     No se usa ambar en su lugar porque ambar es la señal de AVISO: un rotulo
+     no debe vestirse de advertencia. */
+  --color-oro-texto: #876d29;
   --color-oro-claro: #d8bb63;
   --color-oro-tenue: #f6f1e3;
 
@@ -42,11 +48,23 @@
   --color-ambar: #8c6115;
   --color-rojo: #8f2f2f;
 
+  /* Fondos y bordes de los paneles de estado. Estaban escritos a mano en 45
+     sitios: un cambio de tema no los alcanzaba. */
+  --color-exito-fondo: #f3f8f4;
+  --color-exito-borde: #c0d7c7;
+  --color-error-fondo: #f6e9e9;
+  --color-error-borde: #ddc0c0;
+  --color-aviso-fondo: #f8f1dd;
+  --color-aviso-borde: #e3d2a4;
+
   --font-serif: Georgia, "Times New Roman", serif;
   --font-sans: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 }
 
 :root {
+  /* ERIDU es clara a proposito: papel. Sin esto, los controles nativos
+     (selectores de fecha, barras) se pintan oscuros cuando el sistema lo esta. */
+  color-scheme: light;
   --background: var(--color-lino);
   --foreground: var(--color-texto);
 }
@@ -59,6 +77,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  /* Evita que la ultima linea de un parrafo quede con una sola palabra: el
+     navegador reparte el texto para rellenarla. */
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -110,4 +131,11 @@ h2,
     #f3e9cd 12px
   );
   border: 1px dashed #d4bc85;
+}
+
+/* El gris de marcador de posicion del navegador mide 3.3:1 y no lo elige nadie.
+   Este lo elegimos: 4.74:1 sobre blanco y 4.57:1 sobre superficie, medidos. */
+::placeholder {
+  color: #707070;
+  opacity: 1;
 }

@@ -27,7 +27,7 @@ export default async function NuevoExpediente() {
       </Link>
 
       <header className="mt-3 pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Expedientes</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Expedientes</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Abrir un expediente</h1>
       </header>
 

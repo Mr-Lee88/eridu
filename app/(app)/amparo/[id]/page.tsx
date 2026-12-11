@@ -83,7 +83,7 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
 
         <header className="mt-3 pb-5 border-b border-borde flex items-end justify-between gap-6 flex-wrap">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Amparo</p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Amparo</p>
             <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Demanda de amparo indirecto</h1>
             <p className="mt-2 text-sm text-tenue">
               Armada con los datos que usted aprobó de «{doc.nombre_original}».
@@ -94,7 +94,7 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
 
         <div className="mt-5 space-y-3 max-w-3xl">
           {sinAprobar > 0 && (
-            <p className="flex items-start gap-2 rounded-sm border border-[#e3d2a4] bg-[#f8f1dd] px-4 py-3 text-sm text-ambar">
+            <p className="flex items-start gap-2 rounded-sm border border-aviso-borde bg-aviso-fondo px-4 py-3 text-sm text-ambar">
               <AlertTriangle className="size-4 shrink-0 mt-0.5" />
               <span>
                 Hay <strong>{sinAprobar}</strong> dato(s) propuestos sin revisar. No entran al
@@ -102,7 +102,7 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
               </span>
             </p>
           )}
-          <p className="rounded-sm border border-[#ddc0c0] bg-[#f6e9e9] px-4 py-3 text-sm text-rojo leading-relaxed">
+          <p className="rounded-sm border border-error-borde bg-error-fondo px-4 py-3 text-sm text-rojo leading-relaxed">
             <strong>Esto es un borrador para revisión y firma de abogado.</strong> Los conceptos de
             violación y la oportunidad de la demanda los redacta y verifica usted: ERIDU no los
             inventa. Todo lo que aparezca como {FALTA} debe completarse antes de presentar.

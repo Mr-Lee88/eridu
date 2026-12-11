@@ -47,7 +47,7 @@ export default async function Clientes({
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl">
       <header className="pb-6 border-b border-borde flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Clientes</p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Clientes</p>
           <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Clientes del despacho</h1>
           <p className="mt-2 text-sm text-tenue">
             {clientes.length} cliente(s) · {conPortal} con portal activo
@@ -68,10 +68,11 @@ export default async function Clientes({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-tenue" />
           <input
             name="q"
+            aria-label="Buscar cliente por nombre, RFC o correo"
             defaultValue={busqueda}
             placeholder="Nombre, RFC o correo"
             className="h-10 w-full rounded-sm border border-borde bg-superficie pl-10 pr-3
-                       text-sm text-tinta outline-none transition-colors focus:border-abeto-claro"
+                       text-sm text-tinta outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro"
           />
         </div>
         <button className="h-10 px-5 rounded-sm border border-borde text-sm text-tenue hover:text-tinta">

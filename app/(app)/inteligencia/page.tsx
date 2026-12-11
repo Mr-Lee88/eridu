@@ -42,7 +42,7 @@ export default async function Inteligencia() {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-oro">Inteligencia artificial</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-oro-texto">Inteligencia artificial</p>
         <h1 className="serif mt-1 text-3xl sm:text-4xl text-tinta">Qué hace la IA aquí</h1>
         <p className="mt-2 text-sm text-tenue max-w-2xl leading-relaxed">
           En un despacho, «lo dijo la inteligencia artificial» no es una respuesta. Esta pantalla
@@ -205,7 +205,7 @@ function Regla({
 }) {
   return (
     <li className="flex items-start gap-2.5">
-      <Icono className="size-4 shrink-0 mt-0.5 text-oro" />
+      <Icono className="size-4 shrink-0 mt-0.5 text-oro-texto" />
       <div>
         <p className="text-sm font-medium text-tinta leading-snug">{titulo}</p>
         <p className="mt-0.5 text-xs text-tenue leading-relaxed">{children}</p>

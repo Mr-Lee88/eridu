@@ -7,7 +7,7 @@ const INICIAL: EstadoAcceso = {};
 
 const campo =
   "h-11 w-full rounded-sm border border-borde bg-white px-3 text-sm text-tinta " +
-  "outline-none transition-colors focus:border-abeto-claro";
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-abeto-claro transition-colors focus:border-abeto-claro";
 const etiqueta = "block text-xs uppercase tracking-wider text-tenue mb-1.5";
 
 export function Formulario() {
