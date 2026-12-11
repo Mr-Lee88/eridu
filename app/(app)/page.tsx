@@ -9,9 +9,10 @@ export default async function Panel() {
 
   // Cada consulta pasa por la RLS: un cliente que entre aquí verá solo lo suyo,
   // sin que esta pantalla tenga que filtrar nada.
-  const [{ count: asuntos }, { count: criterios }, { data: proximos }] = await Promise.all([
+  const [{ count: asuntos }, { count: criterios }, { count: demandas }, { data: proximos }] = await Promise.all([
     supabase.from("asunto").select("*", { count: "exact", head: true }).is("archivado_en", null),
     supabase.from("criterio").select("*", { count: "exact", head: true }),
+    supabase.from("demanda").select("*", { count: "exact", head: true }).is("archivada_en", null),
     supabase
       .from("plazo")
       .select("id, descripcion, vence_referencia, vence_confirmado, confirmado_en, asunto(clave, caratula)")
@@ -35,7 +36,7 @@ export default async function Panel() {
       <section className="grid gap-4 sm:grid-cols-3 mt-6">
         <Tarjeta icono={FolderOpen} etiqueta="Asuntos activos" valor={asuntos ?? 0} ruta="/expedientes" />
         <Tarjeta icono={Library} etiqueta="Tesis y criterios" valor={criterios ?? 0} ruta="/knowledge" />
-        <Tarjeta icono={Scale} etiqueta="Demandas armadas" valor="—" ruta="/ocr" />
+        <Tarjeta icono={Scale} etiqueta="Demandas armadas" valor={demandas ?? 0} ruta="/amparo" />
       </section>
 
       <section className="mt-10">
