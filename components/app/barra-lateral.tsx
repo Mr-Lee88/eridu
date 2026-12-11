@@ -32,8 +32,8 @@ const MODULOS: Modulo[] = [
   { clave: "ocr", nombre: "Lectura de documentos", icono: ScanLine, ruta: "/ocr" },
   { clave: "amparo", nombre: "Demandas de amparo", icono: Gavel, ruta: "/ocr" },
 
-  { clave: "agenda", nombre: "Agenda", icono: CalendarDays },
-  { clave: "plazos", nombre: "Plazos", icono: Timer },
+  { clave: "agenda", nombre: "Agenda", icono: CalendarDays, ruta: "/agenda" },
+  { clave: "plazos", nombre: "Plazos", icono: Timer, ruta: "/plazos" },
   { clave: "suspension", nombre: "Suspensión", icono: Scale },
   { clave: "docs", nombre: "Documentos", icono: FileText },
   { clave: "portal", nombre: "Portal del cliente", icono: Users },

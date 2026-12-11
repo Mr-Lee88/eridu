@@ -1,0 +1,552 @@
+[
+ {
+  "grupo": "1. Reglas generales de cómputo",
+  "orden": 0,
+  "actuacion": "Cómputo de plazos intraprocesales",
+  "plazo_texto": "Días hábiles",
+  "desde": "Corren desde el día siguiente al en que surte efectos la notificación; se incluye el del vencimiento. Corren para cada parte por separado.",
+  "fundamento": "Art. 22",
+  "nota": "Penal: de momento a momento, pero la promoción puede presentarse hasta las 24 h del último día (art. 21; reg. 2016872).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "1. Reglas generales de cómputo",
+  "orden": 1,
+  "actuacion": "Surtimiento de efectos",
+  "plazo_texto": "—",
+  "desde": "Autoridades: desde que quedan legalmente hechas. Demás partes: desde el día siguiente a la notificación personal o a la publicación de la lista.",
+  "fundamento": "Art. 31",
+  "nota": "Electrónica: si no se consulta en 2 días hábiles (24 h en suspensión), se tiene por hecha (art. 30).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "1. Reglas generales de cómputo",
+  "orden": 2,
+  "actuacion": "Días inhábiles",
+  "plazo_texto": "—",
+  "desde": "Sábados, domingos, 1-ene, 5-feb, 21-mar, 1 y 5-may, 14 y 16-sep, 12-oct, 20-nov, 25-dic y días en que el órgano suspenda labores.",
+  "fundamento": "Art. 19",
+  "nota": "5-feb, 21-mar y 20-nov: inhábiles pero laborables; no se dictan resoluciones (P./J. 14/2017, reg. 2015471).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "1. Reglas generales de cómputo",
+  "orden": 3,
+  "actuacion": "Promociones de término",
+  "plazo_texto": "Hasta 24:00 h",
+  "desde": "Impresas en oficialía de partes del último día; electrónicas con FIREL hasta las 24 h del vencimiento.",
+  "fundamento": "Art. 21",
+  "nota": "Electrónica: vale la fecha de envío (evidencia criptográfica).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "1. Reglas generales de cómputo",
+  "orden": 4,
+  "actuacion": "Presentación por correo",
+  "plazo_texto": "—",
+  "desde": "Si la parte reside fuera de la residencia del órgano: oficina pública de comunicaciones (Servicio Postal Mexicano) o vía electrónica.",
+  "fundamento": "Art. 23",
+  "nota": "El depósito interrumpe el plazo (P./J. 14/2015). La paquetería privada no cuenta.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 0,
+  "actuacion": "Presentar demanda (regla general)",
+  "plazo_texto": "15 días",
+  "desde": "Día siguiente a que surta efectos la notificación conforme a la ley del acto, al conocimiento o a que se ostente sabedor.",
+  "fundamento": "Arts. 17 y 18",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 1,
+  "actuacion": "Norma general autoaplicativa / extradición",
+  "plazo_texto": "30 días",
+  "desde": "Autoaplicativa: desde su entrada en vigor.",
+  "fundamento": "Art. 17-I y 18",
+  "nota": "Con motivo del primer acto de aplicación: 15 días (no coexisten).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 2,
+  "actuacion": "Sentencia penal condenatoria con prisión",
+  "plazo_texto": "Hasta 8 años",
+  "desde": "Solo el sentenciado; la víctima tiene 15 días (P./J. 47/2014).",
+  "fundamento": "Art. 17-II",
+  "nota": "Opera en amparo directo.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 3,
+  "actuacion": "Actos agrarios contra núcleos ejidales o comunales",
+  "plazo_texto": "7 años",
+  "desde": "Desde la notificación indubitable a los grupos agrarios.",
+  "fundamento": "Art. 17-III",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 4,
+  "actuacion": "Actos del art. 15 (vida, libertad fuera de procedimiento, desaparición, etc.)",
+  "plazo_texto": "Cualquier tiempo",
+  "desde": "Cualquier día y hora.",
+  "fundamento": "Arts. 17-IV y 20",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 5,
+  "actuacion": "Proveer sobre la demanda",
+  "plazo_texto": "24 horas",
+  "desde": "Desde la presentación o el turno; de inmediato en arts. 15 y 20.",
+  "fundamento": "Art. 112",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 6,
+  "actuacion": "Desahogar prevención",
+  "plazo_texto": "5 días",
+  "desde": "Si no se subsana, se tiene por no presentada.",
+  "fundamento": "Art. 114",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 7,
+  "actuacion": "Audiencia constitucional",
+  "plazo_texto": "Dentro de 30 días",
+  "desde": "Se fija en el auto admisorio; diferible hasta otros 30 por causa fundada.",
+  "fundamento": "Art. 115",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 8,
+  "actuacion": "Informe justificado",
+  "plazo_texto": "15 días (+10)",
+  "desde": "Ampliable 10 días más; entre la notificación del informe al quejoso y la audiencia deben mediar al menos 8 días.",
+  "fundamento": "Art. 117",
+  "nota": "El juez no puede reducir los 15 días (reg. 2017815).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 9,
+  "actuacion": "Informe con jurisprudencia sobre normas",
+  "plazo_texto": "3 días",
+  "desde": "Audiencia dentro de 10 días contados desde el siguiente al de la admisión.",
+  "fundamento": "Art. 118",
+  "nota": "Jurisprudencia de SCJN o Pleno Regional.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 10,
+  "actuacion": "Ampliar demanda por complementación de fundamentación y motivación",
+  "plazo_texto": "15 días",
+  "desde": "Desde el traslado del informe que complementa; se limita a lo derivado de la complementación.",
+  "fundamento": "Art. 117",
+  "nota": "Actos materialmente administrativos. Debe diferirse la audiencia.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 11,
+  "actuacion": "Ampliación de demanda",
+  "plazo_texto": "Plazos del art. 17",
+  "desde": "Fr. I: mientras no hayan transcurrido los plazos de presentación. Fr. II: actos estrechamente relacionados que no conocía, dentro de los plazos del art. 17 y siempre que no se haya celebrado la audiencia. Fuera de esos casos no procede.",
+  "fundamento": "Art. 111 (DOF 16-10-2025)",
+  "nota": "Inicio del plazo con motivo del informe: P./J. 8/2018.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 12,
+  "actuacion": "Ofrecer testimonial, pericial, inspección",
+  "plazo_texto": "5 días hábiles antes",
+  "desde": "Sin contar el del ofrecimiento ni el de la audiencia; no se amplía por diferimiento.",
+  "fundamento": "Art. 119",
+  "nota": "Faltan copias: requerir 3 días; ampliar cuestionarios y designar perito: 3 días.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 13,
+  "actuacion": "Objeción de falsedad de documento",
+  "plazo_texto": "10 días",
+  "desde": "La audiencia se reanuda dentro de 10 días; pruebas en 3 días.",
+  "fundamento": "Art. 122",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 14,
+  "actuacion": "Dictar sentencia",
+  "plazo_texto": "Máximo 90 días naturales",
+  "desde": "Desde la audiencia.",
+  "fundamento": "Art. 124 (reforma 2025)",
+  "nota": "Naturales, no hábiles.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "2. Demanda de amparo indirecto y juicio principal",
+  "orden": 15,
+  "actuacion": "Edictos al tercero",
+  "plazo_texto": "20 días",
+  "desde": "Para acreditar su entrega; desde que surte efectos el acuerdo que los pone a disposición.",
+  "fundamento": "Art. 27-III b)",
+  "nota": "P./J. 27/2015.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "3. Incidente de suspensión",
+  "orden": 0,
+  "actuacion": "Informe previo",
+  "plazo_texto": "48 horas",
+  "desde": "Desde que la notificación queda legalmente hecha.",
+  "fundamento": "Art. 138-III",
+  "nota": "Falta de informe: presunción de certeza solo para la definitiva (art. 142).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "3. Incidente de suspensión",
+  "orden": 1,
+  "actuacion": "Audiencia incidental",
+  "plazo_texto": "Dentro de 5 días",
+  "desde": "Se fija en el auto de provisional.",
+  "fundamento": "Art. 138-II",
+  "nota": "Chávez sugiere fijarla al quinto día; criterio del titular.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "3. Incidente de suspensión",
+  "orden": 2,
+  "actuacion": "Otorgar garantía",
+  "plazo_texto": "5 días",
+  "desde": "Desde que surte efectos la notificación; si no se exhibe, la suspensión deja de surtir efectos.",
+  "fundamento": "Art. 136",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "3. Incidente de suspensión",
+  "orden": 3,
+  "actuacion": "Garantía en suspensión penal (art. 166-II)",
+  "plazo_texto": "5 días",
+  "desde": "Desde la notificación de la determinación de suspensión.",
+  "fundamento": "Art. 168 (DOF 16-10-2025)",
+  "nota": "Cinco días (el comentario de la Ley Comentada dice tres). Párrafo nuevo: el incumplimiento de cualquier condición da lugar a revocar la suspensión.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "3. Incidente de suspensión",
+  "orden": 4,
+  "actuacion": "Modificar provisional por interés social",
+  "plazo_texto": "Vista 24 horas",
+  "desde": "A la persona quejosa.",
+  "fundamento": "Art. 139, párr. 2º",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "3. Incidente de suspensión",
+  "orden": 5,
+  "actuacion": "Incidente de daños por garantía o contragarantía",
+  "plazo_texto": "6 meses",
+  "desde": "Desde que surte efectos la notificación de la resolución que pone fin al juicio.",
+  "fundamento": "Art. 156",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "3. Incidente de suspensión",
+  "orden": 6,
+  "actuacion": "Suspensión en amparo directo",
+  "plazo_texto": "24 horas",
+  "desde": "La responsable resuelve desde la solicitud.",
+  "fundamento": "Art. 190",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "4. Incidentes en general",
+  "orden": 0,
+  "actuacion": "Incidente (trámite general)",
+  "plazo_texto": "Vista 3 días + audiencia en 3 días",
+  "desde": "Vista a las partes 3 días; audiencia dentro de los 3 días siguientes.",
+  "fundamento": "Art. 67",
+  "nota": "⚠ Oportunidad: comentario al art. 67 dice que no tienen plazo; la nulidad de notificaciones sí.",
+  "discrepancia": "⚠ Oportunidad: comentario al art. 67 dice que no tienen plazo; la nulidad de notificaciones sí."
+ },
+ {
+  "grupo": "4. Incidentes en general",
+  "orden": 1,
+  "actuacion": "Nulidad de notificaciones",
+  "plazo_texto": "3 días",
+  "desde": "En la siguiente actuación en que comparezca el interesado.",
+  "fundamento": "Art. 68; P./J. 23/2016",
+  "nota": "⚠ La jurisprudencia se apoya en el CFPC; el art. 2 vigente remite al CNPCF. Pendiente.",
+  "discrepancia": "⚠ La jurisprudencia se apoya en el CFPC; el art. 2 vigente remite al CNPCF. Pendiente."
+ },
+ {
+  "grupo": "4. Incidentes en general",
+  "orden": 2,
+  "actuacion": "Reposición de constancias",
+  "plazo_texto": "5 días (+5)",
+  "desde": "Para aportar copias; luego audiencia en 3 días.",
+  "fundamento": "Arts. 71-72",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 0,
+  "actuacion": "Revisión",
+  "plazo_texto": "10 días",
+  "desde": "Desde el día siguiente a que surta efectos la notificación. Por conducto del órgano que dictó la resolución; otro órgano no interrumpe.",
+  "fundamento": "Art. 86",
+  "nota": "Anticipada es oportuna (2a./J. 16/2016).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 1,
+  "actuacion": "Revisión adhesiva",
+  "plazo_texto": "5 días",
+  "desde": "Desde el día siguiente a que surta efectos la notificación de la admisión del principal.",
+  "fundamento": "Art. 82",
+  "nota": "⚠ Cilia lo cuenta desde la notificación (no desde que surte efectos). Texto legal: surte efectos.",
+  "discrepancia": "⚠ Cilia lo cuenta desde la notificación (no desde que surte efectos). Texto legal: surte efectos."
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 2,
+  "actuacion": "Revisión: copias faltantes",
+  "plazo_texto": "3 días",
+  "desde": "Requerimiento con apercibimiento de no interpuesto (salvo excepciones).",
+  "fundamento": "Art. 88",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 3,
+  "actuacion": "Revisión: remitir al tribunal",
+  "plazo_texto": "3 días",
+  "desde": "Desde que el expediente esté integrado.",
+  "fundamento": "Arts. 89-90",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 4,
+  "actuacion": "Queja (regla general)",
+  "plazo_texto": "5 días",
+  "desde": "Desde que surte efectos la notificación.",
+  "fundamento": "Art. 98",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 5,
+  "actuacion": "Queja contra suspensión de plano o provisional",
+  "plazo_texto": "2 días hábiles",
+  "desde": "Desde que surte efectos la notificación.",
+  "fundamento": "Art. 98-I",
+  "nota": "Se resuelve en 48 horas (art. 101).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 6,
+  "actuacion": "Queja por omitir tramitar la demanda (directo)",
+  "plazo_texto": "Cualquier tiempo",
+  "desde": "",
+  "fundamento": "Art. 98-II",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 7,
+  "actuacion": "Queja: señalar constancias",
+  "plazo_texto": "3 días",
+  "desde": "Las demás partes, tras notificarles la interposición.",
+  "fundamento": "Art. 101",
+  "nota": "Copias faltantes: 3 días (art. 100).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "5. Recursos",
+  "orden": 8,
+  "actuacion": "Reclamación",
+  "plazo_texto": "3 días",
+  "desde": "Desde el día siguiente a que surta efectos la notificación.",
+  "fundamento": "Art. 104",
+  "nota": "Se resuelve en 10 días (art. 105).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "6. Cumplimiento de ejecutorias",
+  "orden": 0,
+  "actuacion": "Requerimiento de cumplimiento",
+  "plazo_texto": "3 días",
+  "desde": "Ampliable con plazo razonable y estrictamente determinado (art. 192). Si demuestra que está en vías de cumplimiento, una sola ampliación más (art. 193).",
+  "fundamento": "Arts. 192-193",
+  "nota": "Multa que se determina desde luego. Párrafo nuevo 2025: antes de requerir a vinculadas, analizar si conforme a sus facultades les toca cumplir.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "6. Cumplimiento de ejecutorias",
+  "orden": 1,
+  "actuacion": "Vista con el informe de cumplimiento",
+  "plazo_texto": "3 días (directo: 10)",
+  "desde": "Al quejoso y tercero.",
+  "fundamento": "Art. 196",
+  "nota": "No apercibir con tenerlos por conformes.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "6. Cumplimiento de ejecutorias",
+  "orden": 2,
+  "actuacion": "Inconformidad",
+  "plazo_texto": "15 días",
+  "desde": "Desde que surte efectos la notificación del auto que declara cumplida la ejecutoria (o imposibilidad).",
+  "fundamento": "Art. 202",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "6. Cumplimiento de ejecutorias",
+  "orden": 3,
+  "actuacion": "Denuncia de repetición del acto",
+  "plazo_texto": "15 días",
+  "desde": "La ley no fija el inicio.",
+  "fundamento": "Art. 199",
+  "nota": "⚠ Tesis 2009887: desde que se declara cumplida; tesis de TCC: sin plazo. Pendiente.",
+  "discrepancia": "⚠ Tesis 2009887: desde que se declara cumplida; tesis de TCC: sin plazo. Pendiente."
+ },
+ {
+  "grupo": "6. Cumplimiento de ejecutorias",
+  "orden": 4,
+  "actuacion": "Informe en denuncia de repetición / resolver",
+  "plazo_texto": "3 días / 3 días",
+  "desde": "",
+  "fundamento": "Art. 199",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "6. Cumplimiento de ejecutorias",
+  "orden": 5,
+  "actuacion": "Incidente por exceso o defecto en el cumplimiento de la suspensión",
+  "plazo_texto": "Audiencia en 10 días; informe en 3",
+  "desde": "",
+  "fundamento": "Art. 208",
+  "nota": "Si se demuestra, se requiere cumplir en 24 horas (art. 209).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "7. Amparo directo",
+  "orden": 0,
+  "actuacion": "Demanda",
+  "plazo_texto": "15 días (art. 17)",
+  "desde": "Ante la responsable.",
+  "fundamento": "Arts. 17 y 176",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "7. Amparo directo",
+  "orden": 1,
+  "actuacion": "Trámite de la responsable",
+  "plazo_texto": "5 días",
+  "desde": "Certificar fechas, emplazar al tercero y rendir informe con los autos.",
+  "fundamento": "Art. 178",
+  "nota": "Copias faltantes: 5 días al promovente (art. 177).",
+  "discrepancia": null
+ },
+ {
+  "grupo": "7. Amparo directo",
+  "orden": 2,
+  "actuacion": "Proveer admisión",
+  "plazo_texto": "3 días",
+  "desde": "Presidencia del TCC.",
+  "fundamento": "Art. 179",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "7. Amparo directo",
+  "orden": 3,
+  "actuacion": "Alegatos o amparo adhesivo",
+  "plazo_texto": "15 días",
+  "desde": "Desde la notificación del auto admisorio (notificado dentro de 5 días).",
+  "fundamento": "Art. 181 (reforma 2025)",
+  "nota": "Adhesivo ante el TCC, no ante la responsable.",
+  "discrepancia": null
+ },
+ {
+  "grupo": "7. Amparo directo",
+  "orden": 4,
+  "actuacion": "Turno y proyecto",
+  "plazo_texto": "3 días / 90 días",
+  "desde": "",
+  "fundamento": "Art. 183",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "8. Notificaciones (para arrancar cómputos)",
+  "orden": 0,
+  "actuacion": "Notificar resoluciones",
+  "plazo_texto": "A más tardar al tercer día hábil",
+  "desde": "Penal: inmediatamente.",
+  "fundamento": "Art. 24",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "8. Notificaciones (para arrancar cómputos)",
+  "orden": 1,
+  "actuacion": "Citatorio personal",
+  "plazo_texto": "2 días hábiles",
+  "desde": "Si no acude, por lista.",
+  "fundamento": "Art. 27",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "8. Notificaciones (para arrancar cómputos)",
+  "orden": 2,
+  "actuacion": "Lista",
+  "plazo_texto": "Primera hora hábil del día siguiente",
+  "desde": "Fijación y publicación en el portal.",
+  "fundamento": "Art. 29",
+  "nota": null,
+  "discrepancia": null
+ },
+ {
+  "grupo": "8. Notificaciones (para arrancar cómputos)",
+  "orden": 3,
+  "actuacion": "Consulta electrónica",
+  "plazo_texto": "2 días (suspensión: 24 h)",
+  "desde": "Si no se consulta, se tiene por hecha.",
+  "fundamento": "Art. 30",
+  "nota": "2a./J. 71/2019: surte efectos al primer instante del día hábil siguiente.",
+  "discrepancia": null
+ }
+]
