@@ -9,8 +9,8 @@ export default async function Panel() {
 
   // Cada consulta pasa por la RLS: un cliente que entre aquí verá solo lo suyo,
   // sin que esta pantalla tenga que filtrar nada.
-  const [{ count: documentos }, { count: criterios }, { data: proximos }] = await Promise.all([
-    supabase.from("documento").select("*", { count: "exact", head: true }).not("texto_ocr", "is", null),
+  const [{ count: asuntos }, { count: criterios }, { data: proximos }] = await Promise.all([
+    supabase.from("asunto").select("*", { count: "exact", head: true }).is("archivado_en", null),
     supabase.from("criterio").select("*", { count: "exact", head: true }),
     supabase
       .from("plazo")
@@ -31,7 +31,7 @@ export default async function Panel() {
       </header>
 
       <section className="grid gap-4 sm:grid-cols-3 mt-6">
-        <Tarjeta icono={FolderOpen} etiqueta="Documentos leidos" valor={documentos ?? 0} ruta="/ocr" />
+        <Tarjeta icono={FolderOpen} etiqueta="Asuntos activos" valor={asuntos ?? 0} ruta="/expedientes" />
         <Tarjeta icono={Library} etiqueta="Criterios en acervo" valor={criterios ?? 0} ruta="/knowledge" />
         <Tarjeta icono={Scale} etiqueta="Demandas armadas" valor="—" ruta="/ocr" />
       </section>
@@ -92,7 +92,7 @@ function Tarjeta({
   icono: React.ComponentType<{ className?: string }>;
   etiqueta: string;
   valor: number | string;
-  ruta: string;
+  ruta: React.ComponentProps<typeof Link>["href"];
 }) {
   return (
     <Link

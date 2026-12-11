@@ -39,6 +39,36 @@ export async function entrar(_previo: EstadoAcceso, datos: FormData): Promise<Es
   redirect("/");
 }
 
+/**
+ * Acceso de un clic para el concurso.
+ *
+ * El jurado no debería teclear una contraseña para ver un demo. Esto NO abre
+ * un agujero: por debajo se usa el mismo `signInWithPassword` y la misma
+ * sesión, así que la RLS sigue mandando igual. Solo se expone la lista blanca
+ * de abajo, que son cuentas de demostración con datos inventados.
+ *
+ * La cuenta de administrador NO está aquí a propósito: esa sí lleva contraseña.
+ */
+const DEMOSTRACION: Record<string, { correo: string; clave: string }> = {
+  jurado: { correo: "jurado@eridu.mx", clave: "EriduDemo2026" },
+  cliente: { correo: "cliente@eridu.mx", clave: "EriduDemo2026" },
+};
+
+export async function entrarComoDemostracion(datos: FormData) {
+  const quien = String(datos.get("quien") ?? "");
+  const cuenta = DEMOSTRACION[quien];
+  if (!cuenta) return;
+
+  const supabase = await crearClienteDeAcceso();
+  const { error } = await supabase.auth.signInWithPassword({
+    email: cuenta.correo,
+    password: cuenta.clave,
+  });
+  if (error) return;
+
+  redirect("/");
+}
+
 export async function salir() {
   const supabase = await crearClienteDeAcceso();
   await supabase.auth.signOut();

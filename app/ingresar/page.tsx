@@ -1,4 +1,6 @@
+import { Gavel, Briefcase } from "lucide-react";
 import { Formulario } from "./formulario";
+import { entrarComoDemostracion } from "@/app/auth/acciones";
 
 export default async function Ingresar({
   searchParams,
@@ -60,6 +62,51 @@ export default async function Ingresar({
           )}
 
           <Formulario />
+
+          {/* Acceso de un clic para el jurado del concurso. Por debajo entra
+              con la misma sesión y la misma RLS: no se salta nada. */}
+          <div className="mt-9 pt-7 border-t border-borde">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-oro">
+              Legal AI Hackathon
+            </p>
+            <p className="mt-2 text-sm text-tenue leading-relaxed">
+              Entre sin contraseña y compare las dos vistas. Son los mismos datos y la misma
+              consulta: lo que cambia es quién pregunta.
+            </p>
+
+            <div className="mt-4 grid gap-2">
+              <form action={entrarComoDemostracion}>
+                <input type="hidden" name="quien" value="jurado" />
+                <button
+                  type="submit"
+                  className="w-full h-11 rounded-sm border border-abeto bg-white px-4 text-sm
+                             text-abeto transition-colors hover:bg-abeto-tenue
+                             inline-flex items-center justify-center gap-2"
+                >
+                  <Gavel className="size-4" />
+                  Entrar como jurado · ve todo el despacho
+                </button>
+              </form>
+
+              <form action={entrarComoDemostracion}>
+                <input type="hidden" name="quien" value="cliente" />
+                <button
+                  type="submit"
+                  className="w-full h-11 rounded-sm border border-borde bg-white px-4 text-sm
+                             text-tenue transition-colors hover:border-abeto-claro hover:text-tinta
+                             inline-flex items-center justify-center gap-2"
+                >
+                  <Briefcase className="size-4" />
+                  Entrar como cliente · ve solo lo suyo
+                </button>
+              </form>
+            </div>
+
+            <p className="mt-3 text-xs text-tenue leading-relaxed">
+              Todos los datos de la demostración son ficticios: ni las empresas, ni los municipios,
+              ni las personas existen.
+            </p>
+          </div>
         </div>
       </section>
     </main>

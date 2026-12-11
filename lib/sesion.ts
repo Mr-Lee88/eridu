@@ -51,10 +51,16 @@ export async function requerirSesion(): Promise<Perfil> {
   return perfil;
 }
 
-/** Solo gente del despacho. El cliente no entra aquí. */
+/**
+ * Solo gente del despacho.
+ *
+ * El cliente no necesita un portal aparte: entra a Expedientes y la RLS le
+ * devuelve únicamente los suyos. Una pantalla menos que mantener y la misma
+ * garantía, porque quien filtra es la base y no la interfaz.
+ */
 export async function requerirDespacho(): Promise<Perfil> {
   const perfil = await requerirSesion();
-  if (perfil.rol === "cliente") redirect("/portal");
+  if (perfil.rol === "cliente") redirect("/expedientes");
   return perfil;
 }
 

@@ -19,7 +19,7 @@ type Modulo = {
   clave: string;
   nombre: string;
   icono: React.ComponentType<{ className?: string }>;
-  ruta?: string;
+  ruta?: React.ComponentProps<typeof Link>["href"];
 };
 
 // Solo lleva `ruta` lo que de verdad abre. Lo demás se marca «en obra» y no
@@ -27,10 +27,11 @@ type Modulo = {
 // primer clic, y ante un jurado eso cuesta más que no tenerlas.
 const MODULOS: Modulo[] = [
   { clave: "core", nombre: "Core", icono: Building2, ruta: "/" },
+  { clave: "cases", nombre: "Expedientes", icono: FolderOpen, ruta: "/expedientes" },
   { clave: "knowledge", nombre: "Knowledge", icono: Library, ruta: "/knowledge" },
   { clave: "ocr", nombre: "OCR", icono: ScanLine, ruta: "/ocr" },
   { clave: "amparo", nombre: "Amparo", icono: Gavel, ruta: "/ocr" },
-  { clave: "cases", nombre: "Expedientes", icono: FolderOpen },
+
   { clave: "agenda", nombre: "Agenda", icono: CalendarDays },
   { clave: "plazos", nombre: "Plazos", icono: Timer },
   { clave: "suspension", nombre: "Suspensión", icono: Scale },
