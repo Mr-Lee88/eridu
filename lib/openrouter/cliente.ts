@@ -12,9 +12,15 @@ const URL_BASE = "https://openrouter.ai/api/v1/chat/completions";
 export const MODELOS = {
   /** Transcribir. Multimodal, un millón de contexto y sin costo. */
   ocr: () => process.env.OPENROUTER_MODELO_OCR ?? "meta/muse-ember-1.1:free",
-  /** Extraer campos del texto ya transcrito. */
+  /**
+   * Extraer campos del texto ya transcrito.
+   *
+   * El modelo gratuito funciona, pero razona unos 12,000 tokens para esta
+   * tarea y eso son ~50 s. Medido de punta a punta, la subida de un documento
+   * pasaba de 75 s, que en una demostración en vivo se siente eterno.
+   */
   extraccion: () =>
-    process.env.OPENROUTER_MODELO_EXTRACCION ?? "meta/muse-ember-1.1:free",
+    process.env.OPENROUTER_MODELO_EXTRACCION ?? "anthropic/claude-haiku-5.5",
   /**
    * Redactar la demanda. Aquí el modelo gratuito no conviene: razona el doble
    * y en un escrito entero eso se nota en pantalla. Medido sobre la misma

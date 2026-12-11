@@ -82,6 +82,11 @@ export default async function Revisar({ params }: { params: Promise<{ id: string
             El modelo no califica su propia confianza. Devuelve el valor y la cita literal de dónde
             lo sacó; la banda la asigna ERIDU comprobando que esa cita exista de verdad en el texto.
           </p>
+          <p className="mt-1.5 text-xs text-ambar leading-relaxed">
+            <strong>VERIFICADO quiere decir «coherente con la transcripción», no «correcto».</strong>{" "}
+            Si el escaneo se leyó mal, el dato heredará ese error y aun así saldrá verificado.
+            Contraste contra el documento, que está a la derecha.
+          </p>
 
           {!datos?.length ? (
             <p className="mt-4 rounded-sm border border-borde bg-superficie px-5 py-6 text-sm text-tenue">
