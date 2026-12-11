@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/**
+ * Paleta ERIDU.
+ *
+ * Eridu es sumeria: el lapislázuli y la arcilla son sus materiales. De ahí el
+ * azul profundo y el ocre. Es una herramienta de trabajo para un despacho, no
+ * una app de consumo: densidad alta, colores sobrios, cero modo oscuro —en un
+ * juzgado se imprime y se proyecta, y el claro es lo que se lee.
+ */
+@theme {
+  --color-lapis: #16305c;
+  --color-lapis-claro: #27508f;
+  --color-lapis-tenue: #e8edf6;
+  --color-ocre: #a8692a;
+  --color-ocre-tenue: #f6ede2;
+  --color-arcilla: #faf8f4;
+  --color-tinta: #1a1814;
+  --color-tenue: #6b6560;
+  --color-borde: #e2ddd5;
+  --color-verde: #2f6b4f;
+  --color-ambar: #9a6b16;
+  --color-rojo: #9b2c2c;
+
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+:root {
+  --background: var(--color-arcilla);
+  --foreground: var(--color-tinta);
+}
+
+* {
+  border-color: var(--color-borde);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Las bandas de confianza. El color dice de un vistazo cuánto se puede confiar,
+   pero el texto también lo dice: nunca solo por color. */
+.banda-verificado {
+  background: #e7f0ea;
+  color: var(--color-verde);
+  border: 1px solid #bcd7c6;
+}
+.banda-probable {
+  background: #fbf2dc;
+  color: var(--color-ambar);
+  border: 1px solid #e8d4a0;
+}
+.banda-posible {
+  background: #f8e8e8;
+  color: var(--color-rojo);
+  border: 1px solid #e3bfbf;
+}
+
+/* Marca de referencia no confirmada: un plazo que el sistema calculó pero que
+   nadie ha validado. Se ve distinto a propósito. */
+.referencia {
+  background: repeating-linear-gradient(
+    135deg,
+    #fbf2dc,
+    #fbf2dc 6px,
+    #f7ead0 6px,
+    #f7ead0 12px
+  );
+  border: 1px dashed #d8bc80;
+}
