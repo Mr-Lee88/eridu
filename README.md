@@ -7,6 +7,13 @@ Construida para el **Legal AI Hackathon by Lawgic**, 11 de diciembre de 2026.
 
 > La inteligencia artificial complementa el criterio del abogado. No lo sustituye.
 
+## En línea
+
+**https://eridu-hackaton88.vercel.app**
+
+Para el jurado: **https://eridu-hackaton88.vercel.app/jurado** entra directo, sin
+contraseña.
+
 ---
 
 ## Cuentas de demostración
