@@ -177,7 +177,13 @@ export default async function Revisar({ params }: { params: Promise<{ id: string
 
         {/* La transcripción literal. */}
         <section>
-          <h2 className="serif text-2xl text-tinta">Transcripción</h2>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="serif text-2xl text-tinta">Transcripción</h2>
+            <a href={`/documento/${id}`} target="_blank" rel="noreferrer"
+               className="shrink-0 text-sm text-abeto-claro hover:underline underline-offset-2">
+              Abrir el original →
+            </a>
+          </div>
           <p className="mt-1 text-xs text-tenue">
             Literal, con las erratas del original. Es contra este texto que se comprueban las citas.
           </p>
