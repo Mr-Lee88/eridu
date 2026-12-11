@@ -1,0 +1,80 @@
+#!/bin/sh
+# Arma el MP4 narrado a partir de lo que ya existe:
+#   public/narracion/NN.mp3   la voz de cada escena
+#   public/video/NN.jpg       la pantalla de esa escena
+#
+# Cada imagen dura exactamente lo que dura su voz, más un respiro. No hay que
+# cuadrar nada a mano: la duración se lee del propio MP3.
+#
+#   sh scripts/armar-video.sh            → public/video/eridu.mp4
+#
+# Requiere ffmpeg. Si no está: winget install Gyan.FFmpeg
+
+set -eu
+
+RAIZ=$(cd "$(dirname "$0")/.." && pwd)
+VOZ="$RAIZ/public/narracion"
+IMG="$RAIZ/public/video"
+TMP="$IMG/.tmp"
+SALIDA="$IMG/eridu.mp4"
+RESPIRO=1.6
+
+command -v ffmpeg >/dev/null 2>&1 || {
+  echo "Falta ffmpeg. Instálelo con:  winget install Gyan.FFmpeg" >&2
+  exit 1
+}
+
+rm -rf "$TMP"; mkdir -p "$TMP"
+
+listaVideo="$TMP/video.txt"
+listaAudio="$TMP/audio.txt"
+: > "$listaVideo"
+: > "$listaAudio"
+
+n=0
+total=0
+while [ "$n" -lt 14 ]; do
+  nn=$(printf "%02d" "$n")
+  mp3="$VOZ/$nn.mp3"
+  jpg="$IMG/$nn.jpg"
+
+  [ -f "$mp3" ] || { echo "Falta $mp3" >&2; exit 1; }
+  [ -f "$jpg" ] || { echo "Falta $jpg" >&2; exit 1; }
+
+  # Duración real de la voz, del propio archivo.
+  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$mp3")
+  dur=$(awk -v a="$d" -v r="$RESPIRO" 'BEGIN{printf "%.3f", a + r}')
+  total=$(awk -v t="$total" -v d="$dur" 'BEGIN{printf "%.3f", t + d}')
+
+  printf "file '%s'\nduration %s\n" "$jpg" "$dur" >> "$listaVideo"
+
+  # Silencio al final de cada pista para que la imagen no cambie mientras
+  # todavía se está hablando.
+  ffmpeg -v error -y -i "$mp3" -af "apad=pad_dur=$RESPIRO" -c:a libmp3lame -q:a 2 \
+    "$TMP/$nn.mp3"
+  printf "file '%s'\n" "$TMP/$nn.mp3" >> "$listaAudio"
+
+  echo "  $nn  voz ${d}s  en pantalla ${dur}s"
+  n=$((n + 1))
+done
+
+# concat exige repetir el último fotograma o se corta antes de tiempo.
+printf "file '%s'\n" "$IMG/13.jpg" >> "$listaVideo"
+
+echo "Uniendo la voz…"
+ffmpeg -v error -y -f concat -safe 0 -i "$listaAudio" -c:a aac -b:a 192k "$TMP/voz.m4a"
+
+echo "Montando el video…"
+ffmpeg -v error -y \
+  -f concat -safe 0 -i "$listaVideo" \
+  -i "$TMP/voz.m4a" \
+  -c:v libx264 -pix_fmt yuv420p -r 30 -preset medium -crf 20 \
+  -vf "scale=1280:-2:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=0x0f1714" \
+  -c:a copy -shortest -movflags +faststart \
+  "$SALIDA"
+
+rm -rf "$TMP"
+
+echo
+echo "Listo: $SALIDA"
+ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$SALIDA"
