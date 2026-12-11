@@ -39,11 +39,11 @@ const MODULOS: Modulo[] = [
 
 export function BarraLateral({ perfil }: { perfil: Perfil }) {
   return (
-    <aside className="w-60 shrink-0 bg-lapis text-white flex flex-col min-h-screen">
+    <aside className="w-60 shrink-0 bg-abeto text-white flex flex-col min-h-screen">
       <div className="px-5 py-6 border-b border-white/10">
-        <p className="text-2xl font-light tracking-tight">ERIDU</p>
-        <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/40">
-          Gestión jurídica
+        <p className="serif text-2xl tracking-tight text-oro-claro">ERIDU</p>
+        <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/40">
+          Consultores Jurídicos
         </p>
       </div>
 

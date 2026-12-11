@@ -25,7 +25,7 @@ export default async function Panel() {
     <div className="px-8 py-8 max-w-6xl">
       <header className="pb-6 border-b border-borde">
         <p className="text-xs uppercase tracking-[0.2em] text-tenue">Panel</p>
-        <h1 className="mt-1 text-3xl font-light text-tinta">
+        <h1 className="serif mt-1 text-4xl text-tinta">
           Buenas, {perfil.nombre.split(" ").slice(0, 2).join(" ")}
         </h1>
       </header>
@@ -38,19 +38,19 @@ export default async function Panel() {
 
       <section className="mt-10">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-medium text-tinta">Próximos vencimientos</h2>
-          <Link href="/plazos" className="text-sm text-lapis-claro hover:underline underline-offset-2">
+          <h2 className="serif text-2xl text-tinta">Próximos vencimientos</h2>
+          <Link href="/plazos" className="text-sm text-abeto-claro hover:underline underline-offset-2">
             Ver todos
           </Link>
         </div>
 
         {!proximos?.length ? (
-          <p className="mt-4 rounded-sm border border-borde bg-white px-5 py-8 text-center text-sm text-tenue">
+          <p className="mt-4 rounded-sm border border-borde bg-superficie px-5 py-8 text-center text-sm text-tenue">
             No hay plazos registrados todavía. Se crean desde el expediente, a partir de la
             actuación que los hace correr.
           </p>
         ) : (
-          <ul className="mt-4 divide-y divide-borde rounded-sm border border-borde bg-white">
+          <ul className="mt-4 divide-y divide-borde rounded-sm border border-borde bg-superficie">
             {proximos.map((p) => {
               const confirmado = Boolean(p.confirmado_en && p.vence_confirmado);
               const fecha = confirmado ? p.vence_confirmado : p.vence_referencia;
@@ -63,7 +63,7 @@ export default async function Panel() {
                   <span
                     className={
                       "shrink-0 rounded-sm px-2.5 py-1 text-xs tabular-nums " +
-                      (confirmado ? "bg-lapis-tenue text-lapis" : "referencia text-ambar")
+                      (confirmado ? "bg-abeto-tenue text-abeto" : "referencia text-ambar")
                     }
                   >
                     {fecha ?? "sin fecha"}
@@ -99,7 +99,7 @@ function Tarjeta({
   return (
     <Link
       href={ruta}
-      className="rounded-sm border border-borde bg-white px-5 py-4 transition-colors hover:border-lapis-claro"
+      className="rounded-sm border border-borde bg-superficie px-5 py-4 transition-colors hover:border-abeto-claro"
     >
       <div className="flex items-center gap-2 text-tenue">
         <Icono className="size-4" />

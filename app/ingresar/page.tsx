@@ -10,14 +10,20 @@ export default async function Ingresar({
   return (
     <main className="min-h-screen grid lg:grid-cols-2">
       {/* Lado de marca. En móvil se reduce a la cabecera. */}
-      <section className="bg-lapis text-white px-8 py-12 lg:px-16 lg:py-20 flex flex-col justify-between">
+      <section className="bg-abeto text-white px-8 py-12 lg:px-16 lg:py-20 flex flex-col justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-white/60">LegalTech</p>
-          <h1 className="mt-4 text-5xl lg:text-6xl font-light tracking-tight">ERIDU</h1>
-          <p className="mt-6 text-lg lg:text-xl text-white/80 max-w-md leading-relaxed">
-            El conocimiento al servicio del derecho.
+          <p className="text-[11px] uppercase tracking-[0.25em] text-oro">
+            Origen, certeza y tradición jurídica
+          </p>
+          <h1 className="serif mt-5 text-5xl lg:text-6xl tracking-tight">ERIDU</h1>
+          <p className="mt-2 text-[11px] uppercase tracking-[0.3em] text-white/50">
+            Consultores Jurídicos
+          </p>
+          <div className="greca mt-6 w-24" />
+          <p className="serif mt-7 text-2xl lg:text-3xl text-white/90 max-w-md leading-snug">
+            La certeza del derecho,
             <br />
-            <span className="text-ocre-tenue">El criterio, siempre tuyo.</span>
+            desde sus fundamentos.
           </p>
         </div>
 
@@ -26,7 +32,7 @@ export default async function Ingresar({
             Gestión de expedientes, plazos de amparo, estimación de garantías y análisis documental
             con inteligencia artificial.
           </p>
-          <p className="leading-relaxed border-l-2 border-ocre pl-4">
+          <p className="leading-relaxed border-l-2 border-oro pl-4">
             Nada que proponga la inteligencia artificial entra al expediente sin que una persona lo
             apruebe. Cada dato llega con la cita de dónde salió.
           </p>
@@ -40,7 +46,7 @@ export default async function Ingresar({
       {/* Lado del formulario. */}
       <section className="flex items-center justify-center px-8 py-16">
         <div className="w-full max-w-sm">
-          <h2 className="text-2xl font-medium text-tinta">Entrar al despacho</h2>
+          <h2 className="serif text-3xl text-tinta">Entrar al despacho</h2>
           <p className="mt-2 text-sm text-tenue">
             Acceso para el personal del despacho y para clientes con portal activo.
           </p>

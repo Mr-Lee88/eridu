@@ -2,33 +2,53 @@
 @import "tw-animate-css";
 
 /**
- * Paleta ERIDU.
+ * Identidad ERIDU Consultores Jurídicos.
  *
- * Eridu es sumeria: el lapislázuli y la arcilla son sus materiales. De ahí el
- * azul profundo y el ocre. Es una herramienta de trabajo para un despacho, no
- * una app de consumo: densidad alta, colores sobrios, cero modo oscuro —en un
- * juzgado se imprime y se proyecta, y el claro es lo que se lee.
+ * Base: «Sobriedad contemporánea» —gris lino, verde abeto como autoridad—,
+ * pero el acento es el ORO DEL SELLO, no terracota: el logo ya es oro y dos
+ * tierras cálidas distintas se estorban. Verde abeto con oro es combinación de
+ * lomo de libro jurídico.
+ *
+ * Reglas que se respetan aquí y conviene no romper:
+ * - 80 / 15 / 5: fondo claro y texto oscuro, superficies neutras, y color solo
+ *   en lo que de verdad manda.
+ * - Colores planos. Ningún degradado: el azul-a-morado es la firma de las
+ *   plantillas generadas automáticamente.
+ * - Sin modo oscuro. Esto se proyecta, se imprime y se le enseña a un cliente.
+ * - Serifas para los títulos, palo seco para el trabajo.
+ * - La rama que destaca es amparo: el tono es institucional, no de startup.
  */
 @theme {
-  --color-lapis: #16305c;
-  --color-lapis-claro: #27508f;
-  --color-lapis-tenue: #e8edf6;
-  --color-ocre: #a8692a;
-  --color-ocre-tenue: #f6ede2;
-  --color-arcilla: #faf8f4;
-  --color-tinta: #1a1814;
-  --color-tenue: #6b6560;
-  --color-borde: #e2ddd5;
-  --color-verde: #2f6b4f;
-  --color-ambar: #9a6b16;
-  --color-rojo: #9b2c2c;
+  /* 80 % — fondo y texto */
+  --color-lino: #f4f5f4;
+  --color-superficie: #fafbf9;
+  --color-texto: #1a1d1c;
+  --color-tinta: #1a1d1c; /* alias legible para el color del texto */
+  --color-tenue: #6b716d;
 
+  /* 15 % — bordes y separadores */
+  --color-borde: #d5d8d6;
+
+  /* 5 % — autoridad y acento */
+  --color-abeto: #233831;
+  --color-abeto-claro: #35564b;
+  --color-abeto-tenue: #e8edeb;
+  --color-oro: #be9b3a;
+  --color-oro-claro: #d8bb63;
+  --color-oro-tenue: #f6f1e3;
+
+  /* Señales de estado. Sobrias, nunca chillonas. */
+  --color-verde: #2f6b4f;
+  --color-ambar: #8c6115;
+  --color-rojo: #8f2f2f;
+
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-sans: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 }
 
 :root {
-  --background: var(--color-arcilla);
-  --foreground: var(--color-tinta);
+  --background: var(--color-lino);
+  --foreground: var(--color-texto);
 }
 
 * {
@@ -42,33 +62,52 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Las bandas de confianza. El color dice de un vistazo cuánto se puede confiar,
-   pero el texto también lo dice: nunca solo por color. */
-.banda-verificado {
-  background: #e7f0ea;
-  color: var(--color-verde);
-  border: 1px solid #bcd7c6;
-}
-.banda-probable {
-  background: #fbf2dc;
-  color: var(--color-ambar);
-  border: 1px solid #e8d4a0;
-}
-.banda-posible {
-  background: #f8e8e8;
-  color: var(--color-rojo);
-  border: 1px solid #e3bfbf;
+h1,
+h2,
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
-/* Marca de referencia no confirmada: un plazo que el sistema calculó pero que
-   nadie ha validado. Se ve distinto a propósito. */
+/* Greca sumeria del sello, como separador discreto. */
+.greca {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-oro) 0 2px,
+    transparent 2px 7px
+  );
+  opacity: 0.45;
+}
+
+/* Bandas de confianza. El color acompaña, pero el texto siempre lo dice:
+   nunca se informa solo por color. */
+.banda-verificado {
+  background: #e8f0ea;
+  color: var(--color-verde);
+  border: 1px solid #c0d7c7;
+}
+.banda-probable {
+  background: #f8f1dd;
+  color: var(--color-ambar);
+  border: 1px solid #e3d2a4;
+}
+.banda-posible {
+  background: #f6e9e9;
+  color: var(--color-rojo);
+  border: 1px solid #ddc0c0;
+}
+
+/* Cifra o fecha que calculó el sistema y que NADIE ha confirmado todavía.
+   El rayado dice «esto aún no es tuyo». */
 .referencia {
   background: repeating-linear-gradient(
     135deg,
-    #fbf2dc,
-    #fbf2dc 6px,
-    #f7ead0 6px,
-    #f7ead0 12px
+    #f8f1dd,
+    #f8f1dd 6px,
+    #f3e9cd 6px,
+    #f3e9cd 12px
   );
-  border: 1px dashed #d8bc80;
+  border: 1px dashed #d4bc85;
 }
