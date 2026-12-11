@@ -20,7 +20,7 @@ aWin() { printf "%s" "$1" | sed -E "s|^/([a-zA-Z])/|\1:/|"; }
 VOZ="$RAIZ/public/narracion"
 IMG="$RAIZ/public/video"
 TMP="$IMG/.tmp"
-SALIDA="$IMG/eridu.mp4"
+SALIDA="${SALIDA:-$IMG/eridu.mp4}"
 RESPIRO=1.6
 
 command -v ffmpeg >/dev/null 2>&1 || {
@@ -69,14 +69,29 @@ echo "Uniendo la voz…"
 ffmpeg -v error -y -f concat -safe 0 -i "$listaAudio" \
   -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k "$TMP/voz.m4a"
 
-echo "Montando el video…"
+# ALTO=1080 produce la version para YouTube; por defecto, 720.
+ALTO=${ALTO:-720}
+FIN=$(awk -v d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$TMP/voz.m4a")" \
+  'BEGIN{printf "%.3f", d + 1.5}')
+ANCHO=$(( ALTO * 16 / 9 ))
+
+echo "Montando el video a ${ANCHO}x${ALTO}…"
+
+# Las capturas son de 800x600: al ampliarlas el texto se ablanda, y un poco de
+# realce devuelve el filo de las letras sin que se vea artificial. En 720 no
+# hace falta porque casi no hay ampliación.
+if [ "$ALTO" -gt 720 ]; then REALCE=",unsharp=5:5:0.7:5:5:0.0"; else REALCE=""; fi
+
+# CRF bajo a propósito: YouTube vuelve a comprimir, y cuanto mejor le llegue el
+# original, mejor queda lo que la gente ve. Con pantallas fijas apenas pesa.
 ffmpeg -v error -y \
   -f concat -safe 0 -i "$listaVideo" \
   -i "$TMP/voz.m4a" \
-  -c:v libx264 -pix_fmt yuv420p -r 30 -preset medium -crf 20 \
-  -vf "scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,\
-pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=0x233831,setsar=1" \
-  -c:a copy -shortest -movflags +faststart \
+  -c:v libx264 -pix_fmt yuv420p -r 30 -preset slow -crf 16 \
+  -vf "scale=$ANCHO:$ALTO:force_original_aspect_ratio=decrease:flags=lanczos$REALCE,\
+pad=$ANCHO:$ALTO:(ow-iw)/2:(oh-ih)/2:color=0x233831,setsar=1" \
+  -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ac 2 -ar 48000 \
+  -t "$FIN" -movflags +faststart \
   "$SALIDA"
 
 rm -rf "$TMP"
