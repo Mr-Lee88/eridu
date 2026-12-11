@@ -199,13 +199,16 @@ async function preparar() {
   const { escenas } = await (await fetch("/narracion/guion.json")).json();
   ESCENAS = escenas;
 
-  const RESPIRO = 0.9;
-  const medidas = await Promise.all(escenas.map((_, n) => new Promise(ok => {
-    const a = new Audio(`/narracion/${String(n).padStart(2, "0")}.mp3`);
+  const RESPIRO = 1.6;
+  const probar = (n, ext) => new Promise(ok => {
+    const a = new Audio(`/narracion/${String(n).padStart(2, "0")}.${ext}`);
     a.preload = "auto";
     a.onloadedmetadata = () => ok(a);
     a.onerror = () => ok(null);
-  })));
+  });
+  const medidas = await Promise.all(
+    escenas.map(async (_, n) => (await probar(n, "mp3")) || (await probar(n, "wav"))),
+  );
 
   if (medidas.every(a => a && isFinite(a.duration) && a.duration > 0)) {
     conVoz = true;
