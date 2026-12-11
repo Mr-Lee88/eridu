@@ -24,7 +24,7 @@ export default async function Panel() {
   return (
     <div className="px-8 py-8 max-w-6xl">
       <header className="pb-6 border-b border-borde">
-        <p className="text-xs uppercase tracking-[0.2em] text-tenue">Panel</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-oro">Panel del despacho</p>
         <h1 className="serif mt-1 text-4xl text-tinta">
           {/* Se corta a dos palabras y se limpia la puntuación suelta:
               «Jurado · Legal AI Hackathon» saludaba como «Jurado ·». */}
@@ -34,7 +34,7 @@ export default async function Panel() {
 
       <section className="grid gap-4 sm:grid-cols-3 mt-6">
         <Tarjeta icono={FolderOpen} etiqueta="Asuntos activos" valor={asuntos ?? 0} ruta="/expedientes" />
-        <Tarjeta icono={Library} etiqueta="Criterios en acervo" valor={criterios ?? 0} ruta="/knowledge" />
+        <Tarjeta icono={Library} etiqueta="Tesis y criterios" valor={criterios ?? 0} ruta="/knowledge" />
         <Tarjeta icono={Scale} etiqueta="Demandas armadas" valor="—" ruta="/ocr" />
       </section>
 

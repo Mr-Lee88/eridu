@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 import { requerirDespacho } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/server";
+import { PatronDemanda, type Patron } from "@/components/app/patron-demanda";
 import { BotonImprimir } from "./imprimir";
 import "./demanda.css";
 
@@ -38,10 +39,22 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
 
   const { data: doc } = await supabase
     .from("documento")
-    .select("id, nombre_original")
+    .select("id, nombre_original, asunto(clave, caratula, patron_clave)")
     .eq("id", id)
     .maybeSingle();
   if (!doc) notFound();
+
+  // El patrón del tipo de demanda: lo que hicieron otras 99 reales.
+  const asunto = Array.isArray(doc.asunto) ? doc.asunto[0] : doc.asunto;
+  const clavePatron = asunto?.patron_clave ?? null;
+
+  const [{ data: patron }, { data: global }, { data: avisos }] = await Promise.all([
+    clavePatron
+      ? supabase.from("patron_demanda").select("*").eq("clave", clavePatron).maybeSingle()
+      : Promise.resolve({ data: null }),
+    supabase.from("patron_demanda").select("demandas").eq("clave", "GLOBAL").maybeSingle(),
+    supabase.from("aviso_patron").select("texto").eq("tipo", "advertencia").order("orden"),
+  ]);
 
   const { data: datos } = await supabase
     .from("dato_extraido")
@@ -94,6 +107,18 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
           </p>
         </div>
       </div>
+
+      {/* Orientación estadística. Fuera de la impresión: ayuda a redactar,
+          no forma parte del escrito que se presenta. */}
+      {patron && (
+        <div className="no-imprimir mt-6 max-w-3xl">
+          <PatronDemanda
+            patron={patron as unknown as Patron}
+            totalCorpus={global?.demandas ?? 99}
+            advertencias={(avisos ?? []).map((a) => a.texto as string)}
+          />
+        </div>
+      )}
 
       {/* ───────────── El escrito, en tamaño oficio ───────────── */}
       <div className="hoja-oficio">

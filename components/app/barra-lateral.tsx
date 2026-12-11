@@ -26,19 +26,19 @@ type Modulo = {
 // es enlace: un menú que promete pantallas que no existen se descubre en el
 // primer clic, y ante un jurado eso cuesta más que no tenerlas.
 const MODULOS: Modulo[] = [
-  { clave: "core", nombre: "Core", icono: Building2, ruta: "/" },
+  { clave: "core", nombre: "Próximos vencimientos", icono: Building2, ruta: "/" },
   { clave: "cases", nombre: "Expedientes", icono: FolderOpen, ruta: "/expedientes" },
-  { clave: "knowledge", nombre: "Knowledge", icono: Library, ruta: "/knowledge" },
-  { clave: "ocr", nombre: "OCR", icono: ScanLine, ruta: "/ocr" },
-  { clave: "amparo", nombre: "Amparo", icono: Gavel, ruta: "/ocr" },
+  { clave: "knowledge", nombre: "Jurisprudencia y tesis", icono: Library, ruta: "/knowledge" },
+  { clave: "ocr", nombre: "Lectura de documentos", icono: ScanLine, ruta: "/ocr" },
+  { clave: "amparo", nombre: "Demandas de amparo", icono: Gavel, ruta: "/ocr" },
 
   { clave: "agenda", nombre: "Agenda", icono: CalendarDays },
   { clave: "plazos", nombre: "Plazos", icono: Timer },
   { clave: "suspension", nombre: "Suspensión", icono: Scale },
   { clave: "docs", nombre: "Documentos", icono: FileText },
-  { clave: "portal", nombre: "Portal", icono: Users },
-  { clave: "intelligence", nombre: "Intelligence", icono: Sparkles },
-  { clave: "shield", nombre: "Shield", icono: ShieldCheck },
+  { clave: "portal", nombre: "Portal del cliente", icono: Users },
+  { clave: "intelligence", nombre: "Inteligencia artificial", icono: Sparkles },
+  { clave: "shield", nombre: "Seguridad y auditoría", icono: ShieldCheck },
 ];
 
 export function BarraLateral({ perfil }: { perfil: Perfil }) {

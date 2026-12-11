@@ -1,0 +1,2728 @@
+{
+ "meta": {
+  "titulo": "Aprendizajes de demandas de amparo indirecto JA 1-100/2026",
+  "organo": "Juzgado Segundo de Distrito en el Estado de Campeche",
+  "fuente": "Primera promoción de cada expediente en el SISE (Expediente Electrónico), descargada 11-12-2026; OCR; análisis estructurado por expediente",
+  "generado": "2026-12-11",
+  "registros": 99,
+  "anonimizacion": "Sin nombres de quejosos, representantes, abogados, autorizados ni terceros. Autoridades por cargo (información pública).",
+  "advertencias": [
+   "Material de trabajo para el generador de demandas; no sustituye la lectura del expediente.",
+   "La jurisprudencia listada es la que citan los promoventes: no está verificada. Cotejar registro digital antes de usarla.",
+   "Expedientes con texto truncado tienen incompletos suspensión, pruebas o petitorios; sus datos en esos rubros no son concluyentes.",
+   "No se calculan plazos: la oportunidad se registra tal como la plantea cada demanda."
+  ],
+  "calidad_texto": {
+   "truncada": 12,
+   "buena": 34,
+   "regular (ocr con errores)": 42,
+   "mala": 2,
+   "regular (ocr con errores en las primeras páginas; demanda legible)": 1,
+   "regular (ocr con errores); extra cortado en la pág. 53 de 91, la demanda continúa": 1,
+   "regular (ocr con errores; algunas páginas ilegibles); extra cortado en la pág. 58 de 105": 1,
+   "mala (ocr con muchos errores); extra cortado en la pág. 56 de 71": 1,
+   "buena (con algunas fallas de ocr); extra cortado en la pág. 55 de 64 (pág. 31 de la demanda)": 1,
+   "regular (ocr con errores en la demanda; los anexos escaneados son ilegibles)": 1,
+   "buena; extra cortado en la pág. 86 de 102 (pág. 24 de la demanda)": 2,
+   "regular (ocr con errores); extra cortado en la pág. 50 de 79": 1
+  }
+ },
+ "global": {
+  "demandas": 99,
+  "piden_suspension": 41,
+  "suspension_de_plano": 5,
+  "incompetencia_previa": 14,
+  "juicio_en_linea": 76,
+  "protesta_decir_verdad": 95,
+  "citan_jurisprudencia": 72,
+  "actos_omisivos": 55,
+  "impugnan_norma_general": 5,
+  "autoridades_por_ambito": [
+   {
+    "valor": "jurisdiccional",
+    "veces": 95
+   },
+   {
+    "valor": "estatal",
+    "veces": 67
+   },
+   {
+    "valor": "federal",
+    "veces": 62
+   },
+   {
+    "valor": "local",
+    "veces": 12
+   },
+   {
+    "valor": "otro",
+    "veces": 5
+   },
+   {
+    "valor": "municipal",
+    "veces": 4
+   }
+  ],
+  "autoridades_por_tipo": [
+   {
+    "valor": "ordenadora",
+    "veces": 123
+   },
+   {
+    "valor": "ejecutora",
+    "veces": 80
+   },
+   {
+    "valor": "no precisa",
+    "veces": 45
+   }
+  ],
+  "actos_reclamados_tipicos": [
+   "Auto que desecha la solicitud de validación de un contrato de servidumbre voluntaria de paso (art. 105 de la Ley de Hidrocarburos) tramitada en jurisdicción voluntaria, dictado en cumplimiento de una ejecutoria de amparo previa.",
+   "Omisión y dilación de tramitar la demanda laboral presentada (sin radicarla ni fijar fecha para la audiencia de conciliación, demanda y excepciones), omisión del Presidente de vigilar y ordenar las notificaciones y omisión del Actuario de notificar en plazos legales.",
+   "Suspensión de los derechos ejidales del quejoso consistentes en recibir beneficios económicos derivados del programa de bono por carbono, determinada en asamblea general de ejidatarios en el apartado de asuntos generales, sin procedimiento ni causa probada.",
+   "Omisión de emitir el laudo en juicio laboral burocrático cuya instrucción cerró en abril de 2025 (pese a solicitud de agosto de 2025) y omisión del actuario de notificarlo; inobservancia de la Ley Federal del Trabajo supletoria.",
+   "Diligencia de requerimiento de pago y embargo practicada por el actuario en ejecución de laudo laboral, derivada de un procedimiento donde, según la quejosa, no se le notificó el auto de admisión de pruebas, las fechas de desahogo ni el laudo."
+  ],
+  "preceptos_mas_invocados": [
+   {
+    "valor": "arts. 1, 14, 16 y 17 CPEUM",
+    "veces": 12
+   },
+   {
+    "valor": "arts. 14 y 16 CPEUM",
+    "veces": 8
+   },
+   {
+    "valor": "arts. 685, 686, 742, 771 y 874 Ley Federal del Trabajo",
+    "veces": 5
+   },
+   {
+    "valor": "arts. 1, 8, 14, 16 y 17 CPEUM",
+    "veces": 4
+   },
+   {
+    "valor": "arts. 8, 14, 16, 17 y 123 CPEUM",
+    "veces": 3
+   },
+   {
+    "valor": "art. 8 Convención Americana sobre Derechos Humanos",
+    "veces": 3
+   },
+   {
+    "valor": "arts. 14, 16 y 17 CPEUM",
+    "veces": 3
+   },
+   {
+    "valor": "art. 8 CADH",
+    "veces": 3
+   },
+   {
+    "valor": "arts. 685, 686 y 735 LFT (supletoria)",
+    "veces": 3
+   },
+   {
+    "valor": "arts. 1, 4, 14, 16 y 17 CPEUM",
+    "veces": 3
+   }
+  ],
+  "temas_conceptos_de_violacion": [
+   {
+    "valor": "Violación al acceso pronto a la justicia (art. 17) por omisión de acordar y fijar audiencia",
+    "veces": 5
+   },
+   {
+    "valor": "Señalamiento de audiencia a fecha lejana",
+    "veces": 2
+   },
+   {
+    "valor": "Violación al derecho de acceso a la justicia pronta y expedita (art. 17 CPEUM)",
+    "veces": 2
+   },
+   {
+    "valor": "Omisión del presidente de vigilar el impulso procesal (art. 771 LFT)",
+    "veces": 2
+   },
+   {
+    "valor": "Dilación procesal (art. 17 CPEUM, plazo razonable)",
+    "veces": 2
+   },
+   {
+    "valor": "Violación a la seguridad jurídica y legalidad; falta de fundamentación y motivación (primero)",
+    "veces": 2
+   },
+   {
+    "valor": "Violación al debido proceso legal y al principio pro persona (segundo)",
+    "veces": 2
+   },
+   {
+    "valor": "Violación a la justicia pronta y expedita y al debido proceso",
+    "veces": 2
+   },
+   {
+    "valor": "Control de convencionalidad y suplencia",
+    "veces": 2
+   },
+   {
+    "valor": "Seguridad jurídica, legalidad, fundamentación y motivación (arts. 14 y 16)",
+    "veces": 1
+   }
+  ],
+  "suspension": {
+   "tipos": [
+    {
+     "valor": "no solicita",
+     "veces": 51
+    },
+    {
+     "valor": "provisional",
+     "veces": 40
+    },
+    {
+     "valor": "definitiva",
+     "veces": 32
+    },
+    {
+     "valor": "de plano (art. 126)",
+     "veces": 5
+    }
+   ],
+   "efectos_pedidos_ejemplos": [
+    "Que se suspendan los actos de suspensión de derechos ejidales para que siga recibiendo los beneficios del bono por carbono; pide copia certificada del acuerdo.",
+    "Que las cosas se mantengan en el estado que guardan hasta que se resuelva el juicio de amparo.",
+    "Cese de la privación de libertad e incomunicación; solicita copia certificada del auto que la conceda.",
+    "Suspender las actuaciones y decretos judiciales derivados del convenio considerado ilegal.",
+    "Que la responsable no siga retrasando el procedimiento (en términos del escrito, 'procedimiento laboral', texto copiado de otro asunto)."
+   ],
+   "argumentos_ejemplos": [
+    "Solo cita los arts. 122, 124 y 131 de la Ley de Amparo; no desarrolla apariencia del buen derecho ni peligro en la demora.",
+    "Alega que por la naturaleza de la condena no se afectan derechos de terceros ni disposiciones de orden público; cita arts. 125 a 136, 154, 156 y 190 de la Ley de Amparo (preceptos de amparo directo).",
+    "Funda la petición en los arts. 1, 14, 16, 22 CPEUM y 126 de la Ley de Amparo; sin mayores argumentos."
+   ],
+   "garantia_cuando_la_piden": [
+    {
+     "valor": "no dice",
+     "veces": 36
+    },
+    {
+     "valor": "pide exención",
+     "veces": 5
+    }
+   ]
+  },
+  "estructura_frecuente": [
+   {
+    "valor": "puntos petitorios",
+    "veces": 46
+   },
+   {
+    "valor": "pruebas",
+    "veces": 35
+   },
+   {
+    "valor": "acto reclamado",
+    "veces": 24
+   },
+   {
+    "valor": "conceptos de violación",
+    "veces": 22
+   },
+   {
+    "valor": "suspensión",
+    "veces": 18
+   },
+   {
+    "valor": "antecedentes",
+    "veces": 18
+   },
+   {
+    "valor": "preceptos violados",
+    "veces": 16
+   },
+   {
+    "valor": "tercero interesado",
+    "veces": 16
+   },
+   {
+    "valor": "autoridades responsables",
+    "veces": 16
+   },
+   {
+    "valor": "concepto de violación único",
+    "veces": 13
+   },
+   {
+    "valor": "autoridad responsable",
+    "veces": 13
+   },
+   {
+    "valor": "actos reclamados",
+    "veces": 12
+   },
+   {
+    "valor": "protesta y hechos",
+    "veces": 12
+   },
+   {
+    "valor": "protesta y antecedentes",
+    "veces": 11
+   },
+   {
+    "valor": "garantías violadas",
+    "veces": 10
+   }
+  ],
+  "pruebas_frecuentes": [
+   {
+    "valor": "instrumental de actuaciones",
+    "veces": 26
+   },
+   {
+    "valor": "presuncional legal y humana",
+    "veces": 21
+   },
+   {
+    "valor": "presuncional en su doble aspecto",
+    "veces": 11
+   },
+   {
+    "valor": "instrumental pública de actuaciones",
+    "veces": 6
+   },
+   {
+    "valor": "documental pública: carta poder sellada por el tribunal",
+    "veces": 5
+   },
+   {
+    "valor": "hechos notorios",
+    "veces": 5
+   },
+   {
+    "valor": "documental pública (copias certificadas del expediente de origen y de la ejecutoria)",
+    "veces": 1
+   },
+   {
+    "valor": "documental: poder notarial (anexo 1)",
+    "veces": 1
+   }
+  ],
+  "jurisprudencia_citada_por_promoventes": [
+   {
+    "valor": "Registro digital 2019400, 2a./J. 33/2019 (10a.): AMPARO INDIRECTO. PROCEDE CONTRA DILACIONES EXCESIVAS SI TRANSCURREN MÁS DE 45 DÍAS NATURALES",
+    "veces": 5
+   },
+   {
+    "valor": "2a./J. 48/2016 (10a.): regla general de improcedencia contra omisiones intraprocesales (citada en la anterior)",
+    "veces": 5
+   },
+   {
+    "valor": "Registro 177266, IV.3o.T. J/57: JUNTAS DE CONCILIACIÓN Y ARBITRAJE. DEBEN ACATAR LO DISPUESTO EN EL ARTÍCULO 17 CONSTITUCIONAL",
+    "veces": 5
+   },
+   {
+    "valor": "Registro digital 178191, III.2o.T.157 L (tesis aislada): no procede sobreseer por cambio de situación en amparo contra dilaciones laborales",
+    "veces": 2
+   },
+   {
+    "valor": "Registro 2002351, I.4o.A.5 K (10a.): plazo razonable y carga de trabajo",
+    "veces": 2
+   },
+   {
+    "valor": "Registro 196709, I.5o.T. J/22: procede amparo indirecto contra fecha excesivamente posterior para audiencia o prueba",
+    "veces": 2
+   },
+   {
+    "valor": "2a./J. 44/2007 y 2a./J. 45/2007 (mencionadas en nota)",
+    "veces": 2
+   },
+   {
+    "valor": "Registro digital 180281, 2a./J. 148/2004 (pruebas en el procedimiento laboral; sin relación aparente con el acto reclamado)",
+    "veces": 2
+   }
+  ]
+ },
+ "categorias": [
+  {
+   "clave": "laboral_dilacion_omision",
+   "nombre": "Laboral: omisión o dilación procesal",
+   "demandas": 39,
+   "piden_suspension": 2,
+   "suspension_de_plano": 0,
+   "incompetencia_previa": 1,
+   "juicio_en_linea": 33,
+   "protesta_decir_verdad": 37,
+   "citan_jurisprudencia": 28,
+   "actos_omisivos": 37,
+   "impugnan_norma_general": 0,
+   "autoridades_por_ambito": [
+    {
+     "valor": "jurisdiccional",
+     "veces": 41
+    },
+    {
+     "valor": "estatal",
+     "veces": 33
+    },
+    {
+     "valor": "local",
+     "veces": 7
+    },
+    {
+     "valor": "federal",
+     "veces": 2
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ordenadora",
+     "veces": 40
+    },
+    {
+     "valor": "ejecutora",
+     "veces": 26
+    },
+    {
+     "valor": "no precisa",
+     "veces": 17
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Omisión y dilación de tramitar la demanda laboral presentada (sin radicarla ni fijar fecha para la audiencia de conciliación, demanda y excepciones), omisión del Presidente de vigilar y ordenar las notificaciones y omisión del Actuario de notificar en plazos legales.",
+    "Omisión de emitir el laudo en juicio laboral burocrático cuya instrucción cerró en abril de 2025 (pese a solicitud de agosto de 2025) y omisión del actuario de notificarlo; inobservancia de la Ley Federal del Trabajo supletoria.",
+    "Negativa del tribunal laboral de proveer lo necesario para desahogar en tiempo la última prueba pendiente (confesional para hechos propios) y cerrar la instrucción; negativa del actuario de practicar diligencias; negativa del Presidente de una junta especial exhortada de vigilar el cumplimiento del exhorto y de su actuario de realizar las diligencias.",
+    "Señalamiento de fecha lejana (varios meses después) para la audiencia de conciliación fijada en acuerdo de enero de 2026, abierta dilación procesal y falta de emplazamiento y notificación de la totalidad de los demandados.",
+    "Señalamiento de fecha lejana (varios meses después) para la audiencia de conciliación fijada en acuerdo de enero de 2026, abierta dilación procesal y falta de emplazamiento y notificación de la dependencia demandada."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "arts. 1, 14, 16 y 17 CPEUM",
+     "veces": 9
+    },
+    {
+     "valor": "arts. 685, 686, 742, 771 y 874 Ley Federal del Trabajo",
+     "veces": 5
+    },
+    {
+     "valor": "art. 8 Convención Americana sobre Derechos Humanos",
+     "veces": 3
+    },
+    {
+     "valor": "art. 8 CADH",
+     "veces": 3
+    },
+    {
+     "valor": "arts. 685, 686 y 735 LFT (supletoria)",
+     "veces": 3
+    },
+    {
+     "valor": "arts. 1, 14, 16, 17 y 123 apartado A CPEUM",
+     "veces": 2
+    },
+    {
+     "valor": "art. 14 Pacto Internacional de Derechos Civiles y Políticos",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 685, 686, 883 y otros de la Ley Federal del Trabajo (supletoria)",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 1, 8, 14, 16, 17, 35 fr. V y 123 CPEUM",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 1, 8, 14, 16, 17 y 123 CPEUM",
+     "veces": 2
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Violación al acceso pronto a la justicia (art. 17) por omisión de acordar y fijar audiencia",
+     "veces": 5
+    },
+    {
+     "valor": "Señalamiento de audiencia a fecha lejana",
+     "veces": 2
+    },
+    {
+     "valor": "Violación al derecho de acceso a la justicia pronta y expedita (art. 17 CPEUM)",
+     "veces": 2
+    },
+    {
+     "valor": "Omisión del presidente de vigilar el impulso procesal (art. 771 LFT)",
+     "veces": 2
+    },
+    {
+     "valor": "Dilación procesal (art. 17 CPEUM, plazo razonable)",
+     "veces": 2
+    },
+    {
+     "valor": "Violación a la justicia pronta y expedita y al debido proceso",
+     "veces": 2
+    },
+    {
+     "valor": "Control de convencionalidad y suplencia",
+     "veces": 2
+    },
+    {
+     "valor": "Violación a la tutela judicial efectiva y justicia pronta (art. 17) por dilación procesal",
+     "veces": 1
+    },
+    {
+     "valor": "Violación a la justicia pronta y expedita (art. 17) por omisión de emitir laudo",
+     "veces": 1
+    },
+    {
+     "valor": "Violación a la justicia pronta (art. 17) por omisión de desahogar la última prueba y cerrar instrucción",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "no solicita",
+      "veces": 36
+     },
+     {
+      "valor": "provisional",
+      "veces": 2
+     },
+     {
+      "valor": "definitiva",
+      "veces": 2
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Notificar de inmediato al ayuntamiento la actualización del laudo; prohibir nuevos diferimientos sin causa; ordenar al tribunal impulsar el expediente hasta ejecución con informes al juzgado; ordenar a autoridades administrativas garantizar recursos humanos y materiales; informes periódicos bajo apercibimiento."
+    ],
+    "argumentos_ejemplos": [
+     "Medida activa de tutela reforzada; no afecta interés social ni orden público, pues garantiza el cumplimiento de resoluciones del propio Estado.",
+     "Solicitud genérica con cita de arts. 124, 130 y concordantes de la Ley de Amparo, sin desarrollar apariencia del buen derecho, peligro en la demora ni efectos concretos."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 2
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "puntos petitorios",
+     "veces": 20
+    },
+    {
+     "valor": "pruebas",
+     "veces": 15
+    },
+    {
+     "valor": "conceptos de violación",
+     "veces": 11
+    },
+    {
+     "valor": "antecedentes",
+     "veces": 11
+    },
+    {
+     "valor": "concepto de violación único",
+     "veces": 8
+    },
+    {
+     "valor": "protesta y antecedentes",
+     "veces": 7
+    },
+    {
+     "valor": "actos reclamados",
+     "veces": 6
+    },
+    {
+     "valor": "protesta y hechos",
+     "veces": 6
+    },
+    {
+     "valor": "rubro y proemio con autorizados (art. 12)",
+     "veces": 5
+    },
+    {
+     "valor": "rubro y proemio con autorizados, usuario del portal y domicilio",
+     "veces": 5
+    },
+    {
+     "valor": "personalidad con carta poder",
+     "veces": 5
+    },
+    {
+     "valor": "protesta sobre documentos electrónicos",
+     "veces": 5
+    },
+    {
+     "valor": "art. 108: quejoso, responsable, acto reclamado",
+     "veces": 5
+    },
+    {
+     "valor": "fecha de notificación",
+     "veces": 5
+    },
+    {
+     "valor": "preceptos legales violados",
+     "veces": 5
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "instrumental de actuaciones",
+     "veces": 13
+    },
+    {
+     "valor": "presuncional en su doble aspecto",
+     "veces": 11
+    },
+    {
+     "valor": "documental pública: carta poder sellada por el tribunal",
+     "veces": 5
+    },
+    {
+     "valor": "instrumental pública de actuaciones",
+     "veces": 5
+    },
+    {
+     "valor": "presuncional legal y humana",
+     "veces": 5
+    },
+    {
+     "valor": "hechos notorios",
+     "veces": 5
+    },
+    {
+     "valor": "documental pública: copia autógrafa de promoción solicitando laudo",
+     "veces": 1
+    },
+    {
+     "valor": "documental pública: informe y copia certificada del expediente laboral que rindan las responsables",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "Registro digital 2019400, 2a./J. 33/2019 (10a.): AMPARO INDIRECTO. PROCEDE CONTRA DILACIONES EXCESIVAS SI TRANSCURREN MÁS DE 45 DÍAS NATURALES",
+     "veces": 5
+    },
+    {
+     "valor": "2a./J. 48/2016 (10a.): regla general de improcedencia contra omisiones intraprocesales (citada en la anterior)",
+     "veces": 5
+    },
+    {
+     "valor": "Registro 177266, IV.3o.T. J/57: JUNTAS DE CONCILIACIÓN Y ARBITRAJE. DEBEN ACATAR LO DISPUESTO EN EL ARTÍCULO 17 CONSTITUCIONAL",
+     "veces": 5
+    },
+    {
+     "valor": "Registro digital 178191, III.2o.T.157 L (tesis aislada): no procede sobreseer por cambio de situación en amparo contra dilaciones laborales",
+     "veces": 2
+    },
+    {
+     "valor": "Registro 2002351, I.4o.A.5 K (10a.): plazo razonable y carga de trabajo",
+     "veces": 2
+    },
+    {
+     "valor": "Registro 196709, I.5o.T. J/22: procede amparo indirecto contra fecha excesivamente posterior para audiencia o prueba",
+     "veces": 2
+    },
+    {
+     "valor": "2a./J. 44/2007 y 2a./J. 45/2007 (mencionadas en nota)",
+     "veces": 2
+    },
+    {
+     "valor": "Registro digital 180281, 2a./J. 148/2004 (pruebas en el procedimiento laboral; sin relación aparente con el acto reclamado)",
+     "veces": 2
+    }
+   ]
+  },
+  {
+   "clave": "administrativo",
+   "nombre": "Administrativo",
+   "demandas": 14,
+   "piden_suspension": 10,
+   "suspension_de_plano": 3,
+   "incompetencia_previa": 0,
+   "juicio_en_linea": 13,
+   "protesta_decir_verdad": 14,
+   "citan_jurisprudencia": 9,
+   "actos_omisivos": 10,
+   "impugnan_norma_general": 2,
+   "autoridades_por_ambito": [
+    {
+     "valor": "federal",
+     "veces": 32
+    },
+    {
+     "valor": "estatal",
+     "veces": 12
+    },
+    {
+     "valor": "municipal",
+     "veces": 4
+    },
+    {
+     "valor": "otro",
+     "veces": 2
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "no precisa",
+     "veces": 21
+    },
+    {
+     "valor": "ordenadora",
+     "veces": 15
+    },
+    {
+     "valor": "ejecutora",
+     "veces": 14
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Omisión de dictar resolución en el trámite de cambio de condición de estancia a visitante por razones humanitarias, presentado en noviembre de 2025, dentro del plazo de 20 días hábiles que señala la ficha del trámite.",
+    "Omisión de otorgar, asignar y entregar una concesión para explotar el servicio público de taxi de sitio (con referencia a un oficio de respuesta de enero de 2026), incumplimiento de un oficio de la secretaría de gobierno estatal que remitió la solicitud, y la consecuente imposibilidad de trabajar con su vehículo.",
+    "Omisión injustificada de instalar el servicio de suministro básico de energía eléctrica en baja tensión en un predio habitacional tras contratarlo por el portal de la empresa, y, en su caso, negativa tácita de instalar el medidor por el transcurso del tiempo sin resolución expresa.",
+    "Oficio del director de una escuela secundaria que negó modificar los horarios de clase de la docente para el ciclo escolar 2025-2026 (tras habérsele asignado de manera definitiva horas de la asignatura de historia), con aplicación retroactiva de supuestos acuerdos del Consejo Técnico Escolar; y omisión de la Secretaría y Subdirección de contestar su petición de ajustar horarios.",
+    "Omisión de admitir y pronunciarse sobre una solicitud de reconocimiento de la condición de refugiado presentada en noviembre de 2025, tras exceder el plazo legal de 45 días."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "arts. 14, 16 y 17 CPEUM",
+     "veces": 2
+    },
+    {
+     "valor": "Ley de Migración y su Reglamento (sin precisar artículos)",
+     "veces": 1
+    },
+    {
+     "valor": "'Artículo 40 de la Ficha del Trámite' (plazo de 20 días hábiles)",
+     "veces": 1
+    },
+    {
+     "valor": "tratados internacionales sobre protección judicial efectiva",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 5, 8, 14, 16, 17, 35 fr. V, 123 y 133 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 79 Ley de Amparo (suplencia por ser persona adulta mayor)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 135 y siguientes Ley de Movilidad y Seguridad Vial del Estado de Campeche (citados en anexo)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 4, 16 y 27 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 3, 8, 14, 16, 17, 103, 107 y 123 apartado B fr. VI, VII y XI CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "Ley sobre Refugiados, Protección Complementaria y Asilo Político",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Legalidad y seguridad jurídica (arts. 14 y 16)",
+     "veces": 1
+    },
+    {
+     "valor": "Debido proceso administrativo y acceso a justicia pronta (art. 17)",
+     "veces": 1
+    },
+    {
+     "valor": "Incumplimiento de la Ley de Migración, su Reglamento y la ficha del trámite",
+     "veces": 1
+    },
+    {
+     "valor": "Violación continuada y protección judicial efectiva",
+     "veces": 1
+    },
+    {
+     "valor": "Conceptos de violación no visibles por truncamiento del texto",
+     "veces": 1
+    },
+    {
+     "valor": "Derecho a una vivienda digna y a una vida digna (art. 4 CPEUM)",
+     "veces": 1
+    },
+    {
+     "valor": "Acceso a servicios públicos esenciales (art. 27 CPEUM) y dignidad humana",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de fundamentación y motivación y aplicación retroactiva",
+     "veces": 1
+    },
+    {
+     "valor": "Derechos laborales y no discriminación",
+     "veces": 1
+    },
+    {
+     "valor": "Violación a legalidad y seguridad jurídica (arts. 14 y 16 CPEUM)",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "provisional",
+      "veces": 10
+     },
+     {
+      "valor": "definitiva",
+      "veces": 9
+     },
+     {
+      "valor": "de plano (art. 126)",
+      "veces": 3
+     },
+     {
+      "valor": "no solicita",
+      "veces": 3
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Que la autoridad se abstenga de ejecutar cualquier acto que agrave la situación migratoria de la quejosa hasta que se resuelva el amparo.",
+     "Con efectos restitutorios, que la responsable instale el medidor y preste el servicio de energía eléctrica en el predio.",
+     "Que la responsable se abstenga de realizar cualquier acto que afecte o agrave su situación migratoria mientras se resuelve el amparo.",
+     "Efectos restitutorios provisionales: que se dé resolución a la regularización y se expida la tarjeta de visitante por razones humanitarias.",
+     "Que la escuela permita continuar estudiando, asistir a clases, presentar exámenes, recibir calificaciones y concluir trámites sin exigir CURP; que las responsables se abstengan de interrumpir o limitar el derecho a la educación."
+    ],
+    "argumentos_ejemplos": [
+     "No desarrolla apariencia del buen derecho, peligro en la demora ni interés social; la suspensión de plano se invoca sin citar artículo.",
+     "Evitar daños de difícil reparación a la vida digna y a servicios básicos; sostiene que no se afecta interés social ni orden público; arts. 128, 129 y 131 LA.",
+     "No desarrolla apariencia del buen derecho, peligro en la demora ni interés social; invoca incertidumbre jurídica y el principio de no devolución."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 8
+     },
+     {
+      "valor": "pide exención",
+      "veces": 2
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "puntos petitorios",
+     "veces": 9
+    },
+    {
+     "valor": "pruebas",
+     "veces": 8
+    },
+    {
+     "valor": "tercero interesado",
+     "veces": 5
+    },
+    {
+     "valor": "suspensión",
+     "veces": 5
+    },
+    {
+     "valor": "conceptos de violación",
+     "veces": 4
+    },
+    {
+     "valor": "acto reclamado",
+     "veces": 4
+    },
+    {
+     "valor": "autoridades responsables",
+     "veces": 3
+    },
+    {
+     "valor": "protesta y hechos",
+     "veces": 3
+    },
+    {
+     "valor": "viii pruebas",
+     "veces": 2
+    },
+    {
+     "valor": "antecedentes",
+     "veces": 2
+    },
+    {
+     "valor": "autoridad responsable",
+     "veces": 2
+    },
+    {
+     "valor": "hechos con protesta",
+     "veces": 2
+    },
+    {
+     "valor": "nombre y domicilio del quejoso",
+     "veces": 2
+    },
+    {
+     "valor": "preceptos violados",
+     "veces": 2
+    },
+    {
+     "valor": "vii conceptos de violación",
+     "veces": 2
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "presuncional legal y humana",
+     "veces": 9
+    },
+    {
+     "valor": "instrumental de actuaciones",
+     "veces": 8
+    },
+    {
+     "valor": "documental pública y privada: acuse y constancia del trámite",
+     "veces": 1
+    },
+    {
+     "valor": "documentales digitalizadas insertas en el cuerpo de la demanda: constancias sindicales, solicitud de concesión, oficio de remisión, factura de vehículo (con protesta de ser copia íntegra e inalterada)",
+     "veces": 1
+    },
+    {
+     "valor": "documental: constancia de presentación de la solicitud",
+     "veces": 1
+    },
+    {
+     "valor": "documental privada (número único de trámite y seguimiento)",
+     "veces": 1
+    },
+    {
+     "valor": "documental privada (constancia escolar)",
+     "veces": 1
+    },
+    {
+     "valor": "documental: escritura pública que acredita la representación",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "Registro digital 2005258, 2a. CXXVI/2013: suplencia de la queja deficiente conforme al marco de derechos humanos",
+     "veces": 1
+    },
+    {
+     "valor": "Registro 2009452 (rubro no legible por OCR)",
+     "veces": 1
+    },
+    {
+     "valor": "Registro 2029378, P./J. 6/2024 (11a.): valor de documentos digitalizados sin protesta de decir verdad (carga de acreditar interés)",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis 1a. CCXXIV/2015 (10a.): ADULTOS MAYORES. GRUPO VULNERABLE QUE MERECE ESPECIAL PROTECCIÓN [registro digital no visible]",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis aislada XVI.1o.A.176 A (10a.), registro digital 2018999: COMISIÓN FEDERAL DE ELECTRICIDAD. ES AUTORIDAD RESPONSABLE PARA EFECTOS DEL JUICIO DE AMPARO, CUANDO SE LE RECLAMA LA NEGATIVA A CELEBRAR UN CONTRATO DE SUMINISTRO DE ENERGÍA ELÉCTRICA",
+     "veces": 1
+    },
+    {
+     "valor": "Jurisprudencia de la Primera Sala, registro digital 2021263: SUSPENSIÓN. LA NATURALEZA OMISIVA DEL ACTO RECLAMADO NO IMPIDE SU PROCEDENCIA",
+     "veces": 1
+    },
+    {
+     "valor": "Pleno Regional, registro digital 2029769: SUSPENSIÓN PROVISIONAL. PROCEDE CON EFECTOS RESTITUTORIOS CONTRA LA OMISIÓN O NEGATIVA DEL INSTITUTO NACIONAL DE MIGRACIÓN DE ENTREGAR LA TARJETA DE VISITANTE POR RAZONES HUMANITARIAS Y ASIGNAR LA CURP",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis aislada 1a. IV/2014 (10a.), registro digital 2005401: DERECHO FUNDAMENTAL AL DEBIDO PROCESO. ELEMENTOS QUE LO INTEGRAN",
+     "veces": 1
+    }
+   ]
+  },
+  {
+   "clave": "laboral_otros_actos",
+   "nombre": "Laboral: otros actos (embargo, huelga, acuerdos)",
+   "demandas": 13,
+   "piden_suspension": 9,
+   "suspension_de_plano": 0,
+   "incompetencia_previa": 7,
+   "juicio_en_linea": 10,
+   "protesta_decir_verdad": 12,
+   "citan_jurisprudencia": 12,
+   "actos_omisivos": 0,
+   "impugnan_norma_general": 2,
+   "autoridades_por_ambito": [
+    {
+     "valor": "jurisdiccional",
+     "veces": 17
+    },
+    {
+     "valor": "federal",
+     "veces": 14
+    },
+    {
+     "valor": "otro",
+     "veces": 1
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ordenadora",
+     "veces": 22
+    },
+    {
+     "valor": "ejecutora",
+     "veces": 8
+    },
+    {
+     "valor": "no precisa",
+     "veces": 2
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Diligencia de requerimiento de pago y embargo practicada por el actuario en ejecución de laudo laboral, derivada de un procedimiento donde, según la quejosa, no se le notificó el auto de admisión de pruebas, las fechas de desahogo ni el laudo.",
+    "Audiencia de conciliación de junio de 2025 que determinó el estallamiento de huelga; resolución de junio de 2025 del secretario instructor que declaró el estallamiento y la suspensión de labores y requirió informes para el amarre de dos embarcaciones; la inminente ejecución de la orden de amarre (art. 466 fr. I LFT); y, como norma general heteroaplicativa, el art. 466 fr. I de la Ley Federal del Trabajo (proceso legislativo, promulgación y publicación) en su primer acto de aplicación.",
+    "Acuerdo dictado en juicio laboral burocrático que ordena girar oficio a una institución bancaria para trabar (embargar) la cuenta bancaria del municipio quejoso por una suma de varios millones de pesos, y los actos de ejecución derivados.",
+    "Orden verbal del presidente del tribunal laboral burocrático, emitida en enero de 2026, de no poner a disposición de la trabajadora ejecutante las cuentas bancarias embargadas a un municipio (hasta por varios millones de pesos) para cumplir un laudo en ejecución.",
+    "Ejecución inminente, ordenada en auto de enero de 2026, de la cantidad fijada por concepto de 'subsistencia' en un juicio laboral, sin esperar la resolución de un recurso de queja pendiente ante un tribunal colegiado contra la interlocutoria que negó la suspensión en el amparo directo del quejoso."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "arts. 14 y 16 CPEUM",
+     "veces": 3
+    },
+    {
+     "valor": "arts. 8, 14, 16, 17 y 123 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 692 Ley Federal del Trabajo (citado como inexactamente aplicado)",
+     "veces": 1
+    },
+    {
+     "valor": "art. 1o. CPEUM (principio pro persona)",
+     "veces": 1
+    },
+    {
+     "valor": "art. 466 fr. I LFT (inconstitucional y mal interpretado)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 207 y 466 LFT (indebida aplicación)",
+     "veces": 1
+    },
+    {
+     "valor": "principios de legalidad, seguridad jurídica y confianza legítima",
+     "veces": 1
+    },
+    {
+     "valor": "art. 16 CPEUM (fundamentación y motivación)",
+     "veces": 1
+    },
+    {
+     "valor": "art. 115 fr. III CPEUM (invocado para destino de recursos)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 14, 16, 17 y 123 CPEUM",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Falta de notificación del auto de admisión de pruebas, fechas de desahogo y laudo",
+     "veces": 1
+    },
+    {
+     "valor": "Ilegalidad de la diligencia de requerimiento y embargo",
+     "veces": 1
+    },
+    {
+     "valor": "Discriminación a persona moral e interpretación pro persona",
+     "veces": 1
+    },
+    {
+     "valor": "Indebida fundamentación y motivación (primero)",
+     "veces": 1
+    },
+    {
+     "valor": "Inconstitucionalidad por interpretación implícita del art. 466 fr. I último párrafo LFT (segundo)",
+     "veces": 1
+    },
+    {
+     "valor": "Ausencia absoluta de fundamentación y motivación del acuerdo",
+     "veces": 1
+    },
+    {
+     "valor": "Conceptos adicionales no visibles",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de fundamentación y motivación (arts. 14 y 16 CPEUM)",
+     "veces": 1
+    },
+    {
+     "valor": "Acceso efectivo a la justicia y ejecución de sentencias (art. 17 CPEUM)",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al acceso a la justicia (art. 17 CPEUM)",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "provisional",
+      "veces": 9
+     },
+     {
+      "valor": "definitiva",
+      "veces": 7
+     },
+     {
+      "valor": "no solicita",
+      "veces": 2
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Que las cosas se mantengan en el estado que guardan hasta que se resuelva el juicio de amparo.",
+     "Impedir la ejecución de la orden de amarre y los efectos de la huelga sobre las embarcaciones (acto inminente); detalle no leído.",
+     "Que se ordene a la responsable instruir a las instituciones bancarias para poner a disposición de la quejosa, hasta por el monto del embargo, el numerario embargado al municipio en el juicio laboral.",
+     "Con efectos restitutorios, que el tribunal responsable no ejecute el requerimiento de pago y apercibimiento de embargo hasta que se resuelva la queja pendiente.",
+     "Suspender la ejecución del requerimiento de pago por subsistencia derivado de la interlocutoria."
+    ],
+    "argumentos_ejemplos": [
+     "Alega que por la naturaleza de la condena no se afectan derechos de terceros ni disposiciones de orden público; cita arts. 125 a 136, 154, 156 y 190 de la Ley de Amparo (preceptos de amparo directo).",
+     "Desarrolla en la sección de procedencia que el acto es inminente (existencia indudable, requisitos de certeza); la sección X de suspensión queda fuera del texto leído.",
+     "Funda la medida en tutela cautelar efectiva, que puede adelantar efectos de la sentencia para preservar la materia del juicio; sostiene que el embargo asegura la ejecución del laudo y su prelación frente a otros acreedores; invoca jurisprudencia sobre efectos restitutorios provisionales."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 6
+     },
+     {
+      "valor": "pide exención",
+      "veces": 3
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "suspensión",
+     "veces": 5
+    },
+    {
+     "valor": "pruebas",
+     "veces": 5
+    },
+    {
+     "valor": "puntos petitorios",
+     "veces": 5
+    },
+    {
+     "valor": "conceptos de violación",
+     "veces": 4
+    },
+    {
+     "valor": "tercero interesado",
+     "veces": 4
+    },
+    {
+     "valor": "autoridades responsables",
+     "veces": 4
+    },
+    {
+     "valor": "antecedentes bajo protesta",
+     "veces": 4
+    },
+    {
+     "valor": "actos reclamados",
+     "veces": 3
+    },
+    {
+     "valor": "oportunidad",
+     "veces": 3
+    },
+    {
+     "valor": "antecedentes",
+     "veces": 3
+    },
+    {
+     "valor": "preceptos violados",
+     "veces": 3
+    },
+    {
+     "valor": "rubro y proemio con personería",
+     "veces": 2
+    },
+    {
+     "valor": "nombre y domicilio de la quejosa",
+     "veces": 2
+    },
+    {
+     "valor": "conceptos de violación (dos)",
+     "veces": 2
+    },
+    {
+     "valor": "suspensión del acto reclamado",
+     "veces": 2
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "presuncional legal y humana",
+     "veces": 3
+    },
+    {
+     "valor": "instrumental de actuaciones",
+     "veces": 2
+    },
+    {
+     "valor": "remisión de autos originales del juicio laboral y demanda (amparo directo)",
+     "veces": 1
+    },
+    {
+     "valor": "contratos de servicios, convenios modificatorios y contratos de fletamento (anexos)",
+     "veces": 1
+    },
+    {
+     "valor": "expedientes completos de los dos procedimientos de huelga",
+     "veces": 1
+    },
+    {
+     "valor": "hecho notorio (constancias en sise)",
+     "veces": 1
+    },
+    {
+     "valor": "documentales de informes de la empresa estatal",
+     "veces": 1
+    },
+    {
+     "valor": "documental: instrumento notarial de personalidad y certificación del secretario del ayuntamiento sobre destino de recursos (anexos)",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "Registro 2008584, P./J. 1/2015 (10a.): interpretación más favorable aplicable a personas morales",
+     "veces": 1
+    },
+    {
+     "valor": "Registro 160589, P. LXVII/2011 (9a.): control de convencionalidad ex officio",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis sobre embargo como acto de ejecución irreparable (amparo en revisión 562/99, Segunda Sala)",
+     "veces": 1
+    },
+    {
+     "valor": "2a. CXXII/96 (registro 199522): revisión de actos de ejecución arts. 849 y 850 LFT, no es necesario agotarla",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis sobre actos en el juicio de imposible reparación (Primer Tribunal Colegiado en Materia Civil del Tercer Circuito)",
+     "veces": 1
+    },
+    {
+     "valor": "ACTOS INMINENTES, CONCEPTO DE",
+     "veces": 1
+    },
+    {
+     "valor": "ACTOS RECLAMADOS, NATURALEZA JURÍDICA DE LOS ACTOS INMINENTES...",
+     "veces": 1
+    },
+    {
+     "valor": "AMPARO CONTRA LEYES. EL PRIMER ACTO DE APLICACIÓN QUE PERMITE IMPUGNARLAS ES AQUEL EN QUE POR PRIMERA VEZ SE ACTUALIZAN LAS HIPÓTESIS NORMATIVAS...",
+     "veces": 1
+    }
+   ]
+  },
+  {
+   "clave": "familiar",
+   "nombre": "Familiar",
+   "demandas": 10,
+   "piden_suspension": 6,
+   "suspension_de_plano": 1,
+   "incompetencia_previa": 2,
+   "juicio_en_linea": 5,
+   "protesta_decir_verdad": 10,
+   "citan_jurisprudencia": 6,
+   "actos_omisivos": 3,
+   "impugnan_norma_general": 0,
+   "autoridades_por_ambito": [
+    {
+     "valor": "jurisdiccional",
+     "veces": 14
+    },
+    {
+     "valor": "estatal",
+     "veces": 3
+    },
+    {
+     "valor": "federal",
+     "veces": 1
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ordenadora",
+     "veces": 8
+    },
+    {
+     "valor": "ejecutora",
+     "veces": 7
+    },
+    {
+     "valor": "no precisa",
+     "veces": 3
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "En este expediente (tras la separación): auto de diciembre de 2025 que desecha el recurso de revocación contra el requerimiento de comprobar pagos de pensión alimenticia en un juicio de ejecución de convenio, por considerar que contra determinaciones en ejecución de sentencia no procede recurso, y que a la vez concede término para alegatos. El otro acto (requerimiento de noviembre de 2025) quedó en el juicio del Juzgado Primero.",
+    "Omisión del juzgado familiar de notificar debidamente al quejoso, de investigar antes de autorizar la guarda y custodia provisional de una menor a favor de un tercero y de priorizar el interés superior de la menor; denegación de justicia; se pide además anular lo actuado en un juicio sumario de guarda y custodia y un auto de enero de 2025.",
+    "Sentencia interlocutoria que resuelve un recurso de revocación en la fase de ejecución de un convenio aprobado en juicio de divorcio por mutuo consentimiento, confirmando el desechamiento de un incidente de oposición a la ejecución (escrituración de un inmueble a favor de los hijos, hoy adultos).",
+    "Desocupación y entrega material del inmueble que habita el quejoso, prohibición de acercarse a su domicilio, ejecución de órdenes de protección otorgadas por una secretaría de conciliación y orden de arresto por 36 horas, dictados en un procedimiento de solicitud de orden de protección promovido por una mujer en su contra; de la ejecutora, la indebida notificación, emplazamiento, inscripción y ejecución.",
+    "Omisión de dar respuesta en breve término a la petición presentada por escrito en enero de 2026 para la expedición del original de la constancia de sueldos y percepciones, con periodo de licencias médicas y último sueldo al 100%, de un trabajador fallecido, familiar de las quejosas."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "arts. 1, 4, 14, 16 y 17 CPEUM",
+     "veces": 2
+    },
+    {
+     "valor": "art. 8.1 CADH",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 14 y 16 CPEUM",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 1, 14 y 16 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 576 del Código de Procedimientos Civiles del Estado (citado como permisivo de recurso)",
+     "veces": 1
+    },
+    {
+     "valor": "art. 17 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 4, 8, 103, 107 y 133 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 8.1 y 9.3 Convención sobre los Derechos del Niño",
+     "veces": 1
+    },
+    {
+     "valor": "art. 14 PIDCP",
+     "veces": 1
+    },
+    {
+     "valor": "Convención sobre los Derechos de las Personas con Discapacidad",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Condena a pago sin resolución ni fundamento; debido proceso",
+     "veces": 1
+    },
+    {
+     "valor": "Ilegalidad del convenio base de la ejecución",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de notificación y denegación de justicia",
+     "veces": 1
+    },
+    {
+     "valor": "Interés superior de la niñez",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al debido proceso, defensa adecuada y acceso a la justicia",
+     "veces": 1
+    },
+    {
+     "valor": "Principio de proporcionalidad y control de convencionalidad",
+     "veces": 1
+    },
+    {
+     "valor": "Violación de garantía de audiencia por desposesión sin juicio ni emplazamiento",
+     "veces": 1
+    },
+    {
+     "valor": "Orden de protección excesiva y sin prueba",
+     "veces": 1
+    },
+    {
+     "valor": "Orden de arresto de 36 horas sin incumplimiento acreditado",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de fundamentación y motivación de la orden de protección",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "provisional",
+      "veces": 6
+     },
+     {
+      "valor": "definitiva",
+      "veces": 4
+     },
+     {
+      "valor": "no solicita",
+      "veces": 3
+     },
+     {
+      "valor": "de plano (art. 126)",
+      "veces": 1
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Suspender las actuaciones y decretos judiciales derivados del convenio considerado ilegal.",
+     "Reintegración inmediata de la menor con el quejoso, anulación de lo actuado en el juicio sumario de guarda y custodia y del auto de enero de 2025, y continuación del juicio de guarda promovido por el quejoso.",
+     "Mantener las cosas en el estado que guardan; solicita además copias certificadas del auto que conceda la suspensión provisional respecto de la orden de arresto.",
+     "Que no se ejecute el requerimiento de entrega del menor ni se imponga la multa (no precisa efectos de manera expresa).",
+     "Efectos restitutorios (tutela anticipada): que la responsable decrete de inmediato un régimen de convivencia supervisada en el centro de encuentro familiar; subsidiariamente, convivencias virtuales diarias."
+    ],
+    "argumentos_ejemplos": [
+     "Solo cita arts. 122, 124 y 131 de la Ley de Amparo; sin apariencia del buen derecho ni peligro en la demora, sin ponderar el interés superior de la niñez y el orden público en materia alimentaria.",
+     "Plantea 'medidas urgentes' con base en el art. 17 CPEUM y el interés superior de la menor (4 años, madre fallecida, riesgo en el entorno familiar); no invoca expresamente la suspensión en la porción visible ni apariencia del buen derecho; refiere que obtuvo suspensión definitiva en otro amparo no cumplida.",
+     "No desarrolla apariencia del buen derecho, peligro en la demora ni interés social."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 6
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "acto reclamado",
+     "veces": 5
+    },
+    {
+     "valor": "puntos petitorios",
+     "veces": 5
+    },
+    {
+     "valor": "autoridad responsable",
+     "veces": 3
+    },
+    {
+     "valor": "autoridades responsables",
+     "veces": 3
+    },
+    {
+     "valor": "preceptos violados",
+     "veces": 3
+    },
+    {
+     "valor": "hechos con protesta",
+     "veces": 3
+    },
+    {
+     "valor": "fecha de notificación",
+     "veces": 2
+    },
+    {
+     "valor": "suspensión",
+     "veces": 2
+    },
+    {
+     "valor": "actos reclamados",
+     "veces": 2
+    },
+    {
+     "valor": "tercero interesado",
+     "veces": 2
+    },
+    {
+     "valor": "fundamento",
+     "veces": 2
+    },
+    {
+     "valor": "nombre y domicilio del quejoso",
+     "veces": 2
+    },
+    {
+     "valor": "antecedentes con protesta",
+     "veces": 2
+    },
+    {
+     "valor": "conceptos de violación (cuatro)",
+     "veces": 2
+    },
+    {
+     "valor": "rubro y proemio con domicilio y autorizado (art. 27)",
+     "veces": 1
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "solicita que se requiera a la responsable copia certificada de todas las constancias del juicio de ejecución",
+     "veces": 1
+    },
+    {
+     "valor": "fotografías",
+     "veces": 1
+    },
+    {
+     "valor": "documental pública: copias del acuerdo de admisión del juicio de guarda en otra entidad y del auto de remisión",
+     "veces": 1
+    },
+    {
+     "valor": "otras no visibles por truncamiento",
+     "veces": 1
+    },
+    {
+     "valor": "documental: acuse de recibido del escrito de petición (se anuncia para la audiencia constitucional)",
+     "veces": 1
+    },
+    {
+     "valor": "documentales en copia simple de un juicio de cambio de guarda y custodia en trámite (1 legajo de constancias)",
+     "veces": 1
+    },
+    {
+     "valor": "documental pública: copias certificadas del expediente de origen",
+     "veces": 1
+    },
+    {
+     "valor": "documental vía informe: asistencia a las periciales de 13 y 14 de enero de 2026",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "Registro digital 2005466, 2a./J. 3/2014 (10a.) CONTROL DE CONSTITUCIONALIDAD. NO PUEDE REALIZARSE RESPECTO DE LOS PRECEPTOS DE LA CONSTITUCIÓN...",
+     "veces": 1
+    },
+    {
+     "valor": "Registro digital 2030723 (citado sin rubro)",
+     "veces": 1
+    },
+    {
+     "valor": "I.1o.A. J/2, registro digital 197538: NEGATIVA FICTA Y DERECHO DE PETICIÓN. SON INSTITUCIONES DIFERENTES",
+     "veces": 1
+    },
+    {
+     "valor": "III.2o.A.37 A, registro digital 196339 (tesis aislada; deriva de jurisprudencia 2a./J. 136/99): PETICIÓN, DERECHO DE. NO DEBE SOBRESEERSE EN EL JUICIO CON BASE EN QUE EL SILENCIO DE LA AUTORIDAD CONSTITUYE UNA NEGATIVA FICTA",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis V.1o.17 K, registro digital 218899: ACTO NEGATIVO. CONTRA ÉL NO CORRE EL TÉRMINO PREVISTO POR EL ARTÍCULO 21 DE LA LEY DE AMPARO (derogada)",
+     "veces": 1
+    },
+    {
+     "valor": "V.2o.36 K, registro digital 190558: ACTO DE CARÁCTER NEGATIVO. LO CONSTITUYE LA OMISIÓN DE RESOLVER SOBRE LA ADMISIÓN DE PRUEBAS",
+     "veces": 1
+    },
+    {
+     "valor": "XXI.1o.P.A. J/27, registro digital 162603: DERECHO DE PETICIÓN. SUS ELEMENTOS",
+     "veces": 1
+    },
+    {
+     "valor": "I.4o.A.118 A, registro digital 202066: DERECHO DE PETICIÓN. SERVIDOR PÚBLICO EN FUNCIONES. SIEMPRE SERÁ AUTORIDAD...",
+     "veces": 1
+    }
+   ]
+  },
+  {
+   "clave": "penal",
+   "nombre": "Penal",
+   "demandas": 9,
+   "piden_suspension": 8,
+   "suspension_de_plano": 0,
+   "incompetencia_previa": 3,
+   "juicio_en_linea": 6,
+   "protesta_decir_verdad": 9,
+   "citan_jurisprudencia": 6,
+   "actos_omisivos": 3,
+   "impugnan_norma_general": 0,
+   "autoridades_por_ambito": [
+    {
+     "valor": "estatal",
+     "veces": 12
+    },
+    {
+     "valor": "jurisdiccional",
+     "veces": 11
+    },
+    {
+     "valor": "local",
+     "veces": 5
+    },
+    {
+     "valor": "federal",
+     "veces": 2
+    },
+    {
+     "valor": "otro",
+     "veces": 1
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ordenadora",
+     "veces": 22
+    },
+    {
+     "valor": "ejecutora",
+     "veces": 9
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Dilación injustificada en la integración de una carpeta de investigación por homicidio, lesiones y daños culposos, y falta de determinación de la situación jurídica; omisión de realizar diligencias solicitadas desde septiembre de 2025.",
+    "Resolución de segunda instancia, dictada en toca de apelación penal derivado de causa del sistema acusatorio, que revoca la suspensión condicional del proceso concedida al imputado por delitos culposos (homicidio y omisión de auxilio).",
+    "Orden de aprehensión y detención presuntamente decretada en contra del quejoso, y su cumplimiento por la autoridad ejecutora; sustenta su dicho en que agentes ministeriales rondaron su domicilio preguntando por él y comentando la existencia de una orden.",
+    "Citación a audiencia inicial, orden de comparecencia, detención y/o aprehensión que el quejoso presume dictada en su contra, y los actos tendentes a ejecutarla.",
+    "Resolución dictada en audiencia pública de diciembre de 2025 en un toca penal, que confirma la negativa del juez de control de sobreseer la causa por el delito de fraude genérico (art. 327 fr. II CNPP: el hecho no constituye delito), pese a la nueva información aportada por la defensa."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "art. 17 CPEUM (justicia pronta, completa y expedita)",
+     "veces": 1
+    },
+    {
+     "valor": "art. 213 Código Nacional de Procedimientos Penales (finalidad de la investigación)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 14, 16, 17, 19, 20 apartado C fr. IV y 21 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 108 CNPP",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 4 y 6 fr. XIX Ley General de Víctimas",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 8 CADH y 14 PIDCP",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 14 y 16 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 14 y 16 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 14, 16, 19 y 20 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 327 fr. II CNPP (omisión de aplicarlo/estudio)",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Violación al derecho a la justicia pronta y expedita en la etapa de investigación",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de fundamentación y motivación de la resolución de alzada",
+     "veces": 1
+    },
+    {
+     "valor": "Desconocimiento de la calidad de víctima y del ejercicio de la acción penal (art. 21 CPEUM)",
+     "veces": 1
+    },
+    {
+     "valor": "Salidas alternas y reparación del daño (arts. 17 y 20 apartado C CPEUM)",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de fundamentación y motivación de la orden de aprehensión",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al art. 14: detención arbitraria sin juicio previo",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al art. 16: privación de libertad sin mandamiento escrito fundado y motivado",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de fundamentación y motivación y estudio indebido de la nueva información (concepto único, en varios apartados)",
+     "veces": 1
+    },
+    {
+     "valor": "Libertad, legalidad y seguridad jurídica por orden de aprehensión o citación sin fundamento",
+     "veces": 1
+    },
+    {
+     "valor": "Omisión del Ministerio Público de acordar su escrito y entregar copias (derecho de defensa y petición)",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "provisional",
+      "veces": 8
+     },
+     {
+      "valor": "definitiva",
+      "veces": 6
+     },
+     {
+      "valor": "no solicita",
+      "veces": 1
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Que la responsable no siga retrasando el procedimiento (en términos del escrito, 'procedimiento laboral', texto copiado de otro asunto).",
+     "No precisa efectos; pide copia certificada del auto de suspensión.",
+     "Que no surta efectos la citación a audiencia inicial, orden de comparecencia, detención y/o aprehensión y que no se ejecute; pide copias certificadas de la suspensión provisional y de la definitiva.",
+     "Suspender la celebración de la audiencia intermedia en la causa penal de origen hasta que se dicte sentencia firme en el amparo.",
+     "Que no se ejecute la orden de aprehensión, comparecencia, presentación, citación o detención, y se le permita acceso a copias de la carpeta de investigación."
+    ],
+    "argumentos_ejemplos": [
+     "Desarrolla apariencia del buen derecho y peligro en la demora con transcripción de jurisprudencia; sostiene que aunque el acto es negativo tiene efectos positivos y no afecta el interés social.",
+     "Solo invoca arts. 125, 126, 127 fr. II, 128 y 130 LA sin desarrollar efectos, apariencia del buen derecho ni peligro en la demora.",
+     "Cita arts. 139 y 162 LA, sin desarrollar."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 8
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "acto reclamado",
+     "veces": 6
+    },
+    {
+     "valor": "puntos petitorios",
+     "veces": 4
+    },
+    {
+     "valor": "suspensión",
+     "veces": 3
+    },
+    {
+     "valor": "fundamento",
+     "veces": 3
+    },
+    {
+     "valor": "protesta y hechos",
+     "veces": 3
+    },
+    {
+     "valor": "concepto de violación",
+     "veces": 3
+    },
+    {
+     "valor": "pruebas",
+     "veces": 2
+    },
+    {
+     "valor": "autoridad responsable",
+     "veces": 2
+    },
+    {
+     "valor": "preceptos violados",
+     "veces": 2
+    },
+    {
+     "valor": "tercero interesado",
+     "veces": 2
+    },
+    {
+     "valor": "garantías violadas",
+     "veces": 2
+    },
+    {
+     "valor": "nombre y domicilio del quejoso",
+     "veces": 2
+    },
+    {
+     "valor": "derechos violados",
+     "veces": 2
+    },
+    {
+     "valor": "rubro con datos de la carpeta",
+     "veces": 1
+    },
+    {
+     "valor": "proemio con personalidad y acceso electrónico",
+     "veces": 1
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "instrumental de actuaciones",
+     "veces": 1
+    },
+    {
+     "valor": "presuncional legal y humana",
+     "veces": 1
+    },
+    {
+     "valor": "informe justificado de la responsable",
+     "veces": 1
+    },
+    {
+     "valor": "documental: copia certificada de la sentencia de amparo directo civil (anexo, 61 fojas)",
+     "veces": 1
+    },
+    {
+     "valor": "documental pública (credencial para votar)",
+     "veces": 1
+    },
+    {
+     "valor": "documental pública (acuerdos de la legislatura sobre integración de la junta de gobierno publicados en el periódico oficial)",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "2a./J. 192/2007: ACCESO A LA IMPARTICIÓN DE JUSTICIA. EL ARTÍCULO 17 ESTABLECE DIVERSOS PRINCIPIOS... [sin registro digital en el escrito: REGISTRO PENDIENTE]",
+     "veces": 1
+    },
+    {
+     "valor": "Registro digital 2027079 (rubro no señalado en el escrito)",
+     "veces": 1
+    },
+    {
+     "valor": "P./J. 15/96: SUSPENSIÓN. PARA RESOLVER SOBRE ELLA ES FACTIBLE... APRECIACIÓN PROVISIONAL DE LA INCONSTITUCIONALIDAD [sin registro digital en el escrito: REGISTRO PENDIENTE]",
+     "veces": 1
+    },
+    {
+     "valor": "Registro digital 175082, I.4o.A. J/43 FUNDAMENTACIÓN Y MOTIVACIÓN, EL ASPECTO FORMAL DE LA GARANTÍA Y SU FINALIDAD SE TRADUCEN EN EXPLICAR, JUSTIFICAR, POSIBILITAR LA DEFENSA Y COMUNICAR LA DECISIÓN",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis III.2o.C.49 C (10a.): ACTA DE ASAMBLEA DE SOCIEDAD MERCANTIL. PARA SU FORMALIZACIÓN, LAS DE NATURALEZA ORDINARIA NO REQUIEREN SER PROTOCOLIZADAS... [REGISTRO PENDIENTE]",
+     "veces": 1
+    },
+    {
+     "valor": "Registro digital 2022716 (tesis aislada sobre consentimiento tácito y defensor no legitimado)",
+     "veces": 1
+    },
+    {
+     "valor": "Registro digital 2024126 (tesis aislada sobre acceso a registros de la carpeta de investigación por acto de molestia, arts. 218 y 219 CNPP)",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis sobre DETENCIÓN Y ENCIERRO DE AUTOBÚS POR ÓRDENES DEL DIRECTOR GENERAL DE POLICÍA Y TRÁNSITO METROPOLITANO. EL COBRO POR ARRASTRE Y ENCIERRO ES ILEGAL (legislación del Estado de Oaxaca), citada sin registro digital en lo leído",
+     "veces": 1
+    }
+   ]
+  },
+  {
+   "clave": "civil_mercantil",
+   "nombre": "Civil y mercantil",
+   "demandas": 7,
+   "piden_suspension": 4,
+   "suspension_de_plano": 0,
+   "incompetencia_previa": 0,
+   "juicio_en_linea": 6,
+   "protesta_decir_verdad": 6,
+   "citan_jurisprudencia": 6,
+   "actos_omisivos": 1,
+   "impugnan_norma_general": 1,
+   "autoridades_por_ambito": [
+    {
+     "valor": "jurisdiccional",
+     "veces": 8
+    },
+    {
+     "valor": "federal",
+     "veces": 5
+    },
+    {
+     "valor": "estatal",
+     "veces": 2
+    },
+    {
+     "valor": "otro",
+     "veces": 1
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ordenadora",
+     "veces": 9
+    },
+    {
+     "valor": "ejecutora",
+     "veces": 7
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Bloqueo de una cuenta bancaria y de la tarjeta asociada, atribuido a una orden del juzgado de distrito federal dentro de juicios ejecutivos mercantiles; en los hechos se duele además del desbloqueo de la tarjeta por el banco sin su autorización.",
+    "Omisión del juzgado de distrito de emitir acuerdo sobre la demanda de juicio oral mercantil presentada el 3 de noviembre de 2025 (promovida tras decretarse providencias precautorias en otro expediente del mismo juzgado), sin que a la fecha haya acuerdo de admisión o prevención.",
+    "Resolución del recurso de revocación de 15 de enero de 2026, notificada por lista el 21 de enero de 2026, dictada en la etapa de ejecución de un juicio sumario civil hipotecario, que concede a la parte demandada y a una tercera una prórroga de 10 días naturales para retirar bienes muebles del inmueble ya adjudicado a la quejosa.",
+    "El procedimiento de ejecución de un juicio sumario hipotecario y, en especial, el proveído de 27 de febrero de 2025 (notificado el 27 de enero de 2026, según la demanda), que ordena la entrega física y material del inmueble adjudicado a la parte actora, con facultad de fracturar cerraduras y auxilio de la fuerza pública. Se invoca como última resolución en ejecución (art. 107 fr. IV).",
+    "Auto de 12 de enero de 2026 que cita para sentencia en un incidente de liquidación dentro de un juicio sumario hipotecario, con el cual, según el quejoso, se pretende despojarlo de un inmueble que posee desde hace más de diez años."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "arts. 14 y 16 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 8 y 17 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 1181 Código de Comercio (plazo de tres días para presentar la demanda tras ejecutarse la providencia)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 8, 14, 16, 17 y 23 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 129 y 130 del código procesal civil local (términos y prórrogas, invocados)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 8 y 25 CADH (en tesis citada)",
+     "veces": 1
+    },
+    {
+     "valor": "art. 14 CPEUM (debido proceso, legalidad, seguridad jurídica)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 14, 16, 17 y 21 CPEUM (se citan también 40, 153 y 156 del Código Nacional de Procedimientos Penales, ajenos a la materia civil)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 4, 14, 16, 17 y 133 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 8.1 y 25 CADH",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Seguridad y protección de datos personales y libre disposición de bienes",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al derecho a la tutela jurisdiccional y justicia pronta (art. 17 CPEUM)",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al principio de cosa juzgada (primero)",
+     "veces": 1
+    },
+    {
+     "valor": "Indebida fundamentación y motivación (segundo)",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de exhaustividad y congruencia, tutela judicial efectiva y acceso a la justicia (tercero)",
+     "veces": 1
+    },
+    {
+     "valor": "Notificación por estrados de actos relevantes del remate",
+     "veces": 1
+    },
+    {
+     "valor": "Parcialidad del juzgador y desigualdad procesal",
+     "veces": 1
+    },
+    {
+     "valor": "Deficiencias del avalúo",
+     "veces": 1
+    },
+    {
+     "valor": "Sustitución de acreedor tramitada sin incidente",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al debido proceso y principio de exhaustividad",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "provisional",
+      "veces": 4
+     },
+     {
+      "valor": "no solicita",
+      "veces": 3
+     },
+     {
+      "valor": "definitiva",
+      "veces": 3
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Que se ordene al banco abstenerse de realizar operaciones con la tarjeta hasta que se resuelva el fondo.",
+     "No precisa efectos; pide la suspensión provisional y, en su caso, definitiva de los actos reclamados y copia certificada de la provisional.",
+     "Mantener las cosas en el estado que guardan para que no se materialice el despojo del inmueble.",
+     "a) que no cause estado el acuerdo de desechamiento de la juez de distrito; b) que no se ejecute la suspensión o corte del suministro derivado del contrato de adhesión aprobado por el regulador, incluidos los efectos de multas o ajustes de facturación; c) que no se ejecute el cobro de las multas, hasta que se resuelva el amparo."
+    ],
+    "argumentos_ejemplos": [
+     "No desarrolla apariencia del buen derecho ni peligro en la demora; alega riesgo a su seguridad financiera.",
+     "No expone argumentos específicos; el único señalamiento es que el inmueble es su único patrimonio y que tiene disponible el adeudo para pagarlo.",
+     "No desarrolla argumentos más allá de evitar el despojo del bien."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 4
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "acto reclamado",
+     "veces": 4
+    },
+    {
+     "valor": "autoridad responsable",
+     "veces": 3
+    },
+    {
+     "valor": "quejoso",
+     "veces": 2
+    },
+    {
+     "valor": "pruebas",
+     "veces": 2
+    },
+    {
+     "valor": "petitorio único",
+     "veces": 2
+    },
+    {
+     "valor": "rubro y proemio con autorizado",
+     "veces": 1
+    },
+    {
+     "valor": "datos del quejoso",
+     "veces": 1
+    },
+    {
+     "valor": "autoridades responsables",
+     "veces": 1
+    },
+    {
+     "valor": "exposición de hechos",
+     "veces": 1
+    },
+    {
+     "valor": "concepto de violación",
+     "veces": 1
+    },
+    {
+     "valor": "petición (suspensión provisional)",
+     "veces": 1
+    },
+    {
+     "valor": "pruebas y fundamento (leyes aplicables)",
+     "veces": 1
+    },
+    {
+     "valor": "rubro y proemio con personería, autorizados y cuentas del portal",
+     "veces": 1
+    },
+    {
+     "valor": "tercero interesado",
+     "veces": 1
+    },
+    {
+     "valor": "antecedentes y concepto de violación",
+     "veces": 1
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "presuncional legal y humana",
+     "veces": 2
+    },
+    {
+     "valor": "documental: solicitud de aclaración y dictamen de aclaración del banco",
+     "veces": 1
+    },
+    {
+     "valor": "instrumental pública de actuaciones",
+     "veces": 1
+    },
+    {
+     "valor": "documental privada: acuse de la demanda oral mercantil de 3 de noviembre de 2025",
+     "veces": 1
+    },
+    {
+     "valor": "documental: copia simple de identificación oficial de la quejosa",
+     "veces": 1
+    },
+    {
+     "valor": "documental: cédula de notificación del acuerdo de enero de 2026 del juzgado de distrito",
+     "veces": 1
+    },
+    {
+     "valor": "documental: copias certificadas del juicio oral mercantil (aviso de revisión del sistema de medición, revisión de la instalación y aviso de cobro por ajuste de facturación)",
+     "veces": 1
+    },
+    {
+     "valor": "instrumental de actuaciones",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "Registro digital 172759, 1a./J. 42/2007: GARANTÍA A LA TUTELA JURISDICCIONAL PREVISTA EN EL ARTÍCULO 17 CONSTITUCIONAL. SUS ALCANCES",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis aislada I.5o.C.1 CS (11a.), registro digital 2028085: PRINCIPIO DE PERMISIÓN. ES INAPLICABLE PARA DETERMINAR LO RELATIVO A LA EJECUCIÓN DE UNA SENTENCIA DEFINITIVA ...",
+     "veces": 1
+    },
+    {
+     "valor": "Jurisprudencia I.14o.T. J/5 L (10a.), registro digital 2021943: TUTELA JUDICIAL EFECTIVA, DEBIDO PROCESO Y MOTIVACIÓN ADECUADA... EXHAUSTIVIDAD Y CONGRUENCIA DEL LAUDO",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis sobre diferencia entre falta e indebida fundamentación y motivación (Tercer Tribunal Colegiado en Materia Civil del Primer Circuito, amparo directo 551/2005) [REGISTRO PENDIENTE]",
+     "veces": 1
+    },
+    {
+     "valor": "Criterios sobre recursos ordinarios y definitividad en queja 16/2021 (citados en la demanda) [REGISTRO PENDIENTE]",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis aislada I.4o.C.43 C (11a.), reg. 2029887, sobre tramitación incidental con suspensión de la sustitución de partes en juicio hipotecario (legislación de la Ciudad de México)",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis aislada I.4o.C.44 C (11a.), reg. 2029905, sobre sustitución de partes tramitada incidentalmente (legislación de la Ciudad de México)",
+     "veces": 1
+    },
+    {
+     "valor": "Tesis sobre exhaustividad (4o. TCC Civil del 1er Circuito) [REGISTRO PENDIENTE: no se transcribe el registro en lo leído]",
+     "veces": 1
+    }
+   ]
+  },
+  {
+   "clave": "civil_validacion_hidrocarburos",
+   "nombre": "Validación de contratos de hidrocarburos (fuera de juicio)",
+   "demandas": 3,
+   "piden_suspension": 0,
+   "suspension_de_plano": 0,
+   "incompetencia_previa": 0,
+   "juicio_en_linea": 3,
+   "protesta_decir_verdad": 3,
+   "citan_jurisprudencia": 3,
+   "actos_omisivos": 0,
+   "impugnan_norma_general": 0,
+   "autoridades_por_ambito": [
+    {
+     "valor": "jurisdiccional",
+     "veces": 4
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ordenadora",
+     "veces": 3
+    },
+    {
+     "valor": "ejecutora",
+     "veces": 1
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Auto que desecha la solicitud de validación de un contrato de servidumbre voluntaria de paso (art. 105 de la Ley de Hidrocarburos) tramitada en jurisdicción voluntaria, dictado en cumplimiento de una ejecutoria de amparo previa.",
+    "Auto de enero de 2026 dictado en el procedimiento de validación de contrato de servidumbre voluntaria de paso (art. 105 de la Ley de Hidrocarburos), en jurisdicción voluntaria, que hace efectivo el apercibimiento, desestima el trámite y ordena su archivo por no haberse acreditado en diez días hábiles la publicación del extracto del acuerdo.",
+    "Auto de enero de 2026 dictado en el procedimiento de validación de contrato de servidumbre voluntaria de paso (art. 105 de la Ley de Hidrocarburos), en jurisdicción voluntaria, que hace efectivo el apercibimiento, desestima el trámite y ordena su archivo por no haberse acreditado en diez días hábiles la publicación del extracto del acuerdo."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "arts. 1, 14, 16 y 17 CPEUM",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 25, 27 y 28 CPEUM",
+     "veces": 2
+    },
+    {
+     "valor": "art. octavo transitorio del decreto de reforma constitucional en materia de energía",
+     "veces": 2
+    },
+    {
+     "valor": "art. 105 de la Ley de Hidrocarburos y art. 75 de su reglamento",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 54, 55, 59 y 297 fr. I del Código Federal de Procedimientos Civiles",
+     "veces": 2
+    },
+    {
+     "valor": "arts. 1, 14, 16, 17, 25, 27 y 28 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "8o. transitorio del Decreto de reforma constitucional en materia de energía",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 100, 101, 103, 104, 105 y 131 Ley de Hidrocarburos",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 67, 69, 72-75 y 78 Reglamento de la Ley de Hidrocarburos",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Violación a la seguridad jurídica y legalidad; falta de fundamentación y motivación (primero)",
+     "veces": 2
+    },
+    {
+     "valor": "Violación al debido proceso legal y al principio pro persona (segundo)",
+     "veces": 2
+    },
+    {
+     "valor": "Seguridad jurídica, legalidad, fundamentación y motivación (arts. 14 y 16)",
+     "veces": 1
+    },
+    {
+     "valor": "Confusión entre estudio de impacto social y la figura de testigos sociales",
+     "veces": 1
+    },
+    {
+     "valor": "Cumplimiento indebido de la ejecutoria de amparo / incongruencia",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "no solicita",
+      "veces": 1
+     }
+    ],
+    "efectos_pedidos_ejemplos": [],
+    "argumentos_ejemplos": [],
+    "garantia_cuando_la_piden": []
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "rubro y proemio con personería y juicio en línea",
+     "veces": 2
+    },
+    {
+     "valor": "autorizados",
+     "veces": 2
+    },
+    {
+     "valor": "notificación y oportunidad con calendario",
+     "veces": 2
+    },
+    {
+     "valor": "contenido de la demanda (art. 108): quejoso, tercero interesado, autoridad responsable, acto reclamado, hechos",
+     "veces": 2
+    },
+    {
+     "valor": "jurisprudencias sobre procedencia",
+     "veces": 2
+    },
+    {
+     "valor": "disposiciones constitucionales violadas",
+     "veces": 2
+    },
+    {
+     "valor": "conceptos de violación (primero y segundo, continúa)",
+     "veces": 2
+    },
+    {
+     "valor": "control de convencionalidad",
+     "veces": 2
+    },
+    {
+     "valor": "pruebas",
+     "veces": 2
+    },
+    {
+     "valor": "rubro",
+     "veces": 1
+    },
+    {
+     "valor": "proemio con personería, domicilio y juicio en línea",
+     "veces": 1
+    },
+    {
+     "valor": "autorizados (art. 12)",
+     "veces": 1
+    },
+    {
+     "valor": "fundamento",
+     "veces": 1
+    },
+    {
+     "valor": "acción y efecto",
+     "veces": 1
+    },
+    {
+     "valor": "procedencia (arts. 1 y 107 fr. iv)",
+     "veces": 1
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "documental pública (copias certificadas del expediente de origen y de la ejecutoria)",
+     "veces": 1
+    },
+    {
+     "valor": "documental: poder notarial (anexo 1)",
+     "veces": 1
+    },
+    {
+     "valor": "documental: oficio de autoridad administrativa del sector energético (anexo 3)",
+     "veces": 1
+    },
+    {
+     "valor": "capítulo de pruebas anunciado en el índice, no visible por truncamiento",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "PC.I.C. J/96 C (10a.), registro digital 2020883: COMPETENCIA PARA CONOCER DEL ACUERDO POR EL QUE SE DESECHA LA SOLICITUD DE DILIGENCIAS DE JURISDICCIÓN VOLUNTARIA ... ARTÍCULO 105 DE LA LEY DE HIDROCARBUROS",
+     "veces": 2
+    },
+    {
+     "valor": "Contradicción de tesis 13/2019 (Pleno en Materia Civil del Primer Circuito) sobre amparo indirecto contra actos en jurisdicción voluntaria",
+     "veces": 2
+    },
+    {
+     "valor": "1a./J. 139/2005, registro digital 176546: FUNDAMENTACIÓN Y MOTIVACIÓN DE LAS RESOLUCIONES JURISDICCIONALES, DEBEN ANALIZARSE A LA LUZ DE LOS ARTÍCULOS 14 Y 16",
+     "veces": 2
+    },
+    {
+     "valor": "Jurisprudencia del Tercer Tribunal Colegiado en Materia Civil del Primer Circuito, registro digital 170307: FUNDAMENTACIÓN Y MOTIVACIÓN. LA DIFERENCIA ENTRE LA FALTA Y LA INDEBIDA SATISFACCIÓN ...",
+     "veces": 2
+    },
+    {
+     "valor": "2a./J. 85/2017 (10a.): HIDROCARBUROS. EL ACUERDO DE USO Y OCUPACIÓN SUPERFICIAL ... DEBE PRESENTARSE DENTRO DE LOS 30 DÍAS NATURALES SIGUIENTES A SU CELEBRACIÓN [REGISTRO PENDIENTE]",
+     "veces": 2
+    },
+    {
+     "valor": "Registro digital 238212 (Séptima Época, Segunda Sala): FUNDAMENTACIÓN Y MOTIVACIÓN",
+     "veces": 2
+    },
+    {
+     "valor": "Tesis VI.3o.C.23 K (novena época): PRUEBAS DOCUMENTALES OFRECIDAS EN LA DEMANDA DE AMPARO ... [REGISTRO PENDIENTE]",
+     "veces": 2
+    },
+    {
+     "valor": "Registro digital 2020883, PC.I.C. J/96 C (10a.): competencia para conocer del desechamiento de diligencias de validación de servidumbre (art. 105 Ley de Hidrocarburos) corresponde a Juez de Distrito, acto fuera de juicio",
+     "veces": 1
+    }
+   ]
+  },
+  {
+   "clave": "agrario",
+   "nombre": "Agrario",
+   "demandas": 3,
+   "piden_suspension": 1,
+   "suspension_de_plano": 0,
+   "incompetencia_previa": 1,
+   "juicio_en_linea": 0,
+   "protesta_decir_verdad": 3,
+   "citan_jurisprudencia": 2,
+   "actos_omisivos": 1,
+   "impugnan_norma_general": 0,
+   "autoridades_por_ambito": [
+    {
+     "valor": "federal",
+     "veces": 6
+    },
+    {
+     "valor": "agraria",
+     "veces": 3
+    },
+    {
+     "valor": "estatal",
+     "veces": 2
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ejecutora",
+     "veces": 6
+    },
+    {
+     "valor": "ordenadora",
+     "veces": 4
+    },
+    {
+     "valor": "no precisa",
+     "veces": 1
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Suspensión de los derechos ejidales del quejoso consistentes en recibir beneficios económicos derivados del programa de bono por carbono, determinada en asamblea general de ejidatarios en el apartado de asuntos generales, sin procedimiento ni causa probada.",
+    "Sentencia de 5 de noviembre de 2025 del Tribunal Superior Agrario, dictada en cumplimiento de una ejecutoria de amparo indirecto de 2023 (que concedió garantía de audiencia a la quejosa), que declara afectable una superficie de unos 779 ha del predio de la quejosa para el nuevo centro de población ejidal, deja intocadas sentencias de 1998 y 2012 y ordena su publicación e inscripción en el DOF, el periódico oficial local, el registro público y el RAN.",
+    "Omisión de las autoridades del Registro Agrario Nacional de realizar el trámite y resolver, en el plazo de 60 días, la solicitud de adopción del dominio pleno de una parcela ejidal, cancelando el certificado parcelario y expidiendo el título de propiedad."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "art. 1, párrafos segundo y tercero CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 14 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 16 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 8, 14, 16 y 17 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 170, 173, 179, 185, 186 y 189 Ley Agraria",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 58, 550 y 553 CFPC",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 249, 250, 251, 275, 304 y 329 Ley Federal de Reforma Agraria (derogada)",
+     "veces": 1
+    },
+    {
+     "valor": "arts. 1, 8, 16 y 17 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "art. 56 del Reglamento Interior del Registro Agrario Nacional",
+     "veces": 1
+    },
+    {
+     "valor": "art. 17 de la Ley Federal de Procedimiento Administrativo (supletoria)",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Seguridad jurídica, legalidad, audiencia y debido proceso",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de pruebas / indebida valoración de acusación",
+     "veces": 1
+    },
+    {
+     "valor": "Falta de congruencia y exhaustividad; valoración indebida de pruebas",
+     "veces": 1
+    },
+    {
+     "valor": "Violación a la garantía de audiencia y a las formalidades del procedimiento",
+     "veces": 1
+    },
+    {
+     "valor": "Contradicción con la propia sentencia de 2012",
+     "veces": 1
+    },
+    {
+     "valor": "Afectación a la propiedad privada inafectable",
+     "veces": 1
+    },
+    {
+     "valor": "Violación al derecho de petición (art. 8)",
+     "veces": 1
+    },
+    {
+     "valor": "Reserva de ampliación por respuesta posterior",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "no solicita",
+      "veces": 2
+     },
+     {
+      "valor": "provisional",
+      "veces": 1
+     },
+     {
+      "valor": "definitiva",
+      "veces": 1
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Que se suspendan los actos de suspensión de derechos ejidales para que siga recibiendo los beneficios del bono por carbono; pide copia certificada del acuerdo."
+    ],
+    "argumentos_ejemplos": [
+     "Solo cita los arts. 122, 124 y 131 de la Ley de Amparo; no desarrolla apariencia del buen derecho ni peligro en la demora."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 1
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "rubro y proemio con domicilio y autorizado (art. 27)",
+     "veces": 1
+    },
+    {
+     "valor": "art. 108 (quejoso, tercero, responsables)",
+     "veces": 1
+    },
+    {
+     "valor": "acto reclamado (mal rotulado como sentencia definitiva)",
+     "veces": 1
+    },
+    {
+     "valor": "preceptos violados",
+     "veces": 1
+    },
+    {
+     "valor": "conceptos de violación a) y b)",
+     "veces": 1
+    },
+    {
+     "valor": "protesta de decir verdad y hechos",
+     "veces": 1
+    },
+    {
+     "valor": "suspensión",
+     "veces": 1
+    },
+    {
+     "valor": "puntos petitorios",
+     "veces": 1
+    },
+    {
+     "valor": "rubro (poblado, municipio, estado, colegiado en turno) y proemio con autorizados",
+     "veces": 1
+    },
+    {
+     "valor": "señalamientos bajo protesta (art. 175)",
+     "veces": 1
+    },
+    {
+     "valor": "nombre y domicilio de la quejosa",
+     "veces": 1
+    },
+    {
+     "valor": "terceros interesados",
+     "veces": 1
+    },
+    {
+     "valor": "autoridad responsable ordenadora y ejecutoras",
+     "veces": 1
+    },
+    {
+     "valor": "acto reclamado",
+     "veces": 1
+    },
+    {
+     "valor": "fecha de notificación",
+     "veces": 1
+    }
+   ],
+   "pruebas_frecuentes": [
+    {
+     "valor": "solicita requerir a la responsable copia certificada del acta completa de la asamblea",
+     "veces": 1
+    },
+    {
+     "valor": "constancia en copia simple (anexo)",
+     "veces": 1
+    },
+    {
+     "valor": "documental pública (copia de credencial para votar)",
+     "veces": 1
+    },
+    {
+     "valor": "otros medios no legibles en lo leído (probablemente acuse de solicitud ante el ran)",
+     "veces": 1
+    }
+   ],
+   "jurisprudencia_citada_por_promoventes": [
+    {
+     "valor": "AGRARIO. INAFECTABILIDAD, CERTIFICADO DE, PARA SU CANCELACIÓN DEBE RESPETARSE LA GARANTÍA DE PREVIA AUDIENCIA (Séptima Época, Semanario Judicial, vols. 97-102, tercera parte, p. 136) [REGISTRO PENDIENTE]",
+     "veces": 1
+    },
+    {
+     "valor": "Criterios sobre congruencia y exhaustividad en sentencias agrarias y sobre facultad de mejor proveer del tribunal agrario [REGISTRO PENDIENTE]",
+     "veces": 1
+    },
+    {
+     "valor": "VI.1o.A. J/49, registro digital 165204 (Novena Época): PETICIÓN. MODALIDADES DE LOS ACTOS RECLAMADOS EN EL JUICIO DE AMPARO QUE SE PROMUEVE POR VIOLACIÓN A ESE DERECHO",
+     "veces": 1
+    },
+    {
+     "valor": "Registro digital 2000554 (Décima Época), sin rubro legible",
+     "veces": 1
+    },
+    {
+     "valor": "Registro digital 160206 (Décima Época), sin rubro legible",
+     "veces": 1
+    }
+   ]
+  },
+  {
+   "clave": "penal_art15_libertad",
+   "nombre": "Penal: art. 15 (libertad, incomunicación)",
+   "demandas": 1,
+   "piden_suspension": 1,
+   "suspension_de_plano": 1,
+   "incompetencia_previa": 0,
+   "juicio_en_linea": 0,
+   "protesta_decir_verdad": 1,
+   "citan_jurisprudencia": 0,
+   "actos_omisivos": 0,
+   "impugnan_norma_general": 0,
+   "autoridades_por_ambito": [
+    {
+     "valor": "estatal",
+     "veces": 3
+    }
+   ],
+   "autoridades_por_tipo": [
+    {
+     "valor": "ejecutora",
+     "veces": 2
+    },
+    {
+     "valor": "no precisa",
+     "veces": 1
+    }
+   ],
+   "actos_reclamados_tipicos": [
+    "Privación y retención ilegal de la libertad e incomunicación de una persona adulta mayor en los separos de la fiscalía estatal."
+   ],
+   "preceptos_mas_invocados": [
+    {
+     "valor": "arts. 1, 14, 16, 19 y 22 CPEUM",
+     "veces": 1
+    },
+    {
+     "valor": "principio pro persona y protección reforzada de personas adultas mayores (tratados internacionales)",
+     "veces": 1
+    }
+   ],
+   "temas_conceptos_de_violacion": [
+    {
+     "valor": "Detención sin orden fundada y motivada; incomunicación",
+     "veces": 1
+    }
+   ],
+   "suspension": {
+    "tipos": [
+     {
+      "valor": "de plano (art. 126)",
+      "veces": 1
+     }
+    ],
+    "efectos_pedidos_ejemplos": [
+     "Cese de la privación de libertad e incomunicación; solicita copia certificada del auto que la conceda."
+    ],
+    "argumentos_ejemplos": [
+     "Funda la petición en los arts. 1, 14, 16, 22 CPEUM y 126 de la Ley de Amparo; sin mayores argumentos."
+    ],
+    "garantia_cuando_la_piden": [
+     {
+      "valor": "no dice",
+      "veces": 1
+     }
+    ]
+   },
+   "estructura_frecuente": [
+    {
+     "valor": "rubro y proemio con domicilio, autorizados y usuario para consulta virtual",
+     "veces": 1
+    },
+    {
+     "valor": "fundamento (arts. 12, 15, 103 ley de amparo; tratados)",
+     "veces": 1
+    },
+    {
+     "valor": "autoridades ejecutoras",
+     "veces": 1
+    },
+    {
+     "valor": "acto reclamado",
+     "veces": 1
+    },
+    {
+     "valor": "garantías violadas",
+     "veces": 1
+    },
+    {
+     "valor": "protesta de decir verdad y hechos",
+     "veces": 1
+    },
+    {
+     "valor": "conceptos de violación",
+     "veces": 1
+    },
+    {
+     "valor": "suspensión de plano",
+     "veces": 1
+    },
+    {
+     "valor": "puntos petitorios",
+     "veces": 1
+    }
+   ],
+   "pruebas_frecuentes": [],
+   "jurisprudencia_citada_por_promoventes": []
+  }
+ ],
+ "lecciones_para_el_generador": {
+  "etiqueta": "OPINIÓN DE DR. MICHU — derivada de la lectura de las 99 demandas; no es criterio obligatorio",
+  "items": [
+   "La demanda dominante (39/99) es laboral por omisión o dilación: breve, apoyada en art. 17 CPEUM y LFT, casi nunca pide suspensión. Es la primera plantilla a construir.",
+   "En administrativo, laboral-otros actos, familiar y penal la mayoría pide suspensión: el generador debe preguntar siempre si se solicita y qué efectos concretos se piden.",
+   "La suspensión de plano (art. 126) aparece en actos de especial gravedad (libertad, incomunicación, ciertos actos administrativos): debe ofrecerse solo cuando el intake lo justifique.",
+   "Las demandas mejor armadas acreditan oportunidad con fecha de notificación y calendario bajo protesta; el generador debe pedir la fecha de conocimiento y dejar [VERIFICAR CÓMPUTO].",
+   "Puntos que más aparecen en las observaciones técnicas de las 99 demandas: tercero interesado (56), precisión de autoridades (43), conceptos de violación (36), oportunidad (28), vía o competencia (27), actos genéricos o imprecisos (27), definitividad (19). El generador debe validar esos rubros antes de entregar el borrador.",
+   "14 llegaron con incompetencia previa (sobre todo laboral-otros actos y penal): conviene validar competencia por materia y territorio antes de redactar.",
+   "Hay duplicados entre expedientes (mismo escrito presentado dos veces): el generador no debe incentivar presentaciones múltiples.",
+   "Una demanda impugnaba una interlocutoria de suspensión de amparo directo: validar la vía (queja vs amparo) en el intake."
+  ]
+ }
+}
