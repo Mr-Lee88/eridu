@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Scale, AlertTriangle, Search, Ban } from "lucide-react";
+import { Scale, AlertTriangle, Search, Ban, Copy, Check } from "lucide-react";
 import { estimarGarantia, pesos, udisAPesos, sumarComposicion, PLAZO_EXHIBICION, type Entradas, type Composicion } from "@/lib/garantia";
+import { cantidadEnLetra } from "@/lib/cantidades";
 
 const campo =
   "h-10 w-full rounded-sm border border-borde bg-white px-3 text-sm text-tinta " +
@@ -252,6 +253,10 @@ export function Calculadora() {
             Estimación de la garantía
           </p>
           <p className="serif mt-1 text-4xl text-tinta tabular-nums">{pesos(r.garantia)}</p>
+          <p className="mt-1 text-sm text-tinta leading-relaxed">
+            ({cantidadEnLetra(r.garantia)})
+          </p>
+          <CopiarMonto monto={r.garantia} />
 
           <div className="mt-4 rounded-sm bg-white border border-borde px-4 py-3">
             <p className="text-[11px] uppercase tracking-wider text-tenue">
@@ -341,5 +346,33 @@ function Casilla({
         <span className="block text-xs text-tenue leading-relaxed">{pie}</span>
       </span>
     </label>
+  );
+}
+
+/**
+ * Copia la cantidad tal como va en el escrito: cifra y letra.
+ *
+ * Teclear a mano una cantidad en letra es justo donde se cuelan los errores,
+ * y un error ahí puede costar la suspensión.
+ */
+function CopiarMonto({ monto }: { monto: number }) {
+  const [copiado, setCopiado] = useState(false);
+  const texto = `${pesos(monto)} (${cantidadEnLetra(monto)})`;
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        navigator.clipboard.writeText(texto).then(() => {
+          setCopiado(true);
+          setTimeout(() => setCopiado(false), 2000);
+        });
+      }}
+      className="mt-2 inline-flex items-center gap-1.5 text-xs text-abeto
+                 hover:underline underline-offset-2"
+    >
+      {copiado ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+      {copiado ? "Copiada" : "Copiar la cantidad, cifra y letra"}
+    </button>
   );
 }

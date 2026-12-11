@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 import { requerirDespacho } from "@/lib/sesion";
+import { montoCompleto } from "@/lib/cantidades";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { PatronDemanda, type Patron } from "@/components/app/patron-demanda";
 import { BotonImprimir } from "./imprimir";
@@ -29,7 +30,8 @@ function pesos(v: string | null): string {
   if (!v) return FALTA;
   const n = Number(String(v).replace(/[^0-9.]/g, ""));
   if (!Number.isFinite(n) || n === 0) return v;
-  return n.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+  // Cifra y letra, como se asienta en un escrito.
+  return montoCompleto(n);
 }
 
 export default async function Demanda({ params }: { params: Promise<{ id: string }> }) {
