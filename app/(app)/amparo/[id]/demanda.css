@@ -1,0 +1,167 @@
+/**
+ * El escrito, maquetado en TAMAÑO OFICIO (21.59 × 33 cm), que es el que se usa
+ * en el foro mexicano. Carta se queda corto y descuadra la paginación.
+ *
+ * Se ve igual en pantalla y al imprimir: lo que el abogado revisa es lo que
+ * sale por la impresora.
+ */
+
+@page {
+  size: 21.59cm 33cm; /* oficio */
+  margin: 0;
+}
+
+.hoja-oficio {
+  width: 21.59cm;
+  min-height: 33cm;
+  margin: 1.5rem auto 3rem;
+  padding: 2.2cm 2.5cm 2.4cm;
+  box-sizing: border-box;
+  background: #fff;
+  color: #15120e;
+  border: 1px solid var(--color-borde);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.07);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11.5pt;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+/* ─── Membrete ─── */
+.membrete {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.membrete-sello {
+  color: var(--color-oro);
+  flex-shrink: 0;
+}
+.membrete-texto {
+  flex: 1;
+  line-height: 1.1;
+}
+.membrete-nombre {
+  font-size: 23pt;
+  letter-spacing: 0.16em;
+  color: var(--color-abeto);
+  margin: 0;
+}
+.membrete-linea {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 7pt;
+  letter-spacing: 0.3em;
+  color: var(--color-oro);
+  margin: 0.2rem 0 0;
+}
+.membrete-datos {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 7.5pt;
+  color: #6b716d;
+  text-align: right;
+  line-height: 1.5;
+}
+.membrete-datos p {
+  margin: 0;
+}
+.membrete-regla {
+  height: 2px;
+  background: var(--color-oro);
+  opacity: 0.6;
+  margin: 0.5rem 0 1.6rem;
+}
+
+/* ─── Cuerpo del escrito ─── */
+.escrito p {
+  margin: 0 0 0.85rem;
+}
+.escrito h3 {
+  font-family: Georgia, serif;
+  font-size: 11.5pt;
+  font-weight: bold;
+  text-align: left;
+  margin: 1.5rem 0 0.6rem;
+  letter-spacing: 0.02em;
+}
+.destinatario {
+  margin-bottom: 1.5rem !important;
+  line-height: 1.6;
+}
+.proemio {
+  text-indent: 1.2cm;
+}
+.intro {
+  text-indent: 1.2cm;
+}
+.hechos {
+  margin: 0 0 0.85rem;
+  padding-left: 1.3cm;
+}
+.hechos li {
+  margin-bottom: 0.6rem;
+}
+
+/* Lo que ERIDU no inventa, y se ve que no lo inventó. */
+.nota {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 8.5pt;
+  color: #6b716d;
+  font-style: italic;
+}
+.pendiente {
+  background: repeating-linear-gradient(135deg, #f8f1dd, #f8f1dd 6px, #f3e9cd 6px, #f3e9cd 12px);
+  border: 1px dashed #d4bc85;
+  padding: 0.55rem 0.7rem;
+}
+
+.protesto {
+  text-align: center;
+  margin-top: 1.8rem !important;
+  letter-spacing: 0.08em;
+}
+.lugar {
+  text-align: center;
+  margin-bottom: 2rem !important;
+}
+.firma {
+  text-align: center;
+  margin-top: 2.2rem;
+}
+.firma .raya {
+  display: inline-block;
+  border-top: 1px solid #15120e;
+  width: 8cm;
+  margin-bottom: 0.3rem;
+}
+.firma p {
+  margin: 0;
+  text-align: center;
+}
+.pie-aviso {
+  margin-top: 2.5rem !important;
+  padding-top: 0.6rem;
+  border-top: 1px solid #ddd;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 7.5pt;
+  color: #8f2f2f;
+  text-align: center;
+}
+
+/* ─── Al imprimir ─── */
+@media print {
+  .no-imprimir,
+  aside {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .hoja-oficio {
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .pendiente {
+    background: #f8f1dd;
+  }
+}
