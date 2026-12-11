@@ -7,7 +7,10 @@ aparece en cada apartado, dentro de `eridu/public/narracion/`.
 La presentación no sabe de dónde salieron: mide la duración real de cada una y
 arma sola los tiempos. Puede regenerar una suelta sin tocar las demás.
 
-**La voz, sobria.** Es un despacho jurídico. Nada de entonación de anuncio.
+**La voz: español de México, y sobria.** Importa el acento de origen — una voz
+inglesa leyendo español suena a doblaje, y en una demostración jurídica eso
+resta. Busque «español (México)» o «latino neutro», adulta y serena. Nada de
+entonación de anuncio: esto es un despacho.
 
 ---
 

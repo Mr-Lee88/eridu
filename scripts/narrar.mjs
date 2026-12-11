@@ -2,6 +2,7 @@
  * Narra las escenas de la presentación con ElevenLabs.
  *
  *   node scripts/narrar.mjs --voces        → lista las voces de la cuenta
+ *   node scripts/narrar.mjs --buscar-mx    → busca voces en español de México
  *   node scripts/narrar.mjs                → genera public/narracion/NN.mp3
  *   node scripts/narrar.mjs --solo 7       → regenera solo la escena 7
  *
@@ -82,6 +83,50 @@ despacho, no un anuncio— y póngala en .env.local:
 `);
 }
 
+/**
+ * `--buscar-mx`: busca en la biblioteca pública voces de español mexicano.
+ *
+ * Importa el acento de origen: el modelo multilingüe habla español con el
+ * acento de quien grabó la voz. Una voz inglesa leyendo español suena a
+ * doblaje, y en un escrito jurídico eso resta.
+ */
+async function buscarMexicanas() {
+  const filtros = new URLSearchParams({
+    page_size: "100", language: "es", use_cases: "narrative_story",
+  });
+  let voces = [];
+  try {
+    const r = await pedir(`/shared-voices?${filtros}`);
+    voces = (await r.json()).voices || [];
+  } catch (e) {
+    // Si la biblioteca no responde, al menos se ven las de la cuenta.
+    console.error(`No se pudo consultar la biblioteca (${e.message.split("\n")[0]}).`);
+    return listarVoces();
+  }
+
+  const mx = voces.filter(v => {
+    const s = `${v.accent || ""} ${v.locale || ""} ${v.description || ""}`.toLowerCase();
+    return /mexic|latin|neutral/.test(s);
+  });
+
+  const mostrar = mx.length ? mx : voces;
+  console.log(`\n${mostrar.length} voces en español${mx.length ? " de México o latinas" : ""}:\n`);
+  for (const v of mostrar.slice(0, 25)) {
+    const quien = [v.accent, v.gender, v.age].filter(Boolean).join(", ");
+    console.log(`  ${v.voice_id}  ${(v.name || "").padEnd(20)} ${quien}`);
+    if (v.preview_url) console.log(`${" ".repeat(24)}escuchar: ${v.preview_url}`);
+  }
+  console.log(`
+Escuche los enlaces y elija. Para una demostración jurídica conviene una voz
+adulta, serena y sin entonación de anuncio. Luego, en .env.local:
+
+  ELEVENLABS_VOICE_ID=<el identificador>
+
+Si la voz es de la biblioteca y no de su cuenta, añádala antes desde
+elevenlabs.io → Voices → Add to my voices.
+`);
+}
+
 async function narrar() {
   if (!VOZ) {
     console.error("Falta ELEVENLABS_VOICE_ID. Ejecute: node scripts/narrar.mjs --voces");
@@ -130,7 +175,8 @@ async function narrar() {
 }
 
 try {
-  if (process.argv.includes("--voces")) await listarVoces();
+  if (process.argv.includes("--buscar-mx")) await buscarMexicanas();
+  else if (process.argv.includes("--voces")) await listarVoces();
   else await narrar();
 } catch (e) {
   console.error(`\nFalló: ${e.message}\n`);
