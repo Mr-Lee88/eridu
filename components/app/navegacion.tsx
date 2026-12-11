@@ -38,7 +38,7 @@ const MODULOS: Modulo[] = [
   { clave: "knowledge", nombre: "Jurisprudencia y tesis", icono: Library, ruta: "/knowledge" },
   { clave: "ocr", nombre: "Lectura de documentos", icono: ScanLine, ruta: "/ocr" },
   { clave: "amparo", nombre: "Demandas de amparo", icono: Gavel, ruta: "/amparo" },
-  { clave: "suspension", nombre: "Suspensión", icono: Scale },
+  { clave: "suspension", nombre: "Suspensión", icono: Scale, ruta: "/suspension" },
   { clave: "docs", nombre: "Documentos", icono: FileText },
   { clave: "portal", nombre: "Portal del cliente", icono: Users },
   { clave: "intelligence", nombre: "Inteligencia artificial", icono: Sparkles },

@@ -1,0 +1,84 @@
+{
+ "meta": {
+  "titulo": "Datos para calcular la garantía de la suspensión en amparo",
+  "generado": "2026-12-11",
+  "fuente_wiki": "wiki/amparo/suspension-del-acto-reclamado.md (sección 9)",
+  "advertencias": [
+   "Los valores de INPC y TIIE no vienen incluidos: deben consultarse a la fecha del auto (INEGI y Banxico).",
+   "El tiempo estimado del juicio lo fija y motiva el juzgador; en amparo indirecto no hay regla general en el wiki.",
+   "Insumo de cálculo; la determinación y su motivación son del juzgador."
+  ]
+ },
+ "fundamento": {
+  "art_132": "Si la suspensión puede dañar a tercero, la persona quejosa otorga garantía bastante para reparar daños y perjuicios si no obtiene sentencia favorable. Derechos no estimables en dinero: monto discrecional. Núcleos de población no garantizan.",
+  "art_133": "Contragarantía del tercero deja sin efecto la suspensión; no procede si el juicio queda sin materia o es en extremo difícil restituir. No estimable en dinero: monto discrecional.",
+  "art_134": "La contragarantía cubre además el costo de la garantía del quejoso: primas, escritura y registro de hipoteca, gastos del depósito.",
+  "art_135": "Materia fiscal: no se usa esta fórmula; se garantiza el interés fiscal ante la exactora.",
+  "art_136": "Si en 5 días siguientes a que surta efectos la notificación no se exhibe la garantía, la suspensión deja de surtir efectos; exhibirla después la reactiva mientras no se ejecute.",
+  "art_137": "Exentos: personas morales públicas y oficiales de las administraciones federal, estatal y municipal, fondos, mandatos o análogos, o cualquier otro ente público.",
+  "art_168": "Penal (art. 166, fr. II): garantía dentro de 5 días siguientes a la notificación; incumplir condiciones da lugar a revocar la suspensión."
+ },
+ "criterio_obligatorio": [
+  {
+   "tesis": "P./J. 71/2014 (10a.)",
+   "registro_digital": "2008219",
+   "regla": "Con cantidad líquida: daños con la inflación (INPC) del tiempo estimado del juicio; perjuicios con la TIIE a 28 días."
+  },
+  {
+   "tesis": "P./J. 35/2018 (10a.)",
+   "registro_digital": "[REGISTRO PENDIENTE]",
+   "regla": "Amparo directo: tiempo estimado general de 6 meses, ajustable fundada y motivadamente."
+  },
+  {
+   "tesis": "1a./J. 84/2010",
+   "registro_digital": "162904",
+   "regla": "La contragarantía debe caucionar el monto total por el que se pretende ejecutar la sentencia civil."
+  }
+ ],
+ "criterio_orientador": [
+  {"registro_digital": "2025091", "regla": "La garantía cubre daños y perjuicios por la demora, no el pago de las prestaciones."},
+  {"registro_digital": "2025373", "regla": "La variación inflacionaria se toma de los meses anteriores a la fecha de fijación."},
+  {"registro_digital": "2025741", "regla": "No hay doble garantía aunque se haya caucionado medida cautelar en el juicio de origen."},
+  {"registro_digital": "2017592", "regla": "Exhibir la garantía no implica consentirla."},
+  {"registro_digital": "2008579", "regla": "La garantía no se devuelve por la sola admisión de la contragarantía."},
+  {"registro_digital": "2015694", "regla": "Si fue fianza, llamar a la afianzadora al incidente de responsabilidad."},
+  {"registro_digital": "2014005", "regla": "Organismos descentralizados exentos como personas morales oficiales (razonado sobre texto anterior del art. 137)."},
+  {"registro_digital": "2018899", "regla": "Empresas de participación estatal mayoritaria como S.A. no están exentas."}
+ ],
+ "entradas": {
+  "monto_base": {"tipo": "número (MXN)", "descripcion": "Cantidad líquida en juego: condena, crédito o lo que se deja de ejecutar.", "valor": null},
+  "inflacion_anual": {"tipo": "decimal", "descripcion": "Variación INPC de los meses anteriores a la fijación, anualizada. Fuente: INEGI.", "valor": null},
+  "tiie_28_anual": {"tipo": "decimal", "descripcion": "TIIE a 28 días vigente. Fuente: Banxico.", "valor": null},
+  "meses_estimados": {"tipo": "entero", "descripcion": "Tiempo estimado del juicio. Amparo directo: 6 (P./J. 35/2018). Indirecto: lo fija el juzgador.", "valor": null},
+  "tipo_juicio": {"tipo": "texto", "opciones": ["directo", "indirecto"], "valor": null},
+  "materia": {"tipo": "texto", "opciones": ["civil", "mercantil", "familiar", "laboral", "administrativa", "fiscal", "penal", "agraria"], "valor": null},
+  "derechos_estimables_en_dinero": {"tipo": "booleano", "valor": null},
+  "quejoso_exento": {"tipo": "booleano", "descripcion": "Ente público (art. 137) o núcleo de población (art. 132).", "valor": null}
+ },
+ "formula": {
+  "danos": "monto_base * inflacion_anual * (meses_estimados / 12)",
+  "perjuicios": "monto_base * tiie_28_anual * (meses_estimados / 12)",
+  "garantia": "danos + perjuicios",
+  "redondeo": "a dos decimales; asentar operaciones aritméticas en el auto (Chávez, p. 108)"
+ },
+ "reglas_previas": [
+  {"si": "quejoso_exento == true", "entonces": "Sin garantía (arts. 132 y 137)."},
+  {"si": "materia == 'fiscal'", "entonces": "No aplica la fórmula; garantía del interés fiscal ante la exactora (art. 135)."},
+  {"si": "derechos_estimables_en_dinero == false", "entonces": "Monto discrecional, motivado (arts. 132 y 133)."},
+  {"si": "no hay tercero que pueda resentir daño", "entonces": "No se exige garantía (art. 132)."}
+ ],
+ "ejemplo_ilustrativo": {
+  "nota": "Cifras hipotéticas, no reales.",
+  "entradas": {"monto_base": 100000, "inflacion_anual": 0.04, "tiie_28_anual": 0.10, "meses_estimados": 6},
+  "resultado": {"danos": 2000.00, "perjuicios": 5000.00, "garantia": 7000.00}
+ },
+ "contradicciones_abiertas": [
+  "Chávez sostiene que no se admite contragarantía si los derechos del tercero no son estimables en dinero (atribuido al art. 134); el art. 133 vigente manda fijar monto discrecional. Pendiente de decisión de Irving.",
+  "Art. 137 reformado: las tesis 2019151 y 2014005 razonan sobre el texto anterior; mismo resultado, fundamento distinto. Pendiente de decisión de Irving."
+ ],
+ "pendientes_de_verificar": [
+  "Registro digital de P./J. 35/2018.",
+  "INPC y TIIE a la fecha del auto.",
+  "Formas de exhibir la garantía (billete de depósito, fianza): no desarrolladas en el wiki."
+ ]
+}
