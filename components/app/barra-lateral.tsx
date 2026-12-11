@@ -43,11 +43,10 @@ const MODULOS: Modulo[] = [
 export function BarraLateral({ perfil }: { perfil: Perfil }) {
   return (
     <aside className="w-60 shrink-0 bg-abeto text-white flex flex-col min-h-screen">
-      <div className="px-5 py-6 border-b border-white/10">
-        <p className="serif text-2xl tracking-tight text-oro-claro">ERIDU</p>
-        <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/40">
-          Consultores Jurídicos
-        </p>
+      <div className="px-5 py-6 border-b border-white/10 flex justify-center">
+        {/* El logo trae el nombre y la leyenda. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/eridu-sello.png" alt="ERIDU Consultores Jurídicos" className="h-24 w-auto" />
       </div>
 
       <nav className="flex-1 overflow-y-auto py-3">

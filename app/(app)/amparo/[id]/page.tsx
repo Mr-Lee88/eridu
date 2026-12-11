@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 import { requerirDespacho } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/server";
-import { SelloEridu } from "@/components/app/sello-eridu";
 import { BotonImprimir } from "./imprimir";
 import "./demanda.css";
 
@@ -99,13 +98,8 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
       {/* ───────────── El escrito, en tamaño oficio ───────────── */}
       <div className="hoja-oficio">
         <header className="membrete">
-          <div className="membrete-sello">
-            <SelloEridu tam={58} />
-          </div>
-          <div className="membrete-texto">
-            <p className="membrete-nombre">ERIDU</p>
-            <p className="membrete-linea">CONSULTORES JURÍDICOS</p>
-          </div>
+          {/* El logo ya trae el nombre y la leyenda: no se repiten. */}
+          <img src="/eridu-sello.png" alt="ERIDU Consultores Jurídicos" className="membrete-logo" />
           <div className="membrete-datos">
             <p>Litigio estratégico y amparo</p>
             <p>contacto@eridu.mx</p>

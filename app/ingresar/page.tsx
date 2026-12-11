@@ -15,10 +15,12 @@ export default async function Ingresar({
           <p className="text-[11px] uppercase tracking-[0.25em] text-oro">
             Origen, certeza y tradición jurídica
           </p>
-          <h1 className="serif mt-5 text-5xl lg:text-6xl tracking-tight">ERIDU</h1>
-          <p className="mt-2 text-[11px] uppercase tracking-[0.3em] text-white/50">
-            Consultores Jurídicos
-          </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/eridu-sello.png"
+            alt="ERIDU Consultores Jurídicos"
+            className="mt-5 h-44 w-auto"
+          />
           <div className="greca mt-6 w-24" />
           <p className="serif mt-7 text-2xl lg:text-3xl text-white/90 max-w-md leading-snug">
             La certeza del derecho,

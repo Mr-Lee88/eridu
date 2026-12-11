@@ -31,7 +31,12 @@
 .membrete {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.membrete-logo {
+  height: 2.6cm;
+  width: auto;
 }
 .membrete-sello {
   color: var(--color-oro);
