@@ -13,6 +13,10 @@
 set -eu
 
 RAIZ=$(cd "$(dirname "$0")/.." && pwd)
+
+# ffmpeg es un binario de Windows: una ruta como /c/Users le llega como
+# C:/c/Users y no encuentra nada. Las listas de concat llevan ruta de Windows.
+aWin() { printf "%s" "$1" | sed -E "s|^/([a-zA-Z])/|\1:/|"; }
 VOZ="$RAIZ/public/narracion"
 IMG="$RAIZ/public/video"
 TMP="$IMG/.tmp"
@@ -46,30 +50,32 @@ while [ "$n" -lt 14 ]; do
   dur=$(awk -v a="$d" -v r="$RESPIRO" 'BEGIN{printf "%.3f", a + r}')
   total=$(awk -v t="$total" -v d="$dur" 'BEGIN{printf "%.3f", t + d}')
 
-  printf "file '%s'\nduration %s\n" "$jpg" "$dur" >> "$listaVideo"
+  printf "file '%s'\nduration %s\n" "$(aWin "$jpg")" "$dur" >> "$listaVideo"
 
   # Silencio al final de cada pista para que la imagen no cambie mientras
   # todavía se está hablando.
   ffmpeg -v error -y -i "$mp3" -af "apad=pad_dur=$RESPIRO" -c:a libmp3lame -q:a 2 \
     "$TMP/$nn.mp3"
-  printf "file '%s'\n" "$TMP/$nn.mp3" >> "$listaAudio"
+  printf "file '%s'\n" "$(aWin "$TMP/$nn.mp3")" >> "$listaAudio"
 
   echo "  $nn  voz ${d}s  en pantalla ${dur}s"
   n=$((n + 1))
 done
 
 # concat exige repetir el último fotograma o se corta antes de tiempo.
-printf "file '%s'\n" "$IMG/13.jpg" >> "$listaVideo"
+printf "file '%s'\n" "$(aWin "$IMG/13.jpg")" >> "$listaVideo"
 
 echo "Uniendo la voz…"
-ffmpeg -v error -y -f concat -safe 0 -i "$listaAudio" -c:a aac -b:a 192k "$TMP/voz.m4a"
+ffmpeg -v error -y -f concat -safe 0 -i "$listaAudio" \
+  -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k "$TMP/voz.m4a"
 
 echo "Montando el video…"
 ffmpeg -v error -y \
   -f concat -safe 0 -i "$listaVideo" \
   -i "$TMP/voz.m4a" \
   -c:v libx264 -pix_fmt yuv420p -r 30 -preset medium -crf 20 \
-  -vf "scale=1280:-2:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=0x0f1714" \
+  -vf "scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,\
+pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=0x233831,setsar=1" \
   -c:a copy -shortest -movflags +faststart \
   "$SALIDA"
 
