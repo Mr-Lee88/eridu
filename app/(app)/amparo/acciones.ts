@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requerirDespacho } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { construirBorrador, type Intake, type Autoridad, type PatronCategoria } from "@/lib/openrouter/construir-demanda";
+import { anotarLlamada } from "@/lib/openrouter/bitacora";
 
 export type EstadoDemanda = { error?: string };
 
@@ -65,9 +66,18 @@ export async function construirDemanda(
     .order("demandas", { ascending: false });
 
   let borrador;
+  const t0 = Date.now();
   try {
     borrador = await construirBorrador(intake, (patrones ?? []) as unknown as PatronCategoria[]);
+    await anotarLlamada({
+      tarea: "redactar_demanda", modelo: borrador.modelo, ms: Date.now() - t0,
+      perfilId: perfil.id,
+    });
   } catch (e) {
+    await anotarLlamada({
+      tarea: "redactar_demanda", modelo: "(sin respuesta)", ms: Date.now() - t0,
+      exito: false, error: (e as Error).message.slice(0, 300), perfilId: perfil.id,
+    });
     return { error: `No se pudo redactar el borrador: ${(e as Error).message}` };
   }
 

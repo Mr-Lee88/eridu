@@ -31,6 +31,8 @@ export type ResultadoOcr = {
   texto: string;
   modelo: string;
   tokens?: number;
+  /** Lo que informó el proveedor, para la bitácora. */
+  uso?: Record<string, unknown>;
 };
 
 export async function transcribir(
@@ -63,5 +65,5 @@ export async function transcribir(
     plugins: esPdf ? [{ id: "file-parser", pdf: { engine: "mistral-ocr" } }] : undefined,
   });
 
-  return { texto: r.texto.trim(), modelo: r.modelo, tokens: r.uso?.total_tokens };
+  return { texto: r.texto.trim(), modelo: r.modelo, tokens: r.uso?.total_tokens, uso: r.uso as Record<string, unknown> };
 }

@@ -53,7 +53,7 @@ const MODULOS: Modulo[] = [
   { clave: "suspension", nombre: "Suspensión", icono: Scale, ruta: "/suspension" },
   { clave: "docs", nombre: "Documentos", icono: FileText, ruta: "/documentos" },
   { clave: "portal", nombre: "Portal del cliente", icono: Users },
-  { clave: "intelligence", nombre: "Inteligencia artificial", icono: Sparkles },
+  { clave: "intelligence", nombre: "Inteligencia artificial", icono: Sparkles, ruta: "/inteligencia" },
   { clave: "shield", nombre: "Seguridad y auditoría", icono: ShieldCheck },
 ];
 

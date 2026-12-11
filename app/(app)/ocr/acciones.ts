@@ -6,6 +6,7 @@ import { requerirDespacho } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { transcribir } from "@/lib/openrouter/ocr";
 import { extraerCampos } from "@/lib/openrouter/extraer";
+import { anotarLlamada } from "@/lib/openrouter/bitacora";
 
 export type EstadoOcr = { error?: string };
 
@@ -65,11 +66,20 @@ export async function analizarDocumento(
 
   let texto: string;
   let modeloOcr: string;
+  const t0 = Date.now();
   try {
     const r = await transcribir(bytes, archivo.type, archivo.name);
     texto = r.texto;
     modeloOcr = r.modelo;
+    await anotarLlamada({
+      tarea: "transcribir", modelo: r.modelo, ms: Date.now() - t0,
+      uso: r.uso as never, perfilId: perfil.id,
+    });
   } catch (e) {
+    await anotarLlamada({
+      tarea: "transcribir", modelo: "(sin respuesta)", ms: Date.now() - t0,
+      exito: false, error: (e as Error).message.slice(0, 300), perfilId: perfil.id,
+    });
     await supabase.storage.from("documentos").remove([ruta]);
     return { error: `No se pudo leer el documento: ${(e as Error).message}` };
   }
@@ -102,8 +112,13 @@ export async function analizarDocumento(
 
   // La extracción puede fallar sin que se pierda la transcripción: el documento
   // ya está guardado y se puede reintentar.
+  const t1 = Date.now();
   try {
     const { campos, modelo } = await extraerCampos(texto);
+    await anotarLlamada({
+      tarea: "extraer", modelo, ms: Date.now() - t1,
+      documentoId: doc.id, perfilId: perfil.id,
+    });
     const filas = campos.map((c) => ({
       documento_id: doc.id,
       campo: c.clave,
@@ -114,7 +129,12 @@ export async function analizarDocumento(
       modelo,
     }));
     await supabase.from("dato_extraido").insert(filas);
-  } catch {
+  } catch (e) {
+    await anotarLlamada({
+      tarea: "extraer", modelo: "(sin respuesta)", ms: Date.now() - t1,
+      documentoId: doc.id, exito: false,
+      error: (e as Error).message.slice(0, 300), perfilId: perfil.id,
+    });
     // Se sigue: la revisión mostrará el texto aunque no haya campos.
   }
 
