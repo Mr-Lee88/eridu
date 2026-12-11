@@ -26,7 +26,9 @@ export default async function Panel() {
       <header className="pb-6 border-b border-borde">
         <p className="text-xs uppercase tracking-[0.2em] text-tenue">Panel</p>
         <h1 className="serif mt-1 text-4xl text-tinta">
-          Buenas, {perfil.nombre.split(" ").slice(0, 2).join(" ")}
+          {/* Se corta a dos palabras y se limpia la puntuación suelta:
+              «Jurado · Legal AI Hackathon» saludaba como «Jurado ·». */}
+          Buenas, {perfil.nombre.split(" ").slice(0, 2).join(" ").replace(/[\s·,.-]+$/, "")}
         </h1>
       </header>
 

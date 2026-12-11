@@ -39,7 +39,15 @@ export async function crearClienteDeAcceso() {
       getAll: () => almacen.getAll(),
       setAll: (lista) => {
         for (const { name, value, options } of lista) {
-          almacen.set(name, value, options);
+          // `httpOnly` a propósito: ERIDU nunca usa el cliente de Supabase en
+          // el navegador, así que nada legítimo necesita leer el token desde
+          // JavaScript. Cerrarlo quita de en medio el robo de sesión por XSS.
+          almacen.set(name, value, {
+            ...options,
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+          });
         }
       },
     },
