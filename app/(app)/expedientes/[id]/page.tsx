@@ -41,7 +41,7 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
 
   const { data: a } = await supabase
     .from("asunto")
-    .select("id, clave, caratula, tipo, numero_expediente, organo, materia, acto_reclamado, estado, fecha_presentacion, cliente(nombre, correo)")
+    .select("id, clave, caratula, tipo, numero_expediente, organo, materia, acto_reclamado, estado, fecha_presentacion, cliente_id, cliente(nombre, correo)")
     .eq("id", id)
     .maybeSingle();
 
@@ -56,6 +56,7 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
   ]);
 
   const cliente = Array.isArray(a.cliente) ? a.cliente[0] : a.cliente;
+  const clienteId = (a as { cliente_id?: string }).cliente_id;
   const despacho = esDelDespacho(perfil);
 
   return (
@@ -74,7 +75,21 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
         </div>
         <h1 className="serif mt-2 text-3xl text-tinta leading-snug">{a.caratula}</h1>
         <dl className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2 text-sm">
-          <Dato etiqueta="Cliente" valor={cliente?.nombre} />
+          {cliente?.nombre && (
+            <div>
+              <dt className="text-[11px] uppercase tracking-wider text-tenue">Cliente</dt>
+              <dd className="mt-0.5">
+                {despacho && clienteId ? (
+                  <Link href={`/clientes/${clienteId}`}
+                        className="text-abeto-claro hover:underline underline-offset-2">
+                    {cliente.nombre}
+                  </Link>
+                ) : (
+                  <span className="text-tinta">{cliente.nombre}</span>
+                )}
+              </dd>
+            </div>
+          )}
           <Dato etiqueta="Órgano" valor={a.organo} />
           <Dato etiqueta="Expediente" valor={a.numero_expediente ?? "Sin presentar"} />
           <Dato etiqueta="Materia" valor={a.materia} />

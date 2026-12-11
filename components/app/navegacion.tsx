@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Building2, FolderOpen, CalendarDays, Timer, Scale, FileText,
-  ScanLine, Sparkles, Gavel, Library, ShieldCheck, Menu, X,
+  ScanLine, Sparkles, Gavel, Library, ShieldCheck, Menu, X, Users,
 } from "lucide-react";
 import { salir } from "@/app/auth/acciones";
 import type { Perfil } from "@/lib/sesion";
@@ -45,6 +45,7 @@ const MODULOS_CLIENTE: Modulo[] = [
 const MODULOS: Modulo[] = [
   { clave: "core", nombre: "Próximos vencimientos", icono: Building2, ruta: "/" },
   { clave: "cases", nombre: "Expedientes", icono: FolderOpen, ruta: "/expedientes" },
+  { clave: "clientes", nombre: "Clientes", icono: Users, ruta: "/clientes" },
   { clave: "agenda", nombre: "Agenda", icono: CalendarDays, ruta: "/agenda" },
   { clave: "plazos", nombre: "Plazos", icono: Timer, ruta: "/plazos" },
   { clave: "knowledge", nombre: "Jurisprudencia y tesis", icono: Library, ruta: "/knowledge" },
