@@ -9,8 +9,8 @@ export default async function Panel() {
 
   // Cada consulta pasa por la RLS: un cliente que entre aquí verá solo lo suyo,
   // sin que esta pantalla tenga que filtrar nada.
-  const [{ count: asuntos }, { count: criterios }, { data: proximos }] = await Promise.all([
-    supabase.from("asunto").select("*", { count: "exact", head: true }).is("archivado_en", null),
+  const [{ count: documentos }, { count: criterios }, { data: proximos }] = await Promise.all([
+    supabase.from("documento").select("*", { count: "exact", head: true }).not("texto_ocr", "is", null),
     supabase.from("criterio").select("*", { count: "exact", head: true }),
     supabase
       .from("plazo")
@@ -31,17 +31,15 @@ export default async function Panel() {
       </header>
 
       <section className="grid gap-4 sm:grid-cols-3 mt-6">
-        <Tarjeta icono={FolderOpen} etiqueta="Asuntos activos" valor={asuntos ?? 0} ruta="/expedientes" />
+        <Tarjeta icono={FolderOpen} etiqueta="Documentos leidos" valor={documentos ?? 0} ruta="/ocr" />
         <Tarjeta icono={Library} etiqueta="Criterios en acervo" valor={criterios ?? 0} ruta="/knowledge" />
-        <Tarjeta icono={Scale} etiqueta="Estimar garantía" valor="—" ruta="/suspension" />
+        <Tarjeta icono={Scale} etiqueta="Demandas armadas" valor="—" ruta="/ocr" />
       </section>
 
       <section className="mt-10">
         <div className="flex items-baseline justify-between">
           <h2 className="serif text-2xl text-tinta">Próximos vencimientos</h2>
-          <Link href="/plazos" className="text-sm text-abeto-claro hover:underline underline-offset-2">
-            Ver todos
-          </Link>
+          
         </div>
 
         {!proximos?.length ? (
