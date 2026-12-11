@@ -15,4 +15,3 @@ next-env.d.ts
 *.docx
 *.pdf
 public/video/.tmp/
-public/video/eridu.mp4

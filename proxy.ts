@@ -13,7 +13,9 @@ import { haySesionUtil } from "@/lib/token-sesion";
  * sobrescribe sola al volver a entrar.
  */
 
-const PUBLICAS = ["/ingresar", "/jurado"];
+// `/video` y `/presentacion.html` son el material de la demostración: tienen
+// que abrirse con un enlace, sin pedir sesión a quien lo reciba.
+const PUBLICAS = ["/ingresar", "/jurado", "/video", "/presentacion.html"];
 
 export function proxy(request: NextRequest) {
   const ruta = request.nextUrl.pathname;
