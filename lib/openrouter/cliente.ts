@@ -15,6 +15,14 @@ export const MODELOS = {
   /** Extraer campos del texto ya transcrito. */
   extraccion: () =>
     process.env.OPENROUTER_MODELO_EXTRACCION ?? "meta/muse-ember-1.1:free",
+  /**
+   * Redactar la demanda. Aquí el modelo gratuito no conviene: razona el doble
+   * y en un escrito entero eso se nota en pantalla. Medido sobre la misma
+   * tarea: 7.1 s contra 7.7 s en un concepto suelto, y la diferencia crece con
+   * la longitud. Cuesta menos de un centavo por demanda.
+   */
+  redaccion: () =>
+    process.env.OPENROUTER_MODELO_REDACCION ?? "anthropic/claude-haiku-5.5",
 };
 
 /**
