@@ -124,6 +124,9 @@ export default async function Demanda({ params }: { params: Promise<{ id: string
       <div className="hoja-oficio">
         <header className="membrete">
           {/* El logo ya trae el nombre y la leyenda: no se repiten. */}
+          {/* `img` y no `next/image` a propósito: esto se imprime, y el
+              optimizador sirve formatos que la impresión no siempre resuelve. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/eridu-sello.png" alt="ERIDU Consultores Jurídicos" className="membrete-logo" />
           <div className="membrete-datos">
             <p>Litigio estratégico y amparo</p>
