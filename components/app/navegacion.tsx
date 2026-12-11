@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Building2, FolderOpen, CalendarDays, Timer, Scale, FileText,
-  ScanLine, Users, Sparkles, Gavel, Library, ShieldCheck, Menu, X,
+  ScanLine, Sparkles, Gavel, Library, ShieldCheck, Menu, X,
 } from "lucide-react";
 import { salir } from "@/app/auth/acciones";
 import type { Perfil } from "@/lib/sesion";
@@ -52,9 +52,8 @@ const MODULOS: Modulo[] = [
   { clave: "amparo", nombre: "Demandas de amparo", icono: Gavel, ruta: "/amparo" },
   { clave: "suspension", nombre: "Suspensión", icono: Scale, ruta: "/suspension" },
   { clave: "docs", nombre: "Documentos", icono: FileText, ruta: "/documentos" },
-  { clave: "portal", nombre: "Portal del cliente", icono: Users },
   { clave: "intelligence", nombre: "Inteligencia artificial", icono: Sparkles, ruta: "/inteligencia" },
-  { clave: "shield", nombre: "Seguridad y auditoría", icono: ShieldCheck },
+  { clave: "shield", nombre: "Seguridad y auditoría", icono: ShieldCheck, ruta: "/seguridad" },
 ];
 
 function Menu_({ perfil, alNavegar }: { perfil: Perfil; alNavegar?: () => void }) {
