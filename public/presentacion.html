@@ -117,65 +117,24 @@
 </div>
 
 <script>
-/* Cada escena: cuándo entra, qué pantalla se ve, qué módulo es y qué se dice.
-   Los textos son los del guion: se leen en voz alta tal cual. */
-const ESCENAS = [
-  { t: 0,   ruta: null, modulo: "El problema", texto:
-    "Un despacho de amparo chico trabaja así: los expedientes en carpetas, los plazos en la cabeza, y el cliente llamando cada semana para preguntar cómo va." },
+/* El guion vive en /narracion/guion.json: lo leen esta pagina y el generador
+   de voz. Una sola fuente, sin copias que se desincronicen. */
 
-  { t: 14,  ruta: null, modulo: "El problema", texto:
-    "No es desorden: es que la herramienta que necesita no está. Y cuando la hay, le resuelve la agenda y la cobranza — pero lo que de verdad le quita el sueño a un amparista lo sigue haciendo a mano." },
-
-  { t: 30,  ruta: "/", modulo: "Función principal", texto:
-    "ERIDU es un sistema de gestión para despachos de amparo que calcula, <b>con fundamento</b>, las dos cosas de las que depende el asunto: <b>el plazo</b> y <b>la garantía de la suspensión</b>." },
-
-  { t: 44,  ruta: "/expedientes", modulo: "Expedientes y clientes", texto:
-    "Alrededor, once módulos más. Expedientes y clientes, con cada asunto ligado a quien lo trae." },
-
-  { t: 54,  ruta: "/agenda", modulo: "Agenda y vencimientos", texto:
-    "Agenda con avisos, y una pantalla de próximos vencimientos que es lo primero que uno abre por la mañana." },
-
-  { t: 64,  ruta: "/knowledge", modulo: "Jurisprudencia y tesis", texto:
-    "Jurisprudencia y tesis, buscables sobre el acervo de la Suprema Corte. Un despacho completo — pero el despacho completo ya lo ofrecen otros." },
-
-  { t: 75,  ruta: "/suspension", modulo: "La ventaja", texto:
-    "Pongámonos en la escena. Llega un cliente: le clausuraron la obra. Su primera pregunta no es jurídica, es de dinero: «licenciado, ¿cuánto voy a tener que garantizar?»" },
-
-  { t: 90,  ruta: "/suspension", accion: "llenar", modulo: "Suspensión · garantía", texto:
-    "En la mayoría de los despachos esa respuesta tarda. Hay que buscar la tesis, ubicar el INPC y la TIIE del día, y hacer la operación a mano. <b>El despacho que usa ERIDU contesta en la primera entrevista.</b>" },
-
-  { t: 106, ruta: "/suspension", accion: "resultado", modulo: "Suspensión · garantía", texto:
-    "El Pleno de la Corte, en la jurisprudencia 71 de 2014, ya dijo cómo: los daños con la inflación del periodo, los perjuicios con la tasa interbancaria a veintiocho días. Dos parámetros distintos, y confundirlos cambia el resultado." },
-
-  { t: 122, ruta: "/suspension", accion: "operaciones", modulo: "Suspensión · garantía", texto:
-    "No es solo el número: es la operación completa, lista para asentarla, y la tesis con enlace para comprobarla. En cifra y en letra, como va en el escrito." },
-
-  { t: 136, ruta: "/suspension", accion: "limites", modulo: "Incidente de suspensión", texto:
-    "El incidente se trata como lo que es: cuaderno aparte, con sus plazos. Y ERIDU <b>dice lo que no sabe</b>: aquí están las contradicciones que encontré entre fuentes, y los criterios que aún no verifico." },
-
-  { t: 150, ruta: "/ocr/fb508c36-e9c6-45ac-a848-57ed7bbd1d1c", modulo: "Lectura de documentos", texto:
-    "La inteligencia artificial lee el oficio y extrae los datos. Pero el modelo <b>nunca califica su propia confianza</b>: devuelve el dato y la cita literal de dónde lo sacó, y ERIDU comprueba que esa cita exista en el texto." },
-
-  { t: 163, ruta: "/seguridad", modulo: "Seguridad y auditoría", texto:
-    "Nada entra al expediente sin que una persona lo apruebe, con su nombre y la hora. Y el cliente solo ve lo suyo — no porque la pantalla se lo esconda, sino porque la base de datos no se lo entrega." },
-
-  { t: 174, ruta: null, modulo: "Cierre", texto:
-    "ERIDU no sustituye al abogado. Cuenta el plazo y enseña la regla; calcula la garantía y enseña la operación. <b>La certeza del derecho, desde sus fundamentos.</b>" },
-];
-
-const TOTAL = 180;
-const marco = document.getElementById("marco");
+const marco   = document.getElementById("marco");
 const portada = document.getElementById("portada");
-const texto = document.getElementById("texto");
-const modulo = document.getElementById("modulo");
-const reloj = document.getElementById("reloj");
-const progreso = document.getElementById("progreso");
+const texto   = document.getElementById("texto");
+const modulo  = document.getElementById("modulo");
+const reloj   = document.getElementById("reloj");
+const progreso= document.getElementById("progreso");
+const btn     = document.getElementById("btn");
 
+let ESCENAS = [], TOTAL = 180, pistas = [], conVoz = false;
 let i = -1, rutaActual = null, t0 = 0;
 
 const mmss = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
 
-/* Corte limpio: apaga el marco, cambia, y lo enciende cuando ha cargado. */
+/* Corte limpio: apaga el marco, cambia, y lo enciende cuando ha cargado.
+   Asi no se ve nunca media pagina pintandose. */
 function irA(ruta) {
   if (ruta === rutaActual) return;
   rutaActual = ruta;
@@ -183,17 +142,13 @@ function irA(ruta) {
   marco.classList.remove("visible");
   setTimeout(() => {
     marco.src = ruta;
-    marco.onload = () => {
-      portada.classList.add("fuera");
-      marco.classList.add("visible");
-    };
+    marco.onload = () => { portada.classList.add("fuera"); marco.classList.add("visible"); };
   }, 280);
 }
 
 /* Mismo origen: se puede operar la calculadora de verdad, en vivo. */
-function dentro() {
-  try { return marco.contentDocument; } catch (e) { return null; }
-}
+const dentro = () => { try { return marco.contentDocument; } catch (e) { return null; } };
+
 function poner(nombre, valor) {
   const d = dentro(); if (!d) return;
   const el = [...d.querySelectorAll("input")].find(x => x.name === nombre || x.id === nombre);
@@ -202,9 +157,10 @@ function poner(nombre, valor) {
   set.call(el, valor);
   el.dispatchEvent(new marco.contentWindow.Event("input", { bubbles: true }));
 }
-function desplazarA(texto) {
+
+function desplazarA(frase) {
   const d = dentro(); if (!d) return;
-  const n = [...d.querySelectorAll("p,h2,li")].find(x => new RegExp(texto, "i").test(x.textContent));
+  const n = [...d.querySelectorAll("p,h2,li")].find(x => new RegExp(frase, "i").test(x.textContent));
   if (n) n.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
@@ -215,7 +171,7 @@ const ACCIONES = {
   limites()     { desplazarA("Lo que esta herramienta no resuelve"); },
 };
 
-function pintar(e) {
+function pintar(e, n) {
   texto.classList.add("fuera");
   setTimeout(() => {
     texto.innerHTML = e.texto;
@@ -224,22 +180,65 @@ function pintar(e) {
   }, 220);
   irA(e.ruta);
   if (e.accion) setTimeout(() => ACCIONES[e.accion]?.(), 700);
+  if (conVoz && pistas[n]) { pistas[n].currentTime = 0; pistas[n].play().catch(() => {}); }
 }
 
 function latido() {
   const s = (Date.now() - t0) / 1000;
-  reloj.textContent = `${mmss(Math.min(s, TOTAL))} / 3:00`;
+  reloj.textContent = `${mmss(Math.min(s, TOTAL))} / ${mmss(TOTAL)}`;
   progreso.style.width = `${Math.min(s / TOTAL, 1) * 100}%`;
   const n = ESCENAS.findLastIndex(e => s >= e.t);
-  if (n !== i && n >= 0) { i = n; pintar(ESCENAS[n]); }
+  if (n !== i && n >= 0) { i = n; pintar(ESCENAS[n], n); }
   if (s < TOTAL + 4) requestAnimationFrame(latido);
 }
 
-document.getElementById("btn").onclick = () => {
+/* Si hay narracion generada, los tiempos salen de la DURACION REAL de cada
+   pista, no de una estimacion: cada escena dura lo que dura su voz, mas un
+   respiro. Si no la hay, se usan los tiempos del guion y lee una persona. */
+async function preparar() {
+  const { escenas } = await (await fetch("/narracion/guion.json")).json();
+  ESCENAS = escenas;
+
+  const RESPIRO = 0.9;
+  const medidas = await Promise.all(escenas.map((_, n) => new Promise(ok => {
+    const a = new Audio(`/narracion/${String(n).padStart(2, "0")}.mp3`);
+    a.preload = "auto";
+    a.onloadedmetadata = () => ok(a);
+    a.onerror = () => ok(null);
+  })));
+
+  if (medidas.every(a => a && isFinite(a.duration) && a.duration > 0)) {
+    conVoz = true;
+    pistas = medidas;
+    let acumulado = 0;
+    for (const [n, e] of ESCENAS.entries()) {
+      e.t = Math.round(acumulado * 10) / 10;
+      acumulado += medidas[n].duration + RESPIRO;
+    }
+    TOTAL = Math.ceil(acumulado);
+    document.querySelector("#arranque h1").textContent =
+      `Presentación narrada · ${mmss(TOTAL)}`;
+    document.querySelector("#arranque ol").innerHTML =
+      "<li>Ponga esta ventana a pantalla completa (F11).</li>" +
+      "<li>Grabe la pantalla <b>con el audio del sistema</b>.</li>" +
+      "<li>Pulse «Comenzar» y no toque nada: se narra sola.</li>";
+    btn.textContent = "Comenzar";
+  } else {
+    const faltan = medidas.filter(a => !a).length;
+    document.querySelector("#arranque ol").insertAdjacentHTML("beforeend",
+      `<li style="color:#d8bb63">Sin narración (${faltan} de ${escenas.length} pistas).` +
+      ` Lea usted la banda de abajo.</li>`);
+  }
+  reloj.textContent = `0:00 / ${mmss(TOTAL)}`;
+}
+
+btn.onclick = () => {
   document.getElementById("arranque").classList.add("fuera");
   t0 = Date.now();
   latido();
 };
+
+preparar();
 </script>
 </body>
 </html>
