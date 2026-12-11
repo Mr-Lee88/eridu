@@ -131,6 +131,7 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
         </section>
 
         <div className="space-y-8">
+          {despacho && (
           <section>
             <h2 className="serif text-2xl text-tinta flex items-center gap-2">
               <Users className="size-5 text-tenue" />
@@ -152,11 +153,12 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
               </ul>
             )}
           </section>
+          )}
 
           <section>
             <h2 className="serif text-2xl text-tinta flex items-center gap-2">
               <FileText className="size-5 text-tenue" />
-              Documentos
+              {despacho ? "Documentos" : "Documentos compartidos"}
             </h2>
             {!documentos?.length ? (
               <p className="mt-3 text-sm text-tenue">Sin documentos.</p>
@@ -172,6 +174,13 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
                       {d.tipo_documental}
                       {d.fecha_documento && ` · ${fecha(d.fecha_documento)}`}
                     </p>
+                    {!despacho && (
+                      <a href={`/documento/${d.id}`} target="_blank" rel="noreferrer"
+                         className="mt-2 inline-flex items-center gap-1 text-xs text-abeto-claro
+                                    hover:underline underline-offset-2">
+                        Abrir
+                      </a>
+                    )}
                     {despacho && d.texto_ocr && (
                       <div className="mt-2 flex gap-3">
                         <Link

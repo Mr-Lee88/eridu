@@ -1,10 +1,17 @@
 import Link from "next/link";
 import { FolderOpen, Timer, Scale, Library } from "lucide-react";
-import { requerirSesion } from "@/lib/sesion";
+import { requerirSesion, esDelDespacho } from "@/lib/sesion";
+import { PortalCliente } from "@/components/app/portal-cliente";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 export default async function Panel() {
   const perfil = await requerirSesion();
+
+  // El cliente no ve el tablero del despacho: ve su portal. Son dos públicos
+  // distintos y un tablero de trabajo no le sirve a quien solo quiere saber
+  // cómo va lo suyo.
+  if (!esDelDespacho(perfil)) return <PortalCliente perfil={perfil} />;
+
   const supabase = await crearClienteServidor();
 
   // Cada consulta pasa por la RLS: un cliente que entre aquí verá solo lo suyo,

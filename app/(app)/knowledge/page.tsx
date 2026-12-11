@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Search, ShieldCheck, Upload } from "lucide-react";
-import { requerirSesion } from "@/lib/sesion";
+import { requerirDespacho } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,11 @@ export default async function Knowledge({
 }: {
   searchParams: Promise<{ q?: string }>;
 }) {
-  await requerirSesion();
+  // Del despacho, no del cliente. Los criterios de la Corte son derecho
+  // público, pero la biblioteca es herramienta de trabajo y el portal del
+  // cliente no la ofrece: dejarla alcanzable por la dirección contradecía al
+  // propio menú.
+  await requerirDespacho();
   const { q } = await searchParams;
   const consulta = (q ?? "").trim();
 

@@ -30,6 +30,18 @@ type Modulo = {
   ruta?: React.ComponentProps<typeof Link>["href"];
 };
 
+/**
+ * Lo que ve el cliente en su portal. No es una versión recortada del menú del
+ * despacho: es otro menú. Un cliente no necesita el constructor de demandas ni
+ * el cómputo de plazos, y enseñarle puertas que no puede abrir es decirle que
+ * hay algo que se le oculta.
+ */
+const MODULOS_CLIENTE: Modulo[] = [
+  { clave: "mis-asuntos", nombre: "Mis asuntos", icono: FolderOpen, ruta: "/expedientes" },
+  { clave: "mis-docs", nombre: "Mis documentos", icono: FileText, ruta: "/documentos" },
+  { clave: "mi-agenda", nombre: "Mi agenda", icono: CalendarDays, ruta: "/agenda" },
+];
+
 const MODULOS: Modulo[] = [
   { clave: "core", nombre: "Próximos vencimientos", icono: Building2, ruta: "/" },
   { clave: "cases", nombre: "Expedientes", icono: FolderOpen, ruta: "/expedientes" },
@@ -47,6 +59,8 @@ const MODULOS: Modulo[] = [
 
 function Menu_({ perfil, alNavegar }: { perfil: Perfil; alNavegar?: () => void }) {
   const ruta = usePathname();
+  const esCliente = perfil.rol === "cliente";
+  const modulos = esCliente ? MODULOS_CLIENTE : MODULOS;
   return (
     <>
       <div className="px-5 py-6 border-b border-white/10 flex justify-center">
@@ -59,7 +73,7 @@ function Menu_({ perfil, alNavegar }: { perfil: Perfil; alNavegar?: () => void }
       </div>
 
       <nav className="flex-1 overflow-y-auto py-3">
-        {MODULOS.map((m) => {
+        {modulos.map((m) => {
           const Icono = m.icono;
           const activo = m.ruta === ruta || (m.ruta !== "/" && ruta.startsWith(String(m.ruta)));
           const contenido = (
@@ -98,9 +112,18 @@ function Menu_({ perfil, alNavegar }: { perfil: Perfil; alNavegar?: () => void }
         })}
       </nav>
 
+      {esCliente && (
+        <p className="px-5 pb-3 text-[11px] text-white/45 leading-relaxed">
+          Está viendo su portal. Aquí solo aparecen sus asuntos y lo que su despacho decidió
+          compartirle.
+        </p>
+      )}
+
       <div className="border-t border-white/10 px-5 py-4">
         <p className="text-sm text-white/90 truncate">{perfil.nombre}</p>
-        <p className="text-[11px] uppercase tracking-wide text-white/40 mt-0.5">{perfil.rol}</p>
+        <p className="text-[11px] uppercase tracking-wide text-white/40 mt-0.5">
+          {esCliente ? "cliente" : perfil.rol}
+        </p>
         {/* Salir es POST. Nunca un enlace: Next precarga los enlaces visibles. */}
         <form action={salir} className="mt-3">
           <button
