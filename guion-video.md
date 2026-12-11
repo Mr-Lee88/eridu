@@ -1,6 +1,6 @@
 # Guion del video — ERIDU
 
-**2:51** · 14 escenas · narrado por Sabina (es-MX)
+**2:51** · 14 escenas · narrado por Carlos Corella (DaVinci, es-MX)
 
 Este archivo **sale de `public/narracion/guion.json`**, que es lo que la
 presentación narra de verdad. Si cambia uno, se regenera el otro: no hay dos
